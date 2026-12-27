@@ -143,7 +143,9 @@ test('All seven chapters resolve to dialogue and offer a path without a mastery 
         if (!c.gate) continue
         gated++
         for (const [field, limit] of Object.entries(c.gate)) {
-          assert.ok(['practiced', 'chores'].includes(field), field)
+          if(field==='flag'){assert.ok(flags.has(limit)&&limit!==c.flag);continue}
+          if(field==='zone'){assert.ok(zones[limit]);assert.ok([25,50,75,100].includes(c.gate.atLeast));continue}
+          assert.ok(['practiced', 'chores', 'atLeast'].includes(field), field)
           assert.ok(Number.isInteger(limit) && limit > 0)
           if (field === 'practiced') assert.ok(limit <= words.filter(w => w.level <= i+1).length)
         }

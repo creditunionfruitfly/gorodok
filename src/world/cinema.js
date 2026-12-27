@@ -11,6 +11,186 @@ const between = (t,a,b) => ease(phase(t,a,b))
 const linear = (a,b,u) => a.map((v,i)=>mix(v,b[i],u))
 const stages = new WeakMap()
 
+// A closed stage beyond the tree line. The old rig stays in its seated
+// performance while the external desk microphone and tape transport move.
+const labX=112
+function laboratory(T,root,mesh,block) {
+  const room=new T.Group()
+  room.name='Архивная запись'
+  room.position.x=labX
+  root.add(room)
+  const ink=0x222c40, steel=0x697485, face=0x8795a4, oak=0x925b3e
+  const metal=0x3a4455, paper=0xf5dcad, copper=0xc8804e, red=0xb63320
+  // Batch the fixed furniture, instrument cases and record shelves.
+  const solids=[]
+  const box=(x,y,z,w,h,d,c)=>solids.push([x,y,z,w,h,d,c])
+  function lit(x,y,z,w,h,d,color) {
+    return mesh(room,new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color}),x,y,z)
+  }
+  function drum(x,y,z,r,h,c,rx=0,rz=0) {
+    const m=mesh(room,new T.CylinderGeometry(r,r,h,20),new T.MeshPhongMaterial({color:c}),x,y,z)
+    m.rotation.set(rx,0,rz)
+    return m
+  }
+  function torus(x,y,z,r,d,c) {
+    return mesh(room,new T.TorusGeometry(r,d,6,22),new T.MeshPhongMaterial({color:c}),x,y,z)
+  }
+  function prop(id,x,y,z,yaw) {
+    const item=buildProp(T,id)
+    room.add(item)
+    item.position.set(x,y,z)
+    item.rotation.y=yaw
+  }
+  box(0,-.061,1.1,6.9,.12,6.42,metal)
+  box(0,3.19,1.1,6.9,.16,6.42,ink)
+  box(0,1.58,-2,6.9,3.23,.14,0x46546a)
+  box(0,1.58,4.21,6.9,3.23,.14,0x46546a)
+  for(const s of [-1,1])box(s*3.39,1.58,1.1,.16,3.23,6.4,0x515c6e)
+  for(let i=-3;i<=3;i++){
+    box(i,1.53,-1.922,.024,3.07,.03,metal)
+    box(i,.001,1,.009,.003,6,ink)
+    box(0,.001,i+1,6.54,.003,.009,ink)
+  }
+  // Copper water main and the familiar wheel on the steel bulkhead.
+  drum(-.13,2.63,-1.73,.069,6.2,copper,0,E)
+  drum(-.95,1.29,-1.73,.054,2.67,copper)
+  for(let y of [.48,1.89,2.52])drum(-.95,y,-1.73,.087,.072,metal)
+  for(let x of [-2.81,-1.58,-.91,.12,1.14,2.14])drum(x,2.63,-1.73,.092,.092,ink,0,E)
+  box(-1.98,1.1,-1.79,1.48,2.27,.17,ink)
+  box(-1.98,1.1,-1.688,1.28,2.14,.09,steel)
+  for(let s of [-1,1])for(let i=0;i<7;i++)box(-1.98+s*.57,.22+i*.297,-1.628,.048,.048,.051,metal)
+  torus(-1.98,1.13,-1.545,.245,.032,ink)
+  drum(-1.98,1.13,-1.55,.069,.172,copper,E)
+  for(let i=0;i<3;i++)block(room,-1.98,1.13,-1.546,.026,.48,.021,ink).rotation.z=i*PI/3
+  // Folders with paper spine labels and an analog control cabinet.
+  for(let s of [-1,1])box(.69+s*.55,1.14,-1.53,.065,2.28,.51,ink)
+  for(let j=0;j<5;j++){
+    box(.69,.17+j*.485,-1.53,1.1,.048,.53,metal)
+    for(let i=0;i<8&&j<4;i++){
+      const h=.265+.046*((i*5+j*7)%4)
+      const x=.241+.124*i,y=.197+.485*j
+      box(x,y+h/2,-1.49,.117,h,.35,[0x6a3e38,0x977859,0x693a33,0xb48253,0x274758][(i+j)%5])
+      box(x,y+h*.65,-1.313,.082,.047,.006,paper)
+    }
+  }
+  for(let j=0;j<2;j++){
+    const x=1.76+j*.81
+    box(x,1.14,-1.57,.805,2.27,.55,ink)
+    for(let k=0;k<3;k++){
+      const y=.41+k*.733
+      box(x,y,-1.285,.763,.693,.036,steel)
+      box(x,y+.098,-1.238,.546,.307,.062,metal)
+      lit(x,y+.109,-1.196,.468,.235,.014,0xe6bb81)
+      block(room,x,y+.098,-1.181,.01,.16,.013,ink).rotation.z=(j-k+.5)*.49
+      for(let i=-2;i<=2;i++)box(x+i*.127,y-.184,-1.229,.076,.085,.091,ink)
+      lit(x+.249,y-.184,-1.18,.034,.036,.015,0xff8d25)
+    }
+  }
+  // Recording bench and stool.
+  box(0,.577,.479,2.52,.064,.901,oak)
+  for(let s of [-1,1])for(let z of [.102,.861])box(s*1.18,.27,z,.076,.55,.076,ink)
+  drum(0,.413,-.323,.23,.077,oak)
+  drum(0,.211,-.323,.035,.413,metal)
+  prop('радио',.882,.611,.39,-.315)
+  prop('портфель',.68,.009,-1.04,-.21)
+  for(let i=0;i<5;i++)box(.47+i*.004,.614+.005*i,.414,.325,.005,.425,paper)
+  box(.51,.642,.387,.015,.013,.247,0x362625)
+  // Portable recorder. The red lever sinks before the capstan spins up.
+  box(-.179,.646,.36,.351,.075,.352,ink)
+  box(-.179,.688,.36,.331,.014,.333,face)
+  box(-.179,.698,.346,.286,.012,.186,ink)
+  box(-.179,.705,.346,.267,.008,.163,paper)
+  box(-.179,.711,.343,.243,.007,.091,metal)
+  for(let j=0;j<7;j++)box(-.179,.698,.453+.009*j,.268,.006,.004,ink)
+  for(let i=-2;i<=2;i++)if(i!==0)box(-.165+i*.05,.646,.157,.042,.041,.048,steel)
+  const button=block(room,-.165,.651,.157,.047,.026,.048,red)
+  button.name='Кнопка записи'
+  const lamp=lit(-.319,.701,.224,.021,.008,.023,0x552727)
+  // A backlit tape counter sits between the hubs.
+  lit(-.179,.716,.343,.061,.004,.039,0xdd985f)
+  for(let i=-2;i<=2;i++)box(-.179+i*.012,.72,.331,.0018,.002,i%2?.005:.009,ink)
+  const needle=new T.Group()
+  room.add(needle)
+  needle.position.set(-.179,.722,.361)
+  block(needle,0,0,-.017,.0028,.002,.032,red)
+  for(let s of [-1,1]){
+    box(-.179,.711,.343+s*.06,.235,.002,.005,red)
+    for(let k of [-1,1])drum(-.179+k*.125,.71,.346+s*.071,.004,.003,ink)
+  }
+  const reels=[]
+  for(let s of [-1,1]){
+    const x=-.179+s*.075
+    drum(x,.717,.343,.043,.008,ink)
+    drum(x,.721,.343,.033,.003,steel)
+    drum(x,.722,.343,.025,.003,ink)
+    drum(x,.728,.343,.009,.004,ink)
+    const spool=new T.Group()
+    room.add(spool)
+    spool.position.set(x,.724,.343)
+    spool.name='Катушка'
+    for(let i=0;i<3;i++)block(spool,0,0,0,.007,.004,.05,paper).rotation.y=i*PI/3
+    reels.push(spool)
+  }
+  const mic=new T.Group()
+  room.add(mic)
+  mic.position.set(-.41,.61,.194)
+  drum(-.41,.623,.194,.089,.026,metal)
+  block(mic,0,.192,0,.021,.369,.027,steel)
+  block(mic,0,.399,0,.096,.124,.073,ink)
+  for(let i=0;i<6;i++)block(mic,0,.352+i*.018,.04,.087,.007,.009,face)
+  // Cathode-ray trace with a dim green phosphor grid.
+  box(-.886,.883,.424,.602,.544,.447,steel)
+  box(-.886,.924,.66,.505,.347,.055,ink)
+  box(-.886,.924,.691,.449,.297,.017,0x102c34)
+  for(let j=0;j<3;j++)drum(-1.04+j*.157,.698,.664,.038,.065,ink,E)
+  for(let i=-3;i<4;i++)box(-.886+i*.056,.924,.701,.002,.284,.002,0x386155)
+  for(let j=-2;j<=2;j++)box(-.886,.924+j*.052,.701,.429,.002,.002,0x386155)
+  const strip=new T.BufferGeometry()
+  const trace=new T.Float32BufferAttribute(new Float32Array(128*3),3)
+  strip.setAttribute('position',trace)
+  const line=new T.Line(strip,new T.LineBasicMaterial({color:0xadffad}))
+  line.frustumCulled=false
+  line.position.set(-.886,.924,.706)
+  room.add(line)
+  // A swinging lamp. The practical lights move with their shades.
+  const pendant=new T.Group()
+  room.add(pendant);pendant.position.set(-.43,3.1,.557)
+  block(pendant,0,-.49,0,.018,.994,.018,ink)
+  mesh(pendant,new T.CylinderGeometry(.096,.295,.181,18),new T.MeshPhongMaterial({color:ink}),0,-1.013,0)
+  mesh(pendant,new T.CylinderGeometry(.27,.279,.022,18),new T.MeshBasicMaterial({color:0xffe4b5}),0,-1.11,0)
+  const key=new T.PointLight(0xffc27e,3.65,4.42)
+  key.position.set(0,-1.17,0)
+  pendant.add(key)
+  const rim=new T.PointLight(0x84caff,2.55,3.85)
+  rim.position.set(.95,1.88,-.952)
+  room.add(rim)
+  const furniture=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshLambertMaterial(),solids.length)
+  const temp=new T.Object3D()
+  solids.forEach(([x,y,z,w,h,d,c],i)=>{
+    temp.position.set(x,y,z)
+    temp.scale.set(w,h,d)
+    temp.updateMatrix()
+    furniture.setMatrixAt(i,temp.matrix)
+    furniture.setColorAt(i,new T.Color(c))
+  })
+  room.add(furniture)
+  return t=>{
+    const rec=between(t,2.75,3.06)-between(t,9.4,9.69)
+    button.position.y=.651-.013*rec
+    lamp.material.color.set(rec>.5?0xff4538:0x552727)
+    needle.rotation.y=.7-rec*(.69+.36*sin(11*t)+.19*cos(17*t))
+    for(const spool of reels)spool.rotation.y=-4.7*Math.max(0,Math.min(6.5,t-2.91))
+    mic.rotation.x=-.223-.29*between(t,.12,2.34)+.03*sin(2.21*t)
+    pendant.rotation.z=.048*sin(2.28*t)
+    for(let i=0;i<trace.count;i++){
+      const f=i/127
+      const amp=.012+rec*(.061+.03*sin(8.7*t))
+      trace.setXYZ(i,(f-.5)*.42,amp*sin(f*PI*4.62-t*4.4)+.008*cos(t*3+11*f),0)
+    }
+    trace.needsUpdate=true
+  }
+}
+
 // Each shot specifies its end time, lens, start and end camera position,
 // and two points of interest. Hard cuts are intentional changes of angle.
 const shots = [
@@ -59,6 +239,12 @@ const shots = [
     [3.38,36, [23.57,1.68,-22.51],[22.77,1.57,-24.62],[23.12,1.32,-26.57],[23.06,1.4,-26.53]],
     [6.46,32, [38.32,1.67,23.54],[38.06,1.68,24.35],[36.37,1.64,24],[36.37,1.61,24]],
     [10,40, [33.73,1.64,24.29],[30.19,3.54,25.78],[36.58,1.42,24],[36.73,1.55,24.25]]
+  ],
+  [ // The cassette. A tape starts rolling in an earlier winter.
+    [2.43,40, [labX+1.56,1.65,3.52],[labX+.26,1.19,2.28],[labX,1.18,.02],[labX,1.03,.05]],
+    [4.85,37, [labX-.09,1.21,.673],[labX-.211,1.045,.555],[labX-.173,.687,.293],[labX-.179,.711,.324]],
+    [8.18,31, [labX-.68,1.278,.946],[labX+.06,1.193,.714],[labX-.03,1.188,-.154],[labX,1.222,-.188]],
+    [10,36, [labX-.415,1.183,.648],[labX-.218,1.12,.526],[labX-.191,.692,.331],[labX-.178,.696,.311]]
   ]
 ]
 
@@ -270,6 +456,7 @@ function setup(T,scene,camera,index) {
       spill.intensity=opening*2.42
     }
   }
+  if(index===8)state.update=laboratory(T,root,mesh,block)
   return state
 }
 
@@ -327,6 +514,9 @@ function blocking(actors,index,t) {
     walk('elena',[24.73,-26.39],[23.49,-26.43],.08,1.5,-1.76)
     pose('aleksei',36.43,23.72,E,'Together',.162)
     pose('maria',36.325,24.295,E,'Together',.162)
+  }else if(index===8) {
+    const reach=between(t,1.74,2.96)-between(t,9.44,9.91)
+    pose('father',labX,-.066+.067*reach,.08*sin(t*1.68),'Sit',0,.78)
   }
 }
 
@@ -335,6 +525,9 @@ export function film(T,scene,camera,actors,index,elapsed) {
   if(!state||state.index!==index) {
     endFilm(scene)
     state=setup(T,scene,camera,index)
+    if(index===8)state.restore=Object.values(actors).map(({root})=>({
+      root,position:root.position.clone(),yaw:root.rotation.y,visible:root.visible
+    }))
   }
   const t=Math.max(0,Math.min(10,elapsed))
   state.update(t)
@@ -346,6 +539,11 @@ export function film(T,scene,camera,actors,index,elapsed) {
 export function endFilm(scene) {
   const stage=stages.get(scene)
   if(!stage)return
+  for(const {root,position,yaw,visible} of stage.restore||[]){
+    root.position.copy(position)
+    root.rotation.y=yaw
+    root.visible=visible
+  }
   for(const object of stage.hidden)object.visible=true
   scene.remove(stage.root)
   stage.root.traverse(obj=>{

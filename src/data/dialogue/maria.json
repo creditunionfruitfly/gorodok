@@ -83,7 +83,9 @@
         },
         "flag": "q2_1_1",
         "gate": {
-          "practiced": 1
+          "practiced": 1,
+          "zone": "lake",
+          "atLeast": 25
         }
       }
     ]
@@ -126,7 +128,8 @@
         },
         "flag": "q4_2_1",
         "gate": {
-          "practiced": 2
+          "practiced": 2,
+          "flag": "q2_1_1"
         }
       }
     ]

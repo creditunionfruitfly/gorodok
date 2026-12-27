@@ -51,10 +51,11 @@ const beats=[
   [[1.7,[-21.388,1.71,30.634]],[4.15,'aleksei'],[7.01,'yuri'],[9.62,'aleksei']],
   [[1.32,[30.239,1.25,-24]],[4.81,'aleksei'],[6.82,[29.41,.825,-24]],[8.97,'maria']],
   [[1.31,'aleksei'],[5.62,'aleksei'],[7.38,'maria'],[9.43,'sveta']],
-  [[2.23,'elena'],[5.85,'maria'],[9.82,'aleksei']]
+  [[2.23,'elena'],[5.85,'maria'],[9.82,'aleksei']],
+  [[1.42,'father'],[3.42,[111.821,.724,.343]],[6.9,'father'],[9.7,[111.821,.724,.343]]]
 ]
 
-test('All eight films frame their actors and inserts on desktop and portrait phones',t=>{
+test('All nine films frame their actors and inserts on desktop and portrait phones',t=>{
   withCanvas(t)
   const scene=new T.Scene()
   const actors=castIn(scene)
@@ -66,11 +67,11 @@ test('All eight films frame their actors and inserts on desktop and portrait pho
         camera.updateMatrixWorld()
         const person=typeof target==='string'?actors[target]:null
         if(person)assert.ok(person.root.visible)
-        const aim=person?person.root.position.clone().add(new T.Vector3(0,1.5,0)):new T.Vector3(...target)
+        const aim=person?person.root.position.clone().add(new T.Vector3(0,index===8?1.24:1.5,0)):new T.Vector3(...target)
         const {x,y,z}=aim.project(camera)
         assert.ok(z>=-1 && z<=1 && Math.abs(x)<.99 && y<.86 && y>-.8,
           'Shot '+index+' at '+elapsed+'s loses '+target+' at '+aspect+' ('+x+', '+y+', '+z+')')
-        assert.equal(actors.father.root.visible,false)
+        assert.equal(actors.father.root.visible,index===8)
       }
       endFilm(scene)
       assert.equal(camera.fov,56)
@@ -94,7 +95,7 @@ test('Skipping, switching chapters and replaying a film releases props and resto
   const residents=[...scene.children]
   film(T,scene,camera,actors,0,.01)
   assert.equal(bin.visible,false)
-  for(const i of [6,3,4,2,1,5,7,7]){
+  for(const i of [6,3,4,2,1,5,8,7,7]){
     film(T,scene,camera,actors,i,0)
     assert.equal(bin.visible,true)
     assert.equal(sign.visible,false)
@@ -124,4 +125,33 @@ test('Skipping, switching chapters and replaying a film releases props and resto
     assert.deepEqual(scene.children,residents)
     assert.equal(camera.fov,51)
   }
+})
+
+
+test('Skipping the cassette flashback mid-recording returns the cast to the village',t=>{
+  withCanvas(t)
+  const scene=new T.Scene()
+  const camera=new T.PerspectiveCamera(63,9/16,.07,190)
+  const actors=castIn(scene)
+  actors.father.root.visible=false
+  actors.aleksei.root.position.set(28.4,0,-24)
+  const count=scene.children.length
+  film(T,scene,camera,actors,8,1.3)
+  const reel=scene.getObjectByName('Катушка')
+  const button=scene.getObjectByName('Кнопка записи')
+  const initial=button.position.y
+  assert.equal(actors.father.current,'Sit')
+  assert.equal(actors.aleksei.root.visible,false)
+  assert.ok(actors.father.root.position.x>90)
+  film(T,scene,camera,actors,8,4.13)
+  assert.ok(button.position.y<initial)
+  assert.ok(Math.abs(reel.rotation.y)>1)
+  endFilm(scene)
+  assert.equal(camera.fov,63)
+  assert.equal(actors.father.root.visible,false)
+  assert.equal(actors.father.root.position.x,0)
+  assert.equal(actors.aleksei.root.visible,true)
+  assert.deepEqual(actors.aleksei.root.position.toArray(),[28.4,0,-24])
+  assert.equal(scene.getObjectByName('Катушка'),undefined)
+  assert.equal(scene.children.length,count)
 })

@@ -4,6 +4,8 @@
 
 Aleksei gets off a bus outside Tomsk in the middle of winter. His first clue is a patch of open water that should have frozen months ago. Follow Maria, Ivan, Olga, Sergey and Elena through seven chapters, investigate the missing records, and decide how the computing center can return heat to the town.
 
+![Aleksei arrives at the bus stop](docs/station.webp)
+
 ## Play
 
 Click **Начать игру**. Hover over Russian to see English or tap **РУ** to switch the display. Choose a reply by clicking it. The small speaker beside a reply lets you hear Aleksei before committing.
@@ -22,7 +24,9 @@ The village clock pauses during conversations and notebook use. Ivan works from 
 
 ### Russian on a walk
 
-Click a building, tree, sign or chore object to hear a Russian word. An object's name appears first, with an English gloss on early encounters. Speaker controls allow normal and slower playback. Some items carry a pair of sentences contrasting identification with action. Each chapter adds 150 items. Click the district name to explore that area's words and practice listening. Correct answers in context or in listening practice count toward mastery. A word needs three successful uses separated by increasing review intervals. Extra dialogue options reward practice.
+![Maria greets Aleksei in Russian. Replay her line, listen to a word or choose what to say.](docs/maria.webp)
+
+Click a building, tree, sign or chore object to hear a Russian word. An object's name appears first, with an English gloss on early encounters. Speaker controls allow normal and slower playback. Some items carry a pair of sentences contrasting identification with action. Each chapter adds 150 items. Click the district name to explore that area's words and practice listening. Correct answers in context or in listening practice count toward mastery. A word needs three successful uses separated by increasing review intervals. Extra dialogue options reward practice. Clean up at the lake before asking Maria about it to take a temperature reading you can publish together later. Open the notebook and choose Дела → Озеро to find the nearest job there.
 
 Daily work includes sorting five waste streams, watering planters, repairing benches, cleaning graffiti and unblocking drains. Each job improves the district by a quarter. Clear paths, flowers and wildlife mark recovery. Daily jobs return at midnight. Tokens keep score.
 
@@ -38,13 +42,14 @@ npm run build
 npx playwright install --with-deps --only-shell chromium
 npm run smoke
 node tests/story.mjs
+LAKE_ROUTE=1 node tests/story.mjs
 ```
 
-The smoke test serves the built site itself. Set GAME_URL to check a deployed copy instead. Set CHROMIUM_PATH to use an existing Chromium executable. The long story test disables draw calls and advances the simulation clock for continuous navigation testing. The smoke test exercises the real WebGL renderer, conversation, recycling, vocabulary, save and load paths. The Pages workflow runs on pushes to main and can be started manually. Set Settings → Pages → Source to GitHub Actions.
+The smoke test serves the built site itself. Set GAME_URL to check a deployed copy instead. Set CHROMIUM_PATH to use an existing Chromium executable. The long story test disables draw calls and advances the simulation clock for continuous navigation testing. Its second route cleans up the lakeshore, shares the temperature reading and unlocks the greenhouse ending. The smoke test exercises the real WebGL renderer, conversation, recycling, vocabulary, save and load paths. The Pages workflow runs on pushes to main and can be started manually. Set Settings → Pages → Source to GitHub Actions.
 
 ## Scope of this version
 
-The 3D streets, lake, old house and energy facility form an eight-district block. Interiors use the original illustrated location plates at interaction points. The village uses procedurally painted WebP textures and stylized geometry. Thirteen Blender characters have skinned, Draco-compressed meshes. Their gestures include talking and dynamic jaw movement. The eight ten-second films run in the game engine. The story adapts the original outline with new dialogue and recovers the two lead portraits and lake scene from the reference recording. Nikolai appears in the archive through a portrait and written transcript.
+The 3D streets, lake, old house and energy facility form an eight-district block. Interiors use the original illustrated location plates at interaction points. The village uses painted WebP textures with photorealistic wood, snow, brick and granite detail maps and stylized geometry. Thirteen Blender characters have skinned, Draco-compressed meshes. Their gestures include talking and dynamic jaw movement. The nine ten-second films run in the game engine. The story adapts the original outline with new dialogue and recovers the two lead portraits and lake scene from the reference recording. Nikolai appears in the archive in a laboratory flashback with a portrait and written transcript.
 
 The curriculum has 1,050 unique words across 70 topics. Those words share 14 WebP label atlases. A subset has distinct physical props and case pairs. Audio includes 1,050 word readings, 120 case prompts and 98 character cues. Speech is synthesized and can vary in emphasis or pronunciation. There is no phoneme-level lip sync. Spoken cues use mono Ogg Opus and WebM Opus at 32 kbps, with M4A AAC fallback. The source rate for encoding is 24 kHz. Opus decoders may report a 48 kHz clock. The music, ambience and foley use separate stereo banks.
 

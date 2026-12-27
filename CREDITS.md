@@ -2,7 +2,7 @@
 
 ## Story and art
 
-The original Городок project supplied the seven-chapter story, portraits, location illustrations and screen recording that guided this adaptation. The title illustration was generated for this edition. The village textures, Blender characters, rigs, animation clips and Three.js props were created procedurally for the game.
+The original Городок project supplied the seven-chapter story, portraits, location illustrations and screen recording that guided this adaptation. The title illustration and the detail sheet for timber, granite, snow and brick were generated for this edition. The village textures, Blender characters, rigs, animation clips and Three.js props were created procedurally for the game.
 
 ## Sound
 

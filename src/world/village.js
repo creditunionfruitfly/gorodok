@@ -32,10 +32,33 @@ export function createVillage(T, scene) {
   grit.wrapS=grit.wrapT=T.RepeatWrapping
   grit.magFilter=T.LinearFilter; grit.minFilter=T.LinearMipMapLinearFilter
   grit.generateMipmaps=true; grit.needsUpdate=true
+  // One shared albedo sheet. Mirror each tile at its edges to keep the snow,
+  // setts and timber continuous without bleeding into adjacent materials.
+  const surfaces = texture('detail')
+  const tileShader = `
+    uniform sampler2D surfaces;
+    vec3 surfaceAt(vec2 tile, vec2 coords) {
+      vec2 uv = abs(fract(coords * 0.5) * 2.0 - 1.0);
+      return texture2D(surfaces, tile + 0.005 + uv * 0.49).rgb;
+    }
+  `
   ground.material.onBeforeCompile=shader=>{
     shader.uniforms.grit={value:grit}
-    shader.fragmentShader='uniform sampler2D grit;\n'+shader.fragmentShader.replace(
-      '#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb*=.876+.248*texture2D(grit,vMapUv*36.).r;')
+    shader.uniforms.surfaces={value:surfaces}
+    shader.fragmentShader=tileShader+'uniform sampler2D grit;\n'+shader.fragmentShader.replace(
+      '#include <map_fragment>', `#include <map_fragment>
+        vec2 meters = (vMapUv - 0.5) * 96.0;
+        vec2 lane = min(abs(meters), abs(abs(meters) - 24.0));
+        float edge = min(min(lane.x,lane.y), length(meters + vec2(24.,0.))-4.0);
+        float whiteCover = smoothstep(.36,.77,diffuseColor.b);
+        float snowDepth = max(whiteCover,smoothstep(1.86,2.85,edge));
+        vec3 granite = surfaceAt(vec2(0.,.5),meters * vec2(.45,.60));
+        vec3 frost = surfaceAt(vec2(0.),meters * .4);
+        vec3 base = diffuseColor.rgb;
+        vec3 street = mix(base, granite * (base * .69 + .94),.82);
+        vec3 snowy = base * (.29 + .93 * frost);
+        diffuseColor.rgb = mix(street,snowy,snowDepth) * (.92+.16*texture2D(grit,vMapUv*36.).r);
+      `)
   }
   ground.position.y=-.008
   ground.receiveShadow=true
@@ -50,10 +73,21 @@ export function createVillage(T, scene) {
   const material=new T.MeshLambertMaterial({map:texture('atlas'),vertexColors:true})
   material.onBeforeCompile=shader=>{
     shader.uniforms.night=night
+    shader.uniforms.surfaces={value:surfaces}
     shader.vertexShader='attribute float lit; varying float glow;\n'+
       shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nglow = lit;')
-    shader.fragmentShader='uniform float night; varying float glow;\n'+
-      shader.fragmentShader.replace('#include <emissivemap_fragment>',
+    shader.fragmentShader=tileShader+'uniform float night; varying float glow;\n'+
+      shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+        vec2 atlas = vec2(vMapUv.x,1.0-vMapUv.y)*8.0;
+        vec2 board = vec2(atlas.x,1.-atlas.y);
+        vec3 timber = surfaceAt(vec2(.5,.5),board*vec2(2.0,1.0));
+        vec3 masonry = surfaceAt(vec2(.5,0.),board*vec2(2.,1.5));
+        if (atlas.y < 1.0 && atlas.x >= 1.0 && atlas.x < 2.0) {
+          diffuseColor.rgb *= .31 + 1.07*timber;
+        } else if (atlas.y < 1.0 && atlas.x >= 3.0 && atlas.x < 4.0) {
+          diffuseColor.rgb *= .54 + 1.30*masonry;
+        }
+      `).replace('#include <emissivemap_fragment>',
       '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * glow * (.18 + night * 1.55);')
   }
   const newBatch=()=>({p:[],c:[],uv:[],lit:[],index:[]})
