@@ -32,6 +32,10 @@ for(const id of Object.keys(cast)){
   }
   write(name,tree)
 }
+for (const [actor,lines] of Object.entries(read('neighbors'))) {
+ const marks=[0,5.43,12.01,17.5]
+ script[actor+'2']=lines.map(({ru,clipKey},i)=>({clipKey,window:marks.slice(i,i+2),ru,delivery:cast[actor].voice}))
+}
 write('chapters',chapters)
 fs.writeFileSync('tools/script.json',JSON.stringify(script,null,2)+'\n')
 console.log(Object.entries(script).map(([name,v])=>[name,v.length,v.at(-1).window[1]]))

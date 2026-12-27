@@ -7,7 +7,7 @@ const code = 'Р-17'
 export function createCampus(T,group,id) {
   if (id!=='archive' && id!=='university') throw Error('Unknown campus interior '+id)
   const archive=id==='archive'
-  const W=4.94,D=4.11,H=3.84,spawn=[0,2.64],boxes=[],items=[]
+  const W=4.94,D=4.11,H=3.84,spawn=[0,1.4],boxes=[],items=[]
   const {PI,cos,sin,abs}=Math, turn=PI/2,sides=[-1,1]
   const dark=0x242331,ink=0x19232a,metal=0x414f57,tin=0x9eabaa,brass=0xd6a449,ochre=0xa67939
   const walnut=0x59372c,chestnut=0x91472d,mahogany=0x6a3023,parchment=0xf9d59a,ivory=0xf4e7c5

@@ -30,7 +30,7 @@ try {
       await page.screenshot({ path: '/tmp/game-' + name + '.png' })
     }
   }
-  const b = (k) => page.locator('[data-cmd="' + k + '"]:visible').first()
+  const b = (k) => page.locator('button[data-cmd="' + k + '"]:visible').first()
   const click = async (k) => {
     console.log(k)
     await b(k).click()
@@ -50,7 +50,7 @@ try {
         WebGL2RenderingContext.prototype[k] = () => {}
     })
   const s = fresh()
-  Object.assign(s, { area: 'home', pos: [0, 3.25], step: 3, money: 25 })
+  Object.assign(s, { area: 'home', pos: [0, 1.85], step: 3, money: 25 })
   await page.addInitScript((x) => {
     localStorage.setItem('gorodok.1.resume', JSON.stringify(x))
   }, s)
@@ -67,6 +67,7 @@ try {
   await click('next')
   await visit('fridge')
   await click('do:open')
+  if (await b('skip').isVisible()) await click('skip')
   await snap('fridge')
   await visit('stove')
   await click('do:cook')
@@ -75,6 +76,7 @@ try {
   await click('hintFood')
   await click('add:молоко')
   await click('add:овсянка')
+  if (await b('skip').isVisible()) await click('skip')
   await visit('table')
   await click('do:eat')
   if (await b('skip').isVisible()) await click('skip')
@@ -90,6 +92,7 @@ try {
   ]) {
     await visit(id)
     await click('do:' + key)
+    if (await b('skip').isVisible()) await click('skip')
   }
   await visit('bed')
   await click('do:sleep')
@@ -111,8 +114,12 @@ try {
   await visit('exit')
   await where('village')
   await visit('shop')
+  await where('shop')
+  await visit('counter')
   await click('buy:яйцо')
   await click('close')
+  await visit('exit')
+  await where('village')
   await visit('bus')
   await b('ride:tomskBus').waitFor()
   await snap('ticket')
@@ -122,7 +129,11 @@ try {
   await where('tomsk')
   await snap('tomsk')
   await visit('cafe')
+  await where('cafe')
+  await visit('counter')
   await click('order:суп')
+  await visit('exit')
+  await where('tomsk')
   await visit('tomskBus')
   await click('ride:lakeBus')
   if (await b('skip').isVisible()) await click('skip')

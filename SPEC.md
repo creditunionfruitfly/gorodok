@@ -8,11 +8,18 @@ Aleksei explores a winter village near Tomsk. The seven chapters follow the orig
 - Save images as WebP. Deliver Russian audio as Ogg Opus alongside the WebM and M4A variants below.
 - Publish the tested site from main with GitHub Pages.
 
+## Streets, interiors and inventory
+
+- Measure the outdoor plans in metres, with north at negative Z. Four north–south streets and three cross streets form the village grid. The westward extension adds two blocks. The numbered map and the playable entrances use the same coordinates. Reserve a three-metre path from each entrance to its street. Allow no bench, planter or lamp on the approach.
+- Provide 22 village and 12 Tomsk interiors. Keep the camera behind Aleksei during exploration. Use the first solid surface for picking. In the cottage, retain per-triangle ownership across batching and track moving fixtures. Walking to objects turns Aleksei to face them.
+- Save the equipped item, owned items, servings, completed deliveries and applied quest items in `bag`. Recover story items from earlier `flags` on load. Keep address visits in `visits`, listening successes in `found` and the active prompt in `listeningAt`. A delivery removes the parcel and pays six tokens. The first successful listening challenge per address pays two.
+- Add w1201–w1275 across five topics. Keep previous vocabulary, chapter and interaction IDs stable. The seven required items are the lens, plan, wrench, flash drive, safe key, cassette and report. No item requires spending tokens.
+
 ## Home and Tomsk expansion
 
 - Keep all seven chapters. In chapter one, make tea and read Maria’s message at home. In chapter two, inspect the museum model. In chapter three, visit the study, request plans at the Tomsk archive and check the identifier at the university. Cook for volunteers in chapter four. Search the library and back up the report at home in chapter five. Recover the contract and tape inside the bunker in chapter six. Return to the village hearing in chapter seven.
 - Store the current area in `area`. Store needs, pantry counts, meal, daily flags and cumulative activity counts under `life`. Default earlier saves to the village with a stocked house. Keep time, vocabulary, choices, album and village progress across areas.
-- Use the local interaction and collision coordinates of each interior. Navigation uses a 25 cm grid indoors. The objective resolver selects an exit, bus, entrance or interaction according to the current area. Bus 17 has five stops. Round the next departure up to the next half hour and use the absolute difference in stop offsets as travel time. Skipping the scene has the same cost in game time.
+- Use the local interaction and collision coordinates of each interior. Navigation uses a 25 cm grid indoors. The objective resolver selects an exit, bus, entrance or interaction according to the current area. Bus 17 has six stops, including Cedar Street. Round the next departure up to the next half hour and use the absolute difference in stop offsets as travel time. Skipping the scene has the same cost in game time.
 - Extend w0001–w1050 with 75 domestic words and 75 travel and city words, preserving all previous keys. The house and Tomsk use separate lesson districts. Recipes listen for ingredients, deplete stock only on success and support replay and bilingual hints.
 - Use the portrait-detail character budget in AGENTS.md. Compare the seven main models with the original artwork in docs/cast.webp and retain the independent tests for all 13 rigs.
 

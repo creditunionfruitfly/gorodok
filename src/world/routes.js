@@ -1,20 +1,14 @@
 import { step } from '../narrative/story.js'
 export const destinations = {
+  cedarBus: ['Кедро́вая у́лица', 'Cedar Street', -8],
   bus: ['Городо́к', 'Village', 0],
   marketBus: ['Ры́нок', 'Market', 6],
   lakeBus: ['О́зеро', 'Lake', 12],
   plantBus: ['Энергоце́нтр', 'Energy center', 21],
   tomskBus: ['Томск · Пло́щадь Ле́нина', 'Tomsk · Lenin Square', 110],
 }
-export const rooms = {
-  home: 'village',
-  museum: 'village',
-  old: 'village',
-  library: 'village',
-  bunker: 'village',
-  archive: 'tomsk',
-  university: 'tomsk',
-}
+import { rooms } from './addresses.js'
+export { rooms }
 export function objective(q = step()) {
   if (!q) return {}
   if (q.room) return { area: q.room, id: q.action }

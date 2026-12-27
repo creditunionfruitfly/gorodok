@@ -318,3 +318,23 @@
 портфе́ль:briefcase|спра́вка:certificate / information|бланк:blank form|заявле́ние:application|формуля́р:record card
 храни́лище:storage vault|сотру́дник:staff member|о́пись:inventory|фонд:archival collection|запро́с:inquiry / request
 запо́лнить:to fill out|пода́ть:to submit|получи́ть:to receive|подписа́ть:to sign|заве́рить:to certify
+@ 1,2,4 market Из пекарни в кафе
+бу́лочка:bread roll|бато́н:loaf of white bread|мука́:flour|те́сто:dough|печь:oven / stove
+весы́:scales|чек:receipt|це́нник:price tag|витри́на:display case|меню́:menu
+самова́р:samovar|ва́за:vase|буке́т:bouquet|ро́за:rose|тюльпа́н:tulip
+@ 1,2,3 lane По соседству
+посы́лка:parcel|ма́рка:stamp|откры́тка:postcard|гло́бус:globe|па́рта:school desk
+мел:chalk|каранда́ш:pencil|лине́йка:ruler|гра́дусник:clinical thermometer|бинт:bandage
+лека́рство:medicine|реце́пт:prescription / recipe|табле́тка:pill|врач:doctor|пацие́нт:patient
+@ 2,4,6 tomsk Сцена и ремёсла
+сце́на:stage|за́навес:curtain|афи́ша:show poster|пиани́но:piano|но́ты:sheet music
+лю́стра:chandelier|ико́на:icon|крест:cross|ко́локол:bell|ма́ятник:pendulum
+верста́к:workbench|тиски́:vise|гра́бли:rake|се́но:hay|бо́чка:barrel
+@ 1,3,5 workshop В мастерской
+мольбе́рт:easel|кисть:paintbrush|полотно́:canvas|пали́тра:palette|карти́на:painting
+резьба́:carving|игру́шка:toy|матрёшка:nesting doll|башма́к:shoe|ва́ленки:felt boots
+гита́ра:guitar|пече́нье:cookies|пря́ник:gingerbread|паке́тик:small bag|бараба́н:drum
+@ 1,3,6 station В рюкзаке
+фле́шка:USB drive|лу́па:magnifying glass|термо́метр:thermometer|термо́с:vacuum flask|апте́чка:first aid kit
+рыча́г:lever|диктофо́н:voice recorder|шка́фчик:locker|квита́нция:payment slip|секундоме́р:stopwatch
+гости́нец:small gift|на́личник:window surround|изба́:log house|палиса́дник:front garden|ви́траж:stained glass

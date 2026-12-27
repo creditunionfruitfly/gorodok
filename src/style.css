@@ -1118,3 +1118,191 @@ button.stack {
     font-size: 12px;
   }
 }
+.gear {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: #23374e;
+}
+.gear.required {
+  border-color: var(--accent);
+}
+.gear .badge {
+  color: var(--accent);
+  display: grid;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  place-items: center;
+  background: var(--ink);
+}
+.gear .badge svg {
+  width: 26px;
+  height: 26px;
+}
+.gear .answer {
+  min-height: 40px;
+  padding: 8px 18px;
+}
+#held {
+  right: var(--space);
+  bottom: calc(var(--space) + 56px);
+}
+#held button {
+  background: var(--night);
+  color: var(--accent);
+}
+.map .panel {
+  width: min(1040px, 100%);
+}
+.map header h2,
+.panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
+  padding: 0 20px;
+  gap: 12px;
+  min-height: 0;
+  overflow: auto;
+}
+.atlas > div:first-child {
+  padding: 10px 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+}
+.townPlan {
+  display: block;
+  width: 100%;
+  max-height: 54dvh;
+  border-radius: 12px;
+  background: #d1e4e2;
+  touch-action: manipulation;
+}
+.townPlan .marker {
+  cursor: pointer;
+  outline: 0;
+}
+.townPlan .marker:is(:hover, :focus, .highlight) circle:nth-child(2) {
+  stroke: #ffdf65;
+  stroke-width: 0.7;
+  fill: #ac4828;
+}
+.addresses {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px 5px;
+}
+.addresses .entry {
+  flex: none;
+  padding: 10px;
+  font-size: 14px;
+  text-align: left;
+}
+.addresses .entry.highlight {
+  background-color: #365775;
+}
+.addresses .entry b {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.addresses small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.legend,
+.legend > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+}
+.legend span {
+  gap: 5px;
+}
+.legend i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.mapIntro {
+  font-size: 15px;
+  min-height: 22px;
+  color: #e2ecfa;
+  font-weight: 700;
+}
+.mapIntro b {
+  color: var(--accent);
+}
+.townPlan .marker text {
+  pointer-events: none;
+}
+@media (max-width: 745px) {
+  .atlas {
+    display: block;
+    padding: 0 10px;
+  }
+  .addresses {
+    overflow: visible;
+  }
+  .map header,
+  .map footer {
+    padding: 10px;
+  }
+  .map footer button {
+    font-size: 12px;
+    padding: 6px 10px;
+    min-height: 35px;
+  }
+  .map .legend {
+    gap: 8px;
+  }
+  .map .legend > span {
+    font-size: 11px;
+  }
+  .map .panel {
+    max-height: 95dvh;
+  }
+  .map h2 {
+    font-size: 18px;
+  }
+  #global.inworld {
+    gap: 3px;
+  }
+  #global.inworld button {
+    min-width: 33px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 6px;
+  }
+  #held {
+    bottom: calc(var(--space) + 95px);
+  }
+}
+#held {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-end;
+}
+#held:empty {
+  display: none;
+}
+.townPlan .marker:is(:hover, :focus, .highlight) text {
+  fill: white;
+}
+.addresses .entry .ico {
+  width: 16px;
+  color: #78d6b5;
+}

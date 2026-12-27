@@ -173,7 +173,7 @@ function checkAnimations(model,bin,name) {
     assert.ok(model.animations.some(a=>a.channels.some(c=>c.target.node === joints.get(key))),name + ' animates ' + key)
   }
   if (name === 'aleksei') {
-    for (const key of ['Eat','Drink','Sleep']) assert.ok(clips.has(key),name + ' needs ' + key)
+    for (const key of ['Eat','Drink','Sleep','Stir','Scrub','Type','Reach','Rinse','Fold','Read','Stow']) assert.ok(clips.has(key),name + ' needs ' + key)
     assert.ok(joints.has('Pack'))
     assert.ok(model.animations.every(a=>a.channels.every(c=>c.target.node !== joints.get('Pack'))),
       'Indoor visibility must remain independent of animation')

@@ -59,7 +59,7 @@ def compile_curriculum():
                 n = len(entries)
                 if n < 1050:
                     assert level == 1+n//150, (n, topic, level)
-                else:
+                elif n < 1200:
                     assert zone == ('home' if n < 1125 else 'tomsk'), (n, zone)
                 key = f'w{n+1:04d}'
                 entries.append(dict(wordId=key, ru=ru, plain=plain, en=en,
@@ -67,7 +67,7 @@ def compile_curriculum():
                                     audioBank=f'zone_{n//75:02d}', clipKey=key))
     for k, size in topics.items():
         assert size == 15, (k,size)
-    assert len(entries) == 1200
+    assert len(entries) == 1275
     for level in range(1,8):
         assert {e['zoneId'] for e in entries if e['level']==level} == ZONES, level
     by_name = {e['plain']: e for e in entries}

@@ -1,5 +1,9 @@
 import * as T from 'three'
 import { S } from '../core/state.js'
+import { addresses, venueArt, busLocations, hostFor } from './addresses.js'
+import { villageDoors } from './villagePlan.js'
+import { cityDoors } from './cityPlan.js'
+import { createRoom } from './rooms.js'
 import { lex, step } from '../narrative/story.js'
 import { navigation, dist, angle } from './paths.js'
 import { createCottage } from './cottage.js'
@@ -59,8 +63,88 @@ export function createPlaces(scene, base, local, baseNav, actors) {
     r.items[id] = e
     r.all.push(e)
   }
-  for (const [id, p] of Object.entries({ marketBus: [-21.5, 2.5], lakeBus: [21, 21.5], plantBus: [-26.8, -21.4] }))
-    station(regions.village, id, 'остановка', p, destinations[id], 'bus')
+  for (const [id, p] of Object.entries(busLocations))
+    if (id !== 'bus') station(regions.village, id, 'остановка', p, destinations[id], 'bus')
+  function addDoors(r, defs) {
+    for (const d of defs) {
+      const e = {
+        ...d,
+        type: 'door',
+        root: r.group,
+        word: lex[d.word],
+        art: venueArt[d.id],
+        name: { ru: d.ru, en: d.en },
+        height: d.at[1],
+      }
+      r.all.push(e)
+      r.items[d.id] = e
+    }
+  }
+  addDoors(regions.village, villageDoors)
+  const routes = {
+    pavel: [
+      [-1, 17],
+      [3, -10],
+      [14.4, -13.6],
+    ],
+    anya: [
+      [-12, 0],
+      [-14, -12],
+      [1.5, 17],
+    ],
+    boris: [
+      [14, -8],
+      [10.21, 0],
+      [-12, 2],
+    ],
+    nina: [
+      [13.8, -14],
+      [-5, 4],
+      [3.1, 15],
+    ],
+  }
+  function walkers(r) {
+    for (const [id, coords] of Object.entries(routes)) {
+      const a = actors[id]
+      const route = coords.map((pt) => r.nav.openAt(pt))
+      const e = {
+        id,
+        type: 'npc',
+        name: a.name,
+        root: a.root,
+        play: (...args) => a.play(...args),
+        height: a.height,
+        eyeHeight: a.eyeHeight,
+        route,
+        pos: route[0],
+      }
+      r.all.push(e)
+      r.items[id] = e
+    }
+  }
+  function cityLife(dt, snap = false) {
+    const r = regions.tomsk
+    for (const [i, id] of Object.keys(routes).entries()) {
+      const e = r.items[id],
+        seg = (Math.floor(S.time / 40) + i) % e.route.length
+      if (snap || e.seg !== seg) {
+        e.seg = seg
+        if (snap) e.pos = e.route[(seg + 2) % 3].slice()
+        e.path = r.nav.path(e.pos, e.route[seg])
+      }
+      const next = e.path[0]
+      if (next) {
+        const h = angle(e.pos, next),
+          d = Math.min(dt * 1.15, dist(e.pos, next))
+        e.pos = [e.pos[0] + d * Math.sin(h), e.pos[1] + d * Math.cos(h)]
+        if (dist(e.pos, next) < 0.02) e.path.shift()
+        e.root.rotation.y = h
+      } else if (dist(S.pos, e.pos) < 4) e.root.rotation.y = angle(e.pos, S.pos)
+      e.play(next ? 'Walk' : 'Idle')
+      e.root.visible = true
+      e.root.position.set(e.pos[0], 0, e.pos[1])
+    }
+  }
   function ensure(id) {
     if (regions[id]) return regions[id]
     const group = new T.Group()
@@ -76,17 +160,30 @@ export function createPlaces(scene, base, local, baseNav, actors) {
       const { boxes, update, scan, stops } = createTomsk(T, group)
       Object.assign(r, { nav: navigation(boxes), update, scan, spawn: [0, 18] })
       station(r, 'tomskBus', 'автовокзал', stops.bus, destinations.tomskBus, 'bus')
-      station(r, 'archive', 'архив', stops.archive, ['Архи́в', 'Archive'], 'archive')
-      station(r, 'university', 'университет', stops.university, ['Университе́т', 'University'], 'university')
-      station(r, 'cafe', 'кафе', stops.cafe, ['Кафе́', 'Café'], 'cafe')
-      station(r, 'cityMarket', 'рынок', stops.market, ['Ры́нок', 'Market'], 'cityMarket')
+      addDoors(r, cityDoors)
+      walkers(r)
     } else {
-      const factory = id === 'home' ? createCottage : rooms[id] === 'tomsk' ? createCampus : createInvestigation
-      const { boxes, spawn, items, update } = factory(T, group, id)
-      Object.assign(r, { spawn, nav: navigation(boxes, true), update })
+      const data =
+        id === 'home'
+          ? createCottage(T, group)
+          : ['archive', 'university'].includes(id)
+            ? createCampus(T, group, id)
+            : ['museum', 'library', 'old', 'bunker'].includes(id)
+              ? createInvestigation(T, group, id)
+              : createRoom(T, group, addresses[id])
+      const { boxes, spawn, items, update } = data
+      Object.assign(r, { boxes, spawn, nav: navigation(boxes, true), update, hasDishes: () => S.life.dirty > 0 })
       for (const obj of items) {
         const e = { ...obj, area: id, root: group, type: 'fixture', word: lex[obj.word], height: obj.at[1] }
         if (e.id === 'exit') e.name = { ru: 'Вы́ход', en: 'Exit' }
+        if (e.id === 'host') {
+          e.person = hostFor(id)
+          const a = actors[e.person]
+          e.name = a.name
+          e.root = a.root
+          e.play = (...args) => a.play(...args)
+        }
+        if (!e.word) throw Error('Missing word ' + id + ' ' + obj.word)
         r.items[e.id] = e
         r.all.push(e)
       }
@@ -97,7 +194,15 @@ export function createPlaces(scene, base, local, baseNav, actors) {
     const r = ensure(id)
     for (const z in regions) regions[z].group.visible = z === id
     for (const a of Object.values(actors)) a.root.visible = a.id === 'aleksei' || id === 'village'
-    actors.aleksei.setIndoor?.(id === 'home')
+    actors.aleksei.setIndoor?.(!!rooms[id])
+    if (id === 'tomsk') cityLife(0, true)
+    const host = r.items?.host
+    if (host) {
+      host.root.visible = true
+      host.root.position.set(host.at[0], 0, host.at[2])
+      host.root.rotation.y = 0
+      host.play('Idle')
+    }
     return r
   }
   const current = () => ensure(S.area)
@@ -114,11 +219,12 @@ export function createPlaces(scene, base, local, baseNav, actors) {
     let nearest,
       score = Infinity
     for (const e of r.all) {
-      const target = e.at ? [e.at[0], e.at[2]] : e.pos
+      if (e.area === 'home' && e.id === 'dishes' && !r.hasDishes()) continue
+      const target = e.at && e.type !== 'door' ? [e.at[0], e.at[2]] : e.pos
       const d = dist(S.pos, target)
       if (d > (e.at ? 2.4 : 2.6) || !r.nav.clear(S.pos, e.pos)) continue
       const sight = Math.cos(angle(S.pos, target) - S.yaw - Math.PI)
-      if (e.at && sight < 0.24) continue
+      if (e.at && e.type !== 'door' && sight < 0.42) continue
       const value = d - 1.28 * sight - (e === g ? 0.72 : 0)
       if (value < score) {
         nearest = e
@@ -127,5 +233,5 @@ export function createPlaces(scene, base, local, baseNav, actors) {
     }
     return nearest
   }
-  return { show, current, ensure, goal, nearest }
+  return { show, current, ensure, goal, nearest, cityLife }
 }

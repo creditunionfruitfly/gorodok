@@ -4,6 +4,10 @@ Use npm ci, npm test and npm run build. Exercise the production build using npm 
 
 Home and travel changes require the checks in tests/interiors.test.js and node tests/home.mjs on a production build. Run both story routes after changes to rooms, travel, schedules or objectives. Preserve existing IDs, the save migration, the free bus pass and a source of free food.
 
+## Street plans and playable rooms
+
+Edit src/world/villagePlan.js and src/world/cityPlan.js for addresses. The entrance centre, street approach, collision checks and map must agree. Rebuild both annotated plans with `node tools/plans.mjs`. Run `node tests/town.mjs` on the build to walk every doorway and exercise the delivery loop. Check third-person sightlines on entry and when using objects. Keep the cottage’s triangle owners aligned with the merged meshes. Match each listening cue in src/world/addresses.js to an actual prop. When changing an item, check new and existing saves, wrong-item handling and both campaign endings.
+
 Multi-Agent Production Charter & Workflow Rules
 
 All specialized agents operate against the shared contracts defined in SPEC.md. No agent may invent undocumented state keys, unapproved audio formats, or unlinked asset paths. All cross-role dependencies resolve through explicit ID keys (wordId, npcId, zoneId, clipKey).

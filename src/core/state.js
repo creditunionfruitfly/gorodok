@@ -1,3 +1,4 @@
+import { makeBag, migrateBag } from './bag.js'
 import { initialLife, resetHouse, spendTime } from './life.js'
 export const zones = ['station', 'park', 'market', 'lane', 'workshop', 'lake', 'center', 'forest']
 export const events = new EventTarget()
@@ -9,6 +10,7 @@ export const sky = (day, t) =>
   ['snow', 'clear', 'clear', 'mist', 'snow', 'clear'][(day - 1 + Math.floor(t / 360) + 5) % 6]
 export const fresh = () => ({
   version: 1,
+  bag: makeBag(),
   area: 'village',
   life: initialLife(),
   day: 1,
@@ -32,6 +34,8 @@ export const fresh = () => ({
   album: ['town', '01', 'aleksei'],
   known: [],
   visits: {},
+  found: {},
+  listeningAt: '',
   routines: {},
   mode: 'TITLE',
 })
@@ -97,7 +101,7 @@ export function read(slot = 'resume') {
     const r = JSON.parse(localStorage.getItem('gorodok.1.' + slot))
     if (r?.version === 1 && zones.every((z) => Number.isFinite(r.clean[z])) && Array.isArray(r.pos)) {
       const h = initialLife()
-      return { ...fresh(), ...r, life: { ...h, ...r.life, stock: { ...h.stock, ...r.life?.stock } } }
+      return migrateBag({ ...fresh(), ...r, life: { ...h, ...r.life, stock: { ...h.stock, ...r.life?.stock } } })
     }
   } catch {}
 }

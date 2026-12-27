@@ -5,7 +5,7 @@ export function createInvestigation(T, group, id) {
   if(!(museum||old||library||bunker)) throw Error('Unknown investigation room '+id)
   const {sin,cos,PI,abs}=Math, tau=PI*2, sides=[-1,1]
   const W=museum?4.35:old?3.46:4, D=museum?3.85:3.54, H=museum?3.92:old?3.03:3.28
-  const spawn=[0,D-1.21], boxes=[],items=[],ticks=[], batches=new Map(),materials=new Map()
+  const spawn=[0,D-1.86], boxes=[],items=[],ticks=[], batches=new Map(),materials=new Map()
   const ink=0x211e2b, ebony=0x412c2e,wood=0xa36340,oak=0x84412d,brass=0xd6a254,cream=0xffe5b5
   const white=0xf1eddb,snow=0xe1f2ff,steel=0x647787,iron=0x354354,navy=0x243143,tin=0xa1afbf
   const amber=0xffbc5f,teal=0x34857e,red=0xc04530,swatches=[0x784239,0x385d65,0x974632,0x3f4355,0x785044,0xa2784d]

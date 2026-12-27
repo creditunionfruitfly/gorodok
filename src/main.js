@@ -1,6 +1,15 @@
 import './style.css'
 import {
   Play,
+  Backpack,
+  Search,
+  KeyRound,
+  Wrench,
+  Usb,
+  CassetteTape,
+  Coffee,
+  Croissant,
+  Package,
   BookOpen,
   Settings2,
   ChevronRight,
@@ -78,6 +87,10 @@ import {
   completeChore,
 } from './narrative/story.js'
 import { changeLife, dishes, canCook, cook, groceries, outdoorReward } from './core/life.js'
+import { buildings, addresses, listening } from './world/addresses.js'
+import { plan, mapEntries } from './world/plan.js'
+import { gear, deliveries, putOn, needs, useGear, give } from './core/bag.js'
+import neighbours from './data/neighbors.json'
 import { destinations, rooms, districtFor, objective } from './world/routes.js'
 import { speak, start, stopVoice, mute, muted, foley, domestic } from './audio/mix.js'
 const $ = (id) => document.getElementById(id)
@@ -164,7 +177,11 @@ function top() {
     'global',
     btn('language', english ? 'EN' : 'РУ', Languages, 'chip', 'Русский / English') +
       ib('mute', muted() ? VolumeX : Volume2, 'Звук / Audio') +
-      (playing ? ib('book', BookOpen, 'Блокнот / Notebook · B') + ib('menu', Menu, 'Меню / Menu · Esc') : ''),
+      (playing
+        ? ib('bag', Backpack, 'Рюкзак / Backpack · I') +
+          ib('book', BookOpen, 'Блокнот / Notebook · B') +
+          ib('menu', Menu, 'Меню / Menu · Esc')
+        : ''),
   )
 }
 function setMode(mode) {
@@ -288,6 +305,7 @@ async function launch(slot) {
   game.reset()
   busy = false
   near = null
+  selected = null
   view = 'play'
   if (!data) {
     save('morning')
@@ -296,6 +314,7 @@ async function launch(slot) {
   } else explore()
 }
 function explore() {
+  if (selected?.person) selected.play('Idle')
   view = 'play'
   setMode('EXPLORE')
   near = null
@@ -331,6 +350,8 @@ function menu() {
       '<div class="scroll stack">' +
       btn('close', bi('Продолжи́ть', 'Resume'), Play, 'primary') +
       btn('book', bi('Блокно́т', 'Notebook'), BookOpen, 'answer') +
+      btn('bag', bi('Рюкза́к', 'Backpack'), Backpack, 'answer') +
+      btn('places', bi('Ка́рта', 'Map'), Compass, 'answer') +
       btn('saves', bi('Сохрани́ть или загрузи́ть', 'Save or load'), Save, 'answer') +
       btn('help', bi('Как игра́ть', 'How to play'), CircleHelp, 'answer') +
       btn('title', bi('Гла́вное меню́', 'Title screen'), ArrowLeft, 'answer') +
@@ -349,8 +370,13 @@ function help() {
       [
         [
           House,
-          'M — места́. Вы́берите дом или авто́бус. В до́ме нажми́те на предме́т, что́бы им воспо́льзоваться.',
-          'M opens Places. Find your house or ride the bus. Click on furniture inside to use it.',
+          'M — ка́рта. Вы́берите но́мер и́ли а́дрес. Внутри́ M открыва́ет спи́сок предме́тов.',
+          'M opens the map. Choose a number or address. Inside, M lists objects and the exit.',
+        ],
+        [
+          Backpack,
+          'I — рюкза́к. Вы́берите «Взять», а у це́ли — «Испо́льзовать». За про́сьбами загляни́те в пека́рню.',
+          'I opens the backpack. Equip the item, then choose Use at the target. Visit the bakery for errands.',
         ],
         [
           Footprints,
@@ -479,7 +505,13 @@ function hud({ nearest, goal, project, walking, acting, triangles }) {
   )
   html(
     'places',
-    btn('places', locationTitle(), S.area === 'home' ? House : Compass, 'chip', 'Куда идти / Places · M'),
+    btn(
+      'places',
+      rooms[S.area] ? locationTitle() : bi('Ка́рта', 'Map'),
+      S.area === 'home' ? House : Compass,
+      'chip',
+      'Куда идти / Places · M',
+    ),
   )
   $('hud').dataset.area = S.area
   $('hud').dataset.target = goal?.id || ''
@@ -503,8 +535,9 @@ function hud({ nearest, goal, project, walking, acting, triangles }) {
     btn('lesson', describeLocation(place), MapPin) +
       btn('book', Object.keys(S.words).length + ' / ' + words.length, BookOpen),
   )
-  $('way').hidden = !goal || acting
-  $('label').hidden = !near || near === goal || acting
+  const marker = goal && !acting && !(rooms[S.area] && goal.id === 'exit')
+  $('way').hidden = !marker
+  $('label').hidden = rooms[S.area] || !near || near === goal || acting
   function mark(id, e, text, always) {
     const el = $(id),
       p = project(e)
@@ -522,7 +555,7 @@ function hud({ nearest, goal, project, walking, acting, triangles }) {
     el.style.top =
       (off && always ? Math.min(158, innerHeight * 0.36) : Math.max(106, Math.min(innerHeight * 0.7, p.y))) + 'px'
   }
-  if (goal && !acting)
+  if (marker)
     mark(
       'way',
       goal,
@@ -533,7 +566,7 @@ function hud({ nearest, goal, project, walking, acting, triangles }) {
       ),
       true,
     )
-  if (near && near !== goal && !acting) {
+  if (!rooms[S.area] && near && near !== goal && !acting) {
     let text = near.name ? bi(near.name) : placard(near.word)
     mark('label', near, btn('interact', text), false)
   }
@@ -544,12 +577,31 @@ function hud({ nearest, goal, project, walking, acting, triangles }) {
       btn(
         'interact',
         '<kbd>E</kbd>' +
-          bi(
-            near.type === 'npc' ? 'Говори́ть' : near.type === 'wait' ? 'Отдохну́ть' : 'Осмотре́ть',
-            near.type === 'npc' ? 'Talk' : near.type === 'wait' ? 'Rest' : 'Inspect',
-          ),
+          (rooms[S.area]
+            ? bi(near.name || near.word)
+            : bi(
+                near.type === 'door'
+                  ? 'Войти́'
+                  : near.type === 'npc' || near.person
+                    ? 'Говори́ть'
+                    : near.type === 'wait'
+                      ? 'Отдохну́ть'
+                      : 'Осмотре́ть',
+                near.type === 'door'
+                  ? 'Enter'
+                  : near.type === 'npc' || near.person
+                    ? 'Talk'
+                    : near.type === 'wait'
+                      ? 'Rest'
+                      : 'Inspect',
+              )),
       ),
     )
+  html(
+    'held',
+    (S.listeningAt === S.area ? btn('listenAgain', bi('Найти́ на слух', 'Find by ear'), Volume2, 'chip') : '') +
+      (S.bag.held ? btn('bag', itemName(S.bag.held), artIcons[S.bag.held], 'chip') : ''),
+  )
   $('world').dataset.triangles = triangles
 }
 function placard(w) {
@@ -633,21 +685,29 @@ const portrait = (id) => ['aleksei', 'maria', 'sergey', 'ivan', 'olga', 'elena',
 function use(e) {
   if (!e || busy || S.mode !== 'EXPLORE') return
   selected = e
+  const qNow = step(),
+    need = qNow && needs[qNow.key]
+  if (need && objective().area === S.area && e === game.world.goal() && S.bag.used[qNow.key] !== need) {
+    return needItem(
+      need,
+      () => {
+        explore()
+        use(e)
+      },
+      qNow.key,
+    )
+  }
   if (e.type === 'fixture') return fixture(e)
   if (destinations[e.id]) return rideMenu(e.id)
   if (rooms[e.id]) {
-    if (e.id === 'bunker' && !S.flags.q5_2) {
-      toast(bi('Нужен ключ из библиоте́ки.', 'Find the key in the library.'))
-      return
-    }
     if (e.art) collect(e.art)
     return enterRoom(e.id)
   }
-  if (e.id === 'shop' || e.id === 'cityMarket' || e.id === 'cafe') return grocery(e.id === 'cafe')
+
   if (e.type === 'npc') {
     if (!S.known.includes(e.id)) S.known.push(e.id)
     if (portrait(e.id)) collect(e.id)
-    if (e.id === 'ivan' && (S.time < 420 || S.time >= 1140)) return waiting(true)
+    if (S.area === 'village' && e.id === 'ivan' && (S.time < 420 || S.time >= 1140)) return waiting(true)
   }
   if (e.word) learn(e.word.wordId)
   if (e.art) collect(e.art)
@@ -957,7 +1017,7 @@ function wordPage(w, back = 'game', obj = null) {
 }
 const allTopics = [...new Set(words.map((w) => w.topic))]
 const topicsEn =
-  'Arrival|Street|Square|Park|Sorting|Tools|By the water|Forest edge|Places|Introductions|New friends|Family|Helping|Market stall|Tea time|Materials|Color and size|Trail|Conversation|Together|Old house|Study|Library|Garden|Time|Calendar|Directions|Search|Weather|Mystery|Computing center|Energy|Hands-on work|Water circuit|Numbers|Measurements|Comparisons|Controls|Power sources|Steps|Village in trouble|Breakdown|Pollution|Recycling|Neighbours|Debate|Resistance|Night shift|Urgent news|Repair|Underground|Laboratory|Evidence|Conspiracy|Return|Promise|Witnesses|Describing people|Landmarks|Theories|The vote|Teamwork|Artificial intelligence|Conservation|District heating|Living forest|Balance|Spring|Cause and effect|Festival|At home|In the kitchen|Breakfast and lunch|Bath and laundry|Housework|At the bus station|On the road|Around Tomsk|At the university|At the archives'.split(
+  'Arrival|Street|Square|Park|Sorting|Tools|By the water|Forest edge|Places|Introductions|New friends|Family|Helping|Market stall|Tea time|Materials|Color and size|Trail|Conversation|Together|Old house|Study|Library|Garden|Time|Calendar|Directions|Search|Weather|Mystery|Computing center|Energy|Hands-on work|Water circuit|Numbers|Measurements|Comparisons|Controls|Power sources|Steps|Village in trouble|Breakdown|Pollution|Recycling|Neighbours|Debate|Resistance|Night shift|Urgent news|Repair|Underground|Laboratory|Evidence|Conspiracy|Return|Promise|Witnesses|Describing people|Landmarks|Theories|The vote|Teamwork|Artificial intelligence|Conservation|District heating|Living forest|Balance|Spring|Cause and effect|Festival|At home|In the kitchen|Breakfast and lunch|Bath and laundry|Housework|At the bus station|On the road|Around Tomsk|At the university|At the archives|From bakery to café|Neighbours|Theatre and crafts|At the workshop|In the backpack'.split(
     '|',
   )
 function lesson(z, topic = '') {
@@ -1121,7 +1181,10 @@ function notebook(tab = 'journal') {
   let content = ''
   if (tab === 'journal') {
     content =
+      '<div class="flow">' +
       btn('places', bi('Дом и пое́здки', 'Home and travel'), House, 'secondary') +
+      btn('jobs', bi('Про́сьбы сосе́дей', 'Errands'), Package, 'secondary') +
+      '</div>' +
       '<div class="mount">' +
       photo(chapter().art) +
       progress() +
@@ -1244,17 +1307,13 @@ const roomNames = {
   village: ['Городо́к', 'Village'],
 }
 const locationTitle = () => bi(...roomNames[S.area])
+for (const d of buildings) roomNames[d.id] ??= [d.ru, d.en]
 const travelNames = {
-  home: ['Дом Алексе́я', 'Aleksei’s house'],
+  ...destinations,
   bus: ['Авто́бус № 17', 'Bus no. 17'],
-  marketBus: ['Ры́нок · № 17', 'Market · No. 17'],
-  lakeBus: ['О́зеро · № 17', 'Lake · No. 17'],
-  plantBus: ['Энергоце́нтр · № 17', 'Energy center · No. 17'],
-  shop: ['Проду́кты', 'Groceries'],
-  museum: roomNames.museum,
-  old: roomNames.old,
-  library: roomNames.library,
-  bunker: roomNames.bunker,
+  market: ['Ры́ночная пло́щадь', 'Market square'],
+  garden: ['Сад', 'Garden'],
+  lake: ['О́зеро', 'Lake'],
 }
 const stats = () =>
   '<div class="lifeStats">' +
@@ -1301,18 +1360,344 @@ function goHere(id) {
   if (!e) return
   go(e)
 }
+const artIcons = {
+  lens: Search,
+  drawing: FileText,
+  key: KeyRound,
+  wrench: Wrench,
+  drive: Usb,
+  tape: CassetteTape,
+  report: FileText,
+  flask: Coffee,
+  rolls: Croissant,
+  herbs: BookOpen,
+  honey: Package,
+}
+const itemName = (k) =>
+  k === 'wrench'
+    ? bi('Га́ечный ключ', 'Wrench')
+    : k === 'key'
+      ? bi('Ключ от се́йфа', 'Safe key')
+      : bi(lex[gear[k][0]])
+let itemContext = null
+function inventory(context = null) {
+  itemContext = context
+  const b = S.bag
+  const title = icon(Backpack) + bi('Рюкза́к', 'Backpack')
+  const asked = context?.key
+  const label = asked
+    ? '<div class="ticket">' + bi('Нужный предме́т', 'Required item') + ' · ' + itemName(asked) + '</div>'
+    : ''
+  const first = asked || b.held
+  const cards = [...b.items]
+    .sort((a, b) => Number(b === first) - Number(a === first))
+    .map((k) => {
+      const item = gear[k],
+        active = b.held === k
+      const giveTo = deliveries.find((d) => d.id === k)?.to
+      const goTo =
+        giveTo &&
+        (rooms[S.area] ? (S.area === giveTo ? 'host' : 'exit') : S.area === 'village' ? giveTo : 'tomskBus')
+      return (
+        '<article class="gear ' +
+        (k === asked ? 'required' : '') +
+        '"><div class="row"><span class="badge">' +
+        icon(artIcons[k]) +
+        '</span><h3 class="fill">' +
+        itemName(k) +
+        (k === 'flask' ? ' × ' + b.tea : '') +
+        '</h3>' +
+        ib('hear:' + lex[item[0]].wordId, Volume2, 'Слу́шать / Listen') +
+        '</div>' +
+        mutedText(bi(item[1], item[2])) +
+        '<div class="flow">' +
+        btn(
+          'hold:' + k,
+          active ? bi('Убра́ть', 'Put away') : bi('Взять', 'Equip'),
+          active ? Check : Hand,
+          active ? 'secondary' : 'answer',
+        ) +
+        (active && (k === asked || k === 'flask')
+          ? btn('apply:' + k, bi('Испо́льзовать', 'Use'), Check, 'primary')
+          : '') +
+        (goTo && !asked ? btn('walk:' + goTo, bi('Отнести́', 'Deliver'), Navigation, 'secondary') : '') +
+        '</div></article>'
+      )
+    })
+    .join('')
+  smallPanel(
+    title,
+    label + cards,
+    btn('jobs', bi('Про́сьбы сосе́дей', 'Errands'), Route, 'secondary') +
+      btn('close', bi('Закры́ть', 'Close'), X, 'secondary'),
+  )
+}
+function needItem(id, fn, quest = null) {
+  inventory({ key: id, quest, fn, area: S.area })
+}
+function applyHeld(id) {
+  const ctx = itemContext
+  const match = ctx?.key === id && ctx.area === S.area
+  if (!match && id !== 'flask') return
+  if (!useGear(S, id, match ? ctx.quest : null, S.area)) {
+    toast(bi('Термо́с пуст. Нале́йте чай до́ма.', 'The flask is empty. Make tea at home.'))
+    return
+  }
+  learn(lex[gear[id][0]].wordId, true)
+  save()
+  foley('pick', ...S.pos)
+  if (match) {
+    itemContext = null
+    ctx.fn()
+    return
+  }
+  inventory(ctx)
+  toast(bi('Чай согрева́ет.', 'That tea warms me up.'))
+}
+function errands() {
+  const rows = deliveries
+    .map((d) => {
+      const done = S.bag.done[d.id],
+        have = S.bag.items.includes(d.id),
+        next = have ? d.to : d.origin
+      const goTo = rooms[S.area] ? (S.area === next ? 'host' : 'exit') : S.area === 'village' ? next : 'tomskBus'
+      return (
+        '<div class="gear"><div class="row">' +
+        icon(done ? Check : artIcons[d.id]) +
+        itemName(d.id) +
+        '</div><p>' +
+        bi(addresses[d.origin]) +
+        ' → ' +
+        bi(addresses[d.to]) +
+        '</p>' +
+        (done
+          ? bi('Доста́влено', 'Delivered')
+          : btn(
+              'walk:' + goTo,
+              rooms[S.area] && S.area !== next
+                ? bi('Вы́йти', 'Go outside')
+                : S.area === 'tomsk'
+                  ? bi('К авто́бусу', 'To the bus')
+                  : bi(addresses[next]),
+              Navigation,
+              'answer',
+            )) +
+        '</div>'
+      )
+    })
+    .join('')
+  const challenges = Object.keys(listening),
+    count = challenges.filter((id) => S.found[id]).length
+  const summary =
+    '<div class="row">' +
+    icon(Headphones) +
+    bi('На слух', 'By ear') +
+    ' · ' +
+    count +
+    ' / ' +
+    challenges.length +
+    '</div>' +
+    mutedText(
+      bi(
+        'Спроси́те у хозя́ина, что найти́. За ка́ждое но́вое сло́во — два жето́на.',
+        'Ask the host for a listening challenge. Find the matching object to earn two tokens.',
+      ),
+    )
+  smallPanel(
+    bi('Про́сьбы сосе́дей', 'Errands'),
+    summary +
+      mutedText(
+        bi(
+          'Поговори́те с хозя́ином вну́три. За доста́вку даю́т шесть жето́нов.',
+          'Talk to the person inside. Each delivery pays six tokens.',
+        ),
+      ) +
+      rows,
+    btn('bag', bi('Рюкза́к', 'Backpack'), Backpack, 'secondary'),
+  )
+}
+function chatHost(e, kind = 'welcome') {
+  const id = e.person,
+    at = S.area,
+    npc = cast[id],
+    job = deliveries.find((d) => d.origin === at),
+    parcel = deliveries.find((d) => d.to === at && S.bag.items.includes(d.id))
+  const role = job?.person === id
+  const line = role ? neighbours[id][kind === 'thanks' ? 2 : kind === 'offer' ? 1 : 0] : scripts[id].hello
+  const question = job && !S.bag.done[job.id] && !S.bag.items.includes(job.id)
+  let buttons = ''
+  if (parcel)
+    buttons += btn(
+      'deliver:' + parcel.id,
+      bi('Переда́ть', 'Hand over') + ' · ' + itemName(parcel.id),
+      Package,
+      'primary',
+    )
+  if (question)
+    buttons +=
+      kind === 'offer'
+        ? btn('accept:' + job.id, bi('Коне́чно!', 'Of course!'), Check, 'primary')
+        : btn('offer', bi('Вам помо́чь?', 'Can I help?'), Hand, 'answer')
+  if (listening[at]) {
+    buttons += S.found[at]
+      ? '<span class="gold">' + icon(Check) + bi('Сло́во на́йдено', 'Word found') + '</span>'
+      : btn('findSound', bi('Найти́ на слух', 'Find by ear'), Headphones, 'answer')
+  }
+  if (kind === 'thanks') buttons = '<span class="gold">+6 ' + icon(Coins) + '</span>' + buttons
+  if (!S.known.includes(id)) S.known.push(id)
+  if (portrait(id)) collect(id)
+  view = 'host'
+  setMode('NOTEBOOK')
+  e.play('Talk')
+  panel(
+    'dialogue',
+    '<div class="scroll"><div class="speaker">' +
+      (portrait(id) ? photo(id) : icon(MessageCircle)) +
+      '<div class="fill"><h3>' +
+      bi(npc.name) +
+      '</h3>' +
+      locationTitle() +
+      '</div>' +
+      ib('hostLine:' + kind, Volume2, 'Слушать / Listen') +
+      ib('close', X, 'Закрыть / Close') +
+      '</div><p class="prose">' +
+      bi(line) +
+      '</p><div class="flow">' +
+      buttons +
+      btn('nearLesson', bi('Что здесь есть?', 'What’s here?'), BookOpen, 'answer') +
+      btn('close', bi('До встре́чи!', 'See you!'), LogOut, 'secondary') +
+      '</div></div>',
+  )
+  speak(line, 1, id, [e.at[0], e.at[2]])
+}
+function startListening() {
+  const word = listening[S.area]
+  if (!word || S.found[S.area]) return
+  S.listeningAt = S.area
+  explore()
+  toast(bi('Послу́шайте и найди́те предме́т в ко́мнате.', 'Listen and find the object in this room.'))
+  speakWord(word)
+}
+function localLesson() {
+  const r = game.world.here()
+  const list = [...new Set(r.all.filter((e) => !['exit', 'host'].includes(e.id)).map((e) => e.word.plain))]
+  smallPanel(
+    locationTitle(),
+    '<div class="flow">' + wordChips(list) + '</div>',
+    btn('places', bi('Найти́', 'Find'), Compass, 'answer'),
+  )
+}
+
+function streetMap(r) {
+  const city = S.area === 'tomsk',
+    goal = game.world.goal(),
+    entries = mapEntries(r, city, goal)
+  const label = (e) => (travelNames[e.id] ? bi(...travelNames[e.id]) : bi(e.name || e.word))
+  const previewPath = (e) => {
+    const path = r.nav.path(S.pos, e.pos)
+    const metres = path.reduce(
+      (sum, p, i) => sum + Math.hypot(p[0] - (path[i - 1] || S.pos)[0], p[1] - (path[i - 1] || S.pos)[1]),
+      0,
+    )
+    return { path, metres: Math.ceil(metres) }
+  }
+  const paths = new Map(entries.map((e) => [e, previewPath(e)]))
+  const list = entries
+    .map((e, i) =>
+      btn(
+        'walk:' + e.id,
+        '<b>' +
+          number(i + 1) +
+          '</b>' +
+          label(e) +
+          (S.found[e.id] ? icon(Check) : '') +
+          '<small>' +
+          paths.get(e).metres +
+          ' ' +
+          bi('м', 'm') +
+          '</small>',
+        null,
+        'entry' + (e === goal ? ' selected' : ''),
+      ),
+    )
+    .join('')
+  view = 'map'
+  setMode('NOTEBOOK')
+  panel(
+    'map',
+    headline(icon(Compass) + locationTitle()) +
+      '<div class="atlas"><div><div class="mapIntro">' +
+      bi('Вы́берите но́мер и́ли а́дрес.', 'Pick a number or address.') +
+      '</div>' +
+      plan(r, city, S.pos, goal, S.bag, english) +
+      '<div class="legend">' +
+      [
+        ['#e76442', 'Вы', 'You'],
+        ['#ffbd75', 'Цель', 'Goal'],
+        ['#438fea', 'Авто́бус', 'Bus'],
+        ['#66efba', 'Про́сьба', 'Errand'],
+      ]
+        .map(([c, ru, en]) => '<span><i style="background:' + c + '"></i>' + bi(ru, en) + '</span>')
+        .join('') +
+      '</div></div><div class="scroll addresses">' +
+      list +
+      '</div></div>' +
+      '<footer>' +
+      btn('jobs', bi('Про́сьбы', 'Errands'), Package, 'secondary') +
+      (step() ? controls() : '') +
+      '</footer>',
+  )
+  let highlighted = null
+  const preview = (target) => {
+    const b = target.closest('[data-cmd^="walk:"]')
+    if (!b) return
+    const e = r.items[b.dataset.cmd.slice(5)]
+    if (!e || highlighted === e) return
+    highlighted = e
+    if (innerWidth > 745 && b.matches('.marker')) {
+      const match = [...atlas.querySelectorAll('.entry')].find((el) => el.dataset.cmd === b.dataset.cmd)
+      if (match) match.scrollIntoView({ block: 'nearest' })
+    }
+    const line = $('routePreview'),
+      { path, metres } = paths.get(e)
+    atlas.querySelector('.mapIntro').innerHTML =
+      '<b>' + number(entries.indexOf(e) + 1) + '</b> · ' + label(e) + ' · ' + metres + ' ' + bi('м', 'm')
+    if (line) line.setAttribute('d', path.length ? 'M' + [S.pos, ...path].map((p) => p.join(' ')).join(' L') : '')
+    document
+      .querySelectorAll('.map [data-cmd^="walk:"]')
+      .forEach((el) => el.classList.toggle('highlight', el.dataset.cmd === b.dataset.cmd))
+  }
+  const atlas = $('layer').querySelector('.atlas')
+  atlas.onpointerover = (e) => preview(e.target)
+  atlas.onfocusin = (e) => preview(e.target)
+  if (goal) {
+    const b = [...atlas.querySelectorAll('.entry')].find((b) => b.dataset.cmd === 'walk:' + goal.id)
+    if (b) {
+      preview(b)
+      if (innerWidth > 745)
+        b.parentNode.scrollTop = b.offsetTop - b.parentNode.offsetTop - b.parentNode.clientHeight * 0.45
+    }
+  }
+}
 function locations() {
   const r = game.world.here()
-  const isHome = S.area === 'home',
-    v = S.area === 'village'
-  const arr = v
-    ? Object.keys(travelNames).map((k) => r.items[k])
-    : r.all.filter((e) => !isHome || actions[e.id] || e.id === 'exit')
+  if (!rooms[S.area]) return streetMap(r)
+  const isHome = S.area === 'home'
+  const seen = new Set()
+  const arr = r.all
+    .filter((e) => {
+      if (isHome && e.id === 'dishes' && !r.hasDishes()) return false
+      const label = e.name?.ru || e.word.plain
+      if (seen.has(label) && e !== game.world.goal()) return false
+      seen.add(label)
+      return true
+    })
+    .sort((a, b) => ['exit', 'host', 'counter'].indexOf(b.id) - ['exit', 'host', 'counter'].indexOf(a.id))
   const h = S.life
   const list = arr
     .filter(Boolean)
     .map((e) => {
-      const label = v ? bi(...travelNames[e.id]) : bi(e.name || e.word)
+      const label = bi(e.name || e.word)
       return btn(
         'walk:' + e.id,
         label,
@@ -1346,17 +1731,20 @@ function locations() {
       '</div><div class="answers">' +
       list +
       '</div>',
-    (step() ? controls() : '') + btn('lesson', bi('Слова́ ря́дом', 'Local words'), Headphones, 'secondary'),
+    (step() ? controls() : '') +
+      btn(isHome ? 'lesson' : 'nearLesson', bi('Слова́ ря́дом', 'Local words'), Headphones, 'secondary'),
   )
 }
 function enterRoom(id) {
+  S.listeningAt = ''
   domestic('door')
   if (rooms[id]) {
+    S.visits[id] = (S.visits[id] || 0) + 1
     game.transfer(id)
   } else {
     const next = rooms[S.area],
       dest = game.world.ensure(next).items[S.area]
-    game.transfer(next, dest.pos, S.area === 'home' ? Math.PI * 0.5 : Math.PI)
+    game.transfer(next, dest.pos, (dest.yaw ?? 0) - Math.PI)
   }
   explore()
   toast(locationTitle())
@@ -1655,6 +2043,11 @@ function addIngredient(k) {
   learn(lex[chosenRecipe].wordId, true)
   domestic('cook')
   tick(15)
+  save()
+  shortFilm(locationTitle(), bi('Гото́влю', 'Cooking') + ' · ' + bi(lex[chosenRecipe]))
+  game.gesture('Stir', finishCooking)
+}
+function finishCooking() {
   if (step()?.action === 'cook') {
     changeLife(S, 'eat')
     return moment('Eat', bi('У́жин с друзья́ми', 'Supper with friends'), () => storyAt(selected))
@@ -1675,6 +2068,7 @@ function domesticAction(key) {
     toast(bi('Сейча́с нельзя́. Прове́рьте запа́сы и дела́.', 'Unavailable. Check your supplies and tasks.'))
     return
   }
+  if (key === 'tea') S.bag.tea = 2
   tick(key === 'sleep' ? (1920 - S.time) % 1440 || 1440 : minutes)
   if (key === 'sleep') S.life.energy = 100
   if (key === 'nap') S.life.energy = Math.min(100, S.life.energy + 4)
@@ -1711,7 +2105,23 @@ function domesticAction(key) {
     (key === 'nap' && selected.id === 'pillow')
   )
     return moment(key === 'sleep' || key === 'nap' ? 'Sleep' : key === 'eat' ? 'Eat' : 'Drink', bi(ru, en), done)
-  done()
+  const clip =
+    {
+      wash: 'Scrub',
+      shower: 'Rinse',
+      laundry: 'Stow',
+      sweep: 'Sweep',
+      make: 'Fold',
+      water: 'Water',
+      backup: 'Type',
+      mail: 'Type',
+      read: 'Read',
+      rations: 'Stow',
+      apple: 'Reach',
+      nap: 'Sit',
+    }[key] || 'Reach'
+  shortFilm(locationTitle(), bi(ru, en))
+  game.gesture(clip, done)
 }
 function storyAt(e) {
   const q = step(),
@@ -1726,6 +2136,26 @@ function storyAt(e) {
 }
 function fixture(e) {
   if (e.id === 'exit') return enterRoom('exit')
+  if (e.id === 'host') return chatHost(e)
+  if (e.id === 'bag') return inventory()
+  if (S.listeningAt === S.area && e.word.plain === listening[S.area] && !S.found[S.area]) {
+    S.found[S.area] = true
+    S.listeningAt = ''
+    S.money += 2
+    learn(e.word.wordId, true)
+    save()
+    wordPage(e.word, 'game', e)
+    toast(icon(Check) + bi('Ве́рно!', 'Correct!') + ' · +2 ' + icon(Coins))
+    return
+  }
+  const kind = addresses[S.area]?.kind
+  if (e.id === 'counter' || ['касса', 'прилавок', 'меню'].includes(e.word.plain)) {
+    if (['shop', 'market', 'bakery', 'cafe'].includes(kind)) {
+      grocery(kind === 'cafe')
+      speakWord(e.word.plain)
+      return
+    }
+  }
   if (S.area === 'home' && actions[e.id]) return household(e)
   if (e === game.world.goal()) {
     if (e.id === 'plans' || e.id === 'verify') {
@@ -1766,6 +2196,50 @@ function dispatch(line) {
   const [cmd, arg] = line.split(':')
   if (loading || (busy && S.mode === 'EXPLORE' && !['mute', 'language'].includes(cmd))) return
   switch (cmd) {
+    case 'bag':
+      inventory()
+      break
+    case 'hold':
+      if (putOn(S, arg)) {
+        save()
+        inventory(itemContext)
+        speakWord(gear[arg][0])
+      }
+      break
+    case 'apply':
+      applyHeld(arg)
+      break
+    case 'hostLine':
+      chatHost(selected, arg)
+      break
+    case 'jobs':
+      errands()
+      break
+    case 'nearLesson':
+      localLesson()
+      break
+    case 'findSound':
+    case 'listenAgain':
+      startListening()
+      break
+    case 'offer':
+      chatHost(selected, 'offer')
+      break
+    case 'accept': {
+      const job = deliveries.find((d) => d.id === arg && d.origin === S.area)
+      if (job && !S.bag.done[arg] && give(S.bag, arg)) {
+        selected.play('Idle')
+        save()
+        inventory()
+        speakWord(gear[arg][0])
+      }
+      break
+    }
+    case 'deliver': {
+      const npc = selected
+      needItem(arg, () => chatHost(npc, 'thanks'))
+      break
+    }
     case 'places':
       locations()
       break
@@ -1886,7 +2360,7 @@ function dispatch(line) {
       game.cancel()
       break
     case 'interact':
-      use(near)
+      if (near && !busy) go(near)
       break
     case 'go':
       if (!busy) go()
@@ -1970,6 +2444,11 @@ document.addEventListener('click', (e) => {
   else if (e.target === $('layer')) close()
 })
 document.addEventListener('keydown', (e) => {
+  if (view === 'map' && e.target.closest?.('.marker') && ['Space', 'Enter'].includes(e.code)) {
+    e.preventDefault()
+    dispatch(e.target.closest('.marker').dataset.cmd)
+    return
+  }
   if (e.repeat || loading || (e.target.tagName === 'INPUT' && e.code !== 'Escape')) return
   if (e.code === 'Escape') {
     e.preventDefault()
@@ -1977,8 +2456,9 @@ document.addEventListener('keydown', (e) => {
     return
   }
   if (S.mode === 'EXPLORE') {
-    if (e.code === 'KeyE') use(near)
+    if (e.code === 'KeyE' && !busy && near) go(near)
     if (e.code === 'KeyB' && !busy) notebook()
+    if (e.code === 'KeyI' && !busy) inventory()
     if (e.code === 'KeyM' && !busy) locations()
     if (e.code === 'KeyG' && !busy) go()
   } else if (S.mode === 'FILM' && ['Space', 'Enter'].includes(e.code)) game.finish()
@@ -2007,6 +2487,7 @@ pad.onlostpointercapture = () => {
   stick = false
   pad.firstChild.style.transform = ''
 }
+on('gifts', (items) => toast(icon(Backpack) + ' ' + items.map(itemName).join(' · ')))
 on('render', hud)
 on('use', use)
 on('hear', (w) => {

@@ -1,0 +1,62 @@
+{
+  "ivan": [
+    {
+      "ru": "Заходи́, Лёша! У меня́ как раз втора́я па́ртия подоспе́ла.",
+      "en": "Come in, Lyosha! My second batch just came out.",
+      "clipKey": "welcome",
+      "audioBank": "npc_ivan2"
+    },
+    {
+      "ru": "Отнесёшь бу́лочки в шко́лу? О́льга там с ребя́тами.",
+      "en": "Will you take some rolls to the school? Olga’s there with the kids.",
+      "clipKey": "offer",
+      "audioBank": "npc_ivan2"
+    },
+    {
+      "ru": "Вот э́то мёд! Спаси́бо. За́втра бу́дут пря́ники.",
+      "en": "Now that’s honey! Thanks. Tomorrow we’ll have gingerbread.",
+      "clipKey": "thanks",
+      "audioBank": "npc_ivan2"
+    }
+  ],
+  "olga": [
+    {
+      "ru": "Алексе́й, проходи́. У нас сего́дня день откры́тых двере́й.",
+      "en": "Come in, Aleksei. It’s our open day.",
+      "clipKey": "welcome",
+      "audioBank": "npc_olga2"
+    },
+    {
+      "ru": "Отвези́ Ни́не в тепли́цу э́ту кни́гу. Она́ про си́бирские тра́вы.",
+      "en": "Take this book to Nina in the greenhouse. It’s about Siberian herbs.",
+      "clipKey": "offer",
+      "audioBank": "npc_olga2"
+    },
+    {
+      "ru": "Как вку́сно па́хнет! Де́ти, ско́ро бу́дем пить чай!",
+      "en": "That smells delicious! Children, it’s almost time for tea!",
+      "clipKey": "thanks",
+      "audioBank": "npc_olga2"
+    }
+  ],
+  "nina": [
+    {
+      "ru": "Не замёрз? Погре́й ру́ки. Э́то тепло́ от се́рверов.",
+      "en": "Cold? Warm your hands. That heat comes from the servers.",
+      "clipKey": "welcome",
+      "audioBank": "npc_nina2"
+    },
+    {
+      "ru": "Занеси́ ба́ночку мёда Ива́ну в пека́рню. Он ждёт.",
+      "en": "Take this jar of honey to Ivan at the bakery. He’s expecting it.",
+      "clipKey": "offer",
+      "audioBank": "npc_nina2"
+    },
+    {
+      "ru": "Ой, вот она́, моя́ кни́га! А я уже́ и не наде́ялась.",
+      "en": "Oh, there’s my book! I’d almost given up hope.",
+      "clipKey": "thanks",
+      "audioBank": "npc_nina2"
+    }
+  ]
+}

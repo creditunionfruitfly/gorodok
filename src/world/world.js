@@ -6,6 +6,8 @@ import { actorsFor, sceneObjects } from './entities.js'
 import { navigation, turn, dist, angle, clamp } from './paths.js'
 import { film, endFilm } from './cinema.js'
 import { rooms } from './routes.js'
+import { pickInside, shoulder } from './indoor.js'
+import { carried } from './held.js'
 import { createPlaces } from './places.js'
 import { ambient, foley, domestic, soundscape } from '../audio/mix.js'
 
@@ -80,6 +82,7 @@ export async function createWorld(canvas, progress) {
   let nav = navigation(village.boxes)
   const actors = await actorsFor(scene, progress),
     hero = actors.aleksei,
+    showGear = carried(hero.root.getObjectByName('HandR')),
     local = sceneObjects(base, actors, nav),
     places = createPlaces(scene, base, local, nav, actors)
   const world = {
@@ -94,7 +97,7 @@ export async function createWorld(canvas, progress) {
     const r = places.show(ride ? 'coach' : cine ? 'village' : S.area)
     if (r.nav) nav = r.nav
     if (!ride && (S.area === 'village' || cine)) world.routine(true)
-    hero.root.visible = !indoor() && !ride
+    hero.root.visible = !ride
     resize()
     return r
   }
@@ -169,9 +172,11 @@ export async function createWorld(canvas, progress) {
   function reset() {
     cancel()
     indoorAction = null
+    world.equip()
     world.refresh()
     populate()
-    pitch = indoor() ? 0.126 : 0.235
+    if (nav.blocked(S.pos)) S.pos = nav.openAt(S.pos, 0.36)
+    pitch = indoor() ? 0.32 : 0.235
     hero.root.position.set(
       S.pos[0],
       S.area === 'village' && S.pos[0] > 29.74 && Math.abs(S.pos[1] - 24) < 1.19 ? 0.162 : 0,
@@ -207,7 +212,8 @@ export async function createWorld(canvas, progress) {
       const to = [e.at[0], e.at[2]]
       S.heading = angle(S.pos, to)
       S.yaw = S.heading - Math.PI
-      pitch = Math.atan2(1.55 - e.at[1], Math.max(0.05, dist(S.pos, to)))
+      pitch = indoor() ? clamp(0.35 + (1.05 - e.at[1]) * 0.24, 0.22, 0.62) : 0.235
+      hero.root.rotation.y = S.heading
     }
     emit('use', e)
   }
@@ -229,6 +235,9 @@ export async function createWorld(canvas, progress) {
     if (S.mode !== 'EXPLORE') return
     tick(dt * 2.2)
     if (S.area === 'village') world.routine(false, dt)
+    if (S.area === 'tomsk') places.cityLife(dt)
+    const host = places.current().items.host
+    if (host) host.root.rotation.y = turn(host.root.rotation.y, angle([host.at[0], host.at[2]], S.pos), 0.065)
     if (t - walkSave > 9) {
       save()
       walkSave = t
@@ -298,15 +307,13 @@ export async function createWorld(canvas, progress) {
   }
   function cameraRig(dt) {
     const [x, z] = S.pos
-    if (indoorAction) {
+    if (indoorAction?.eye) {
       camera.position.fromArray(indoorAction.eye)
       camera.lookAt(...indoorAction.look)
       return
     }
     if (indoor()) {
-      camera.position.set(x, 1.56 + (moving && S.mode === 'EXPLORE' ? 0.022 * Math.sin(t * 9) : 0), z)
-      camera.rotation.order = 'YXZ'
-      camera.rotation.set(-pitch, S.yaw, 0, 'YXZ')
+      shoulder(camera, places.current(), S.pos, S.yaw, pitch, !!indoorAction)
       return
     }
     if (S.mode === 'DIALOGUE' && focus?.type === 'npc') {
@@ -382,6 +389,11 @@ export async function createWorld(canvas, progress) {
   function click(x, y) {
     if (S.mode !== 'EXPLORE' || action) return
     ray.setFromCamera({ x: (x / innerWidth) * 2 - 1, y: 1 - (y / innerHeight) * 2 }, camera)
+    if (indoor()) {
+      const e = pickInside(ray, places.current(), hero.root)
+      if (e) travel(e)
+      return
+    }
     let hit = null,
       near = 26
     const box = new T.Box3(),
@@ -417,19 +429,6 @@ export async function createWorld(canvas, progress) {
       travel(places.current().items.tomskBus)
       return
     }
-    if (
-      arch &&
-      S.area === 'village' &&
-      ['дом', 'дверь', 'крыльцо', 'музей', 'библиотека', 'магазин'].includes(arch.word)
-    ) {
-      const venue = ['home', 'old', 'museum', 'library', 'shop'].find(
-        (k) => dist(world.items[k].pos, arch.pos) < 5.5,
-      )
-      if (venue) {
-        travel(world.items[venue])
-        return
-      }
-    }
     if (hit && (!arch || near < arch.distance + 0.4)) {
       if (hit.word) emit('hear', hit.word)
       if (dist(hit.pos, S.pos) <= 2.6) emit('use', hit)
@@ -441,19 +440,21 @@ export async function createWorld(canvas, progress) {
     }
   }
   canvas.onpointerdown = (e) => {
-    if (S.mode === 'EXPLORE') {
-      grab = { x: e.clientX, y: e.clientY, start: S.yaw, p: pitch }
+    if (S.mode === 'EXPLORE' && e.isPrimary && e.button === 0) {
+      grab = { id: e.pointerId, x: e.clientX, y: e.clientY, start: S.yaw, p: pitch }
       canvas.setPointerCapture(e.pointerId)
     }
   }
   canvas.onpointermove = (e) => {
-    if (grab && S.mode === 'EXPLORE') {
+    if (grab?.id === e.pointerId && S.mode === 'EXPLORE') {
+      if (Math.hypot(e.clientX - grab.x, e.clientY - grab.y) > 5) grab.drag = true
       S.yaw = grab.start - (e.clientX - grab.x) * 0.006
-      pitch = clamp(grab.p + (e.clientY - grab.y) * 0.004, indoor() ? -1.25 : -0.08, indoor() ? 1.37 : 0.94)
+      pitch = clamp(grab.p + (e.clientY - grab.y) * 0.004, indoor() ? 0.11 : -0.08, indoor() ? 0.85 : 0.94)
     }
   }
   canvas.onpointerup = (e) => {
-    if (grab && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 6) click(e.clientX, e.clientY)
+    if (grab?.id === e.pointerId && !grab.drag && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 6)
+      click(e.clientX, e.clientY)
     grab = null
   }
   canvas.onpointercancel = () => (grab = null)
@@ -499,6 +500,7 @@ export async function createWorld(canvas, progress) {
         if (elapsed >= 10) finish()
       } else cameraRig(dt)
       for (const a of Object.values(actors)) if (a.root.visible) a.mixer.update(dt)
+      showGear(cine || ride || indoorAction || action ? null : S.bag.held)
       lighting(dt)
       renderer.render(scene, camera)
       if (S.mode === 'EXPLORE') {
@@ -535,6 +537,19 @@ export async function createWorld(canvas, progress) {
       ride = { start: t, arrival }
       populate()
       domestic('bus')
+    },
+    gesture(name, cb) {
+      cancel()
+      hero.root.rotation.y = S.heading
+      hero.play(name)
+      world.equip(name === 'Sweep' ? 'sweep' : name === 'Water' ? 'water' : null)
+      indoorAction = {
+        until: t + 1.98,
+        cb: () => {
+          world.equip()
+          cb()
+        },
+      }
     },
     moment(name, cb) {
       cancel()

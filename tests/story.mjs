@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { needs } from '../src/core/bag.js'
 import { preview } from 'vite'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -79,13 +80,24 @@ try {
         assert.equal(area, expected)
         break
       }
+      if (needs[q.key]) {
+        const item = needs[q.key]
+        await click('hold:' + item)
+        await click('apply:' + item)
+      }
       if (['tea', 'mail', 'backup', 'cook'].includes(q.action)) {
         await click('do:' + q.action)
         if (q.action === 'cook') {
           await click('recipe:суп')
           for (const word of ['картофель', 'морковь', 'лук']) await click('add:' + word)
         }
-        if (['cook', 'tea'].includes(q.action)) await click('skip')
+        if (q.action === 'cook') {
+          await click('skip')
+          await page.waitForFunction(() =>
+            document.querySelector('#film').textContent.includes('Supper with friends'),
+          )
+        }
+        await click('skip')
       }
       if (q.action === 'verify') await click('number:12')
       if (q.action === 'verify' || q.action === 'plans') await click('number:17')
@@ -114,6 +126,7 @@ try {
   await click('close')
   const data = await page.evaluate(() => JSON.parse(localStorage.getItem('gorodok.1.resume')))
   assert.equal(data.ended, true)
+  assert.deepEqual(data.bag.used, needs)
   assert.equal(data.album.length, 23)
   assert.equal(data.life.trips, 2)
   assert.equal(data.life.recipes.суп, 1)

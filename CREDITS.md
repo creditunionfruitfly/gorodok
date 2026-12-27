@@ -4,9 +4,11 @@
 
 The original Городок project supplied the seven-chapter story, portraits, location illustrations and screen recording that guided this adaptation. The title illustration and the detail sheet for timber, granite, snow and brick were generated for this edition. The cottage textures and Tomsk façade sheet were made for the expansion. The Tomsk streets rearrange landmarks for play. The village textures, Blender characters, rigs, animation clips and Three.js props were created procedurally for the game.
 
+Street and house references for the new blocks included [Zorkaltsevo](https://sobory.ru/photo/256302) and [Kurlek](https://tomsk.cian.ru/sale/suburban/272580075/) in the Tomsk region. The village layout is fictional. The photographs served as visual references. The bilingual plans are generated from game geometry and address data.
+
 ## Sound
 
-OpenAI Sound generated the original instrumental score, kitchen radio music, ambience, household and outdoor foley and twelve character voices. Nikolai’s archival dialogue is presented as a written transcript. Piper’s **Irina medium** voice (`ru_RU`) reads the individual Russian words and case examples. The game distributes rendered clips. The [Irina model card](https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/irina/medium/MODEL_CARD) lists the training dataset license as unknown.
+OpenAI Sound generated the original instrumental score, kitchen radio music, ambience, household and outdoor foley and twelve character voices, including new errand dialogue for Ivan, Olga and Nina. Nikolai’s archival dialogue is presented as a written transcript. Piper’s **Irina medium** voice (`ru_RU`) reads the individual Russian words and case examples. The game distributes rendered clips. The [Irina model card](https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/irina/medium/MODEL_CARD) lists the training dataset license as unknown.
 
 ## Runtime dependencies
 

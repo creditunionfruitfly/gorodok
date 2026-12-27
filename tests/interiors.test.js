@@ -20,7 +20,7 @@ test('Seven interiors have reachable entrances and working interaction points', 
     museum: ['model'],
     library: ['folders'],
     old: ['picture'],
-    bunker: ['contract', 'tape'],
+    bunker: ['contract', 'seal', 'tape'],
     archive: ['plans'],
     university: ['verify'],
   }

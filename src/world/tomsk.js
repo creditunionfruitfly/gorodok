@@ -1,8 +1,12 @@
+import { cityDoors } from './cityPlan.js'
+
+const sites = Object.fromEntries(cityDoors.map(d => [d.id,d]))
+
 // A compressed walk through Tomsk. The Epiphany Cathedral, university and
 // restored wooden townhouses share a pedestrian square by the Tom River.
 // All geometry, hit volumes and public stops are in the district's local frame.
 export function createTomsk(T,scene){
-  const stops={archive:[14,-16],market:[-14,-12],bus:[-3,18],university:[14,14],cafe:[-14,9]}
+  const stops={archive:sites.archive.pos,market:sites.cityMarket.pos,bus:[-3,18],university:sites.university.pos,cafe:sites.cafe.pos}
   const {PI, sin, cos, abs, floor, max} = Math, TAU=PI*2, E=PI/2, W=-E
   let seed=63621
   const rnd=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
@@ -36,16 +40,28 @@ export function createTomsk(T,scene){
       vec2 p=(vMapUv-.5)*vec2(115.,192.)+vec2(27.5,0.);
       vec3 stone=surfaceAt(vec2(0.,.5),p*vec2(.37,.48));
       vec3 frost=surfaceAt(vec2(0.),p*.36);
-      vec2 q=p+frost.r*.65;
+      // Mirror the plane's vertical UV axis when comparing it with street Z.
+      vec2 q=vec2(p.x,-p.y)+frost.r*.65;
       float crossing=min(abs(q.x-2.),abs(q.y));
       float d=length(q-vec2(2.,2.));
       float lane=min(abs(q.x+5.)-2.1,abs(q.x+8.)-1.1);
       float slush=sin(q.x*1.6+sin(q.y*2.3))*.42+sin(q.y*1.8+q.x)*.23;
       float pavement=min(min(abs(q.x+27.3)-1.3,lane),crossing-2.4);
       float district=min(min(abs(q.x-12.)-2.,abs(q.x+12.)-1.8),pavement);
+      float crossStreet=min(abs(q.y-28.72),abs(q.y+24.07));
+      district=min(district,crossStreet-1.837);
+      float entry=100.;
+      ${cityDoors.map(d=>{
+        const side=Math.abs(Math.sin(d.yaw))>.5,center=side?d.pos[1]:d.pos[0]
+        const end=side?d.street[0]:d.street[1]
+        const start=side?d.at[0]:d.at[2], axis=side?'q.x':'q.y', cross=side?'q.y':'q.x'
+        return `entry=min(entry,max(abs(${cross}-(${center.toFixed(3)}))-1.52,abs(${axis}-(${((start+end)/2).toFixed(3)}))-${(abs(start-end)/2+1).toFixed(3)}));`
+      }).join('\n')}
+      district=min(entry,district);
       float arc=min(abs(d-9.),abs(d-10.1));
       float whiten=smoothstep(.13,1.42,min(d-10.8,district)+slush);
       whiten=max(whiten,.76*smoothstep(.1,.4,slush)*smoothstep(3.,4.,abs(p.x)-.75)*smoothstep(3.,5.,abs(p.y)));
+      whiten*=smoothstep(-1.1,.53,entry);
       vec3 rgb=stone*mix(vec3(1.44,1.26,1.14),vec3(.8,.88,1.05),smoothstep(.09,.18,arc));
       if(lane<0.)rgb=mix(rgb,rgb*.55+vec3(.06,.059,.066),.91);
       if(d<8.7)rgb*=vec3(1.47,1.22,1.04);
@@ -53,15 +69,30 @@ export function createTomsk(T,scene){
     `)
   }
   const night={value:0}
+  const clock={value:0}
   const atlas=loader.load('./textures/tomsk-facades.webp')
   atlas.colorSpace=T.SRGBColorSpace
   atlas.anisotropy=4
   const material=new T.MeshLambertMaterial({map:atlas,vertexColors:true,alphaTest:.45})
   material.onBeforeCompile=shader=>{
     shader.uniforms.night=night
+    shader.uniforms.cityTime=clock
     shader.uniforms.surfaces={value:surfaces}
-    shader.vertexShader='attribute float lit; varying float glow;\n'+
-      shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nglow = lit;')
+    shader.vertexShader='attribute float lit; varying float glow; uniform float cityTime;\n'+
+      shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+        glow = lit;
+        if(lit<0.){
+          float progress=-lit;
+          transformed.x+=.108*progress*sin(4.4*cityTime-5.3*progress);
+          transformed.y+=.074*progress*sin(3.2*cityTime-3.3*progress);
+          glow=.14;
+        }
+        if (lit>4.5) {
+          float phase=mod(cityTime,21.);
+          bool onSignal=(lit<5.5?phase<9.5:lit<6.5?phase>18.6:phase>=9.5&&phase<=18.6);
+          glow=onSignal?1.55:0.;
+          vColor.xyz*=onSignal?vec3(1.):vec3(.078);
+        }`)
     shader.fragmentShader=tileShader+'uniform float night; varying float glow;\n'+
       shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
         vec2 atlas = vec2(vMapUv.x,1.0-vMapUv.y)*8.0;
@@ -106,6 +137,13 @@ export function createTomsk(T,scene){
       if(length>=distance)continue
       distance=length
       found={word,zone,pos:[hit.x,hit.z],distance}
+    }
+    for(const bounds of birdBoxes){
+      if(!flock.visible||!ray.intersectBox(bounds,hit))continue
+      const length=ray.origin.distanceTo(hit)
+      if(length>=distance)continue
+      distance=length
+      found={word:'птица',zone:'tomsk',pos:[hit.x,hit.z],distance}
     }
     if(ray.direction.y<0){
       const length=-ray.origin.y/ray.direction.y
@@ -178,7 +216,7 @@ export function createTomsk(T,scene){
   }
   function glow(x,y,z,size){ halos.push([...pos(x,y,z),size]) }
   function bus(){
-    const x=-8.34,z=18,mint=0x4c8880,paint=0xffdf9d
+    const x=-8.34,z=16.928,mint=0x4c8880,paint=0xffdf9d
     at(x,z)
     label('автобус',0,1.76,0,2.47,2.568,8.107)
     label('дверь',1.343,1.57,3.28,.148,2.312,1.195)
@@ -329,7 +367,14 @@ export function createTomsk(T,scene){
     box(x,y+1.161,z,.044,2.511,.044,gold)
     for(let i=0;i<3;i++){
       const p=(j,k)=>[x+j*.308,y+2.321-k*.27+.062*sin(j*1.6),z+.144*sin(j*1.628)]
-      for(let j=0;j<4;j++)face([p(j,i+1),p(j+1,i+1),p(j+1,i),p(j,i)],[white,0x2151a5,0xe2383c][i])
+      for(let j=0;j<4;j++){
+        const panel=[p(j,i+1),p(j+1,i+1),p(j+1,i),p(j,i)]
+        for(let k=0;k<2;k++){
+          face(panel,[white,0x2151a5,0xe2383c][i])
+          for(let m=0;m<4;m++)b.lit[b.lit.length-4+m]=-(j+(m===1||m===2?1:0))*.25
+          panel.reverse()
+        }
+      }
     }
   }
   function masonry(x,z,a,w,d,h,color,name,texture=50){
@@ -363,12 +408,12 @@ export function createTomsk(T,scene){
   function cathedral(){
     // The salmon-pink Epiphany Cathedral pairs a broad dark dome with the
     // thinner needle of the adjoining belfry on the west end of the square.
-    const peach=0xffbea1,z=-29.611,x=1.631
+    const peach=0xffbea1,{x,z}=sites.cathedral
     masonry(x,z,0,18.727,8.742,8.284,peach,'здание',0)
     cornice(4.043,18.777,8.781)
     for(let i=-3;i<=3;i++){
       const px=i*2.547
-      opening(px,2.11,4.421,1.458,2.456,i===0?42:44)
+      opening(px,i===0?1.76:2.11,4.421,1.458,2.52,i===0?42:44)
       opening(px,6.061,4.423,1.556,2.816,i%3===0?41:40)
       pediment(px,7.843,4.488,2.345,1.207,peach)
     }
@@ -411,11 +456,13 @@ export function createTomsk(T,scene){
         crown=base+7.473
       }
       cone(px,crown,0,.193,.114,.345,8,gold,0,.32)
+      label('крест',px,crown+.85,0,1.01,1.53,.15)
       box(px,crown+.85,0,.076,1.326,.077,gold,0,.27)
       box(px,crown+1.067,0,.951,.078,.082,gold,0,.27)
       box(px,crown+1.377,0,.468,.066,.066,gold)
     }
     for(let s of sides){
+      block(9.656*s,0,2.465,5.753)
       box(9.656*s,2.013,0,2.465,4.031,5.753,peach)
       cornice(4.076,2.482,5.793,ivory,9.668*s)
       opening(10.071*s,2.268,2.909,1.139,2.111,40)
@@ -423,7 +470,7 @@ export function createTomsk(T,scene){
   }
   function university(){
     const h=9.479
-    masonry(25.689,16.73,W,24.771,11.863,h,white,'университет')
+    masonry(sites.university.x,sites.university.z,W,24.771,11.863,h,white,'университет')
     cornice(4.239,24.886,12.02)
     for(let i=-5;i<=5;i++){
       if(abs(i)<2)continue
@@ -462,12 +509,12 @@ export function createTomsk(T,scene){
     }
   }
   function archive(){
-    masonry(24.246,-16,W,16.336,11.373,9.022,white,'архив',49)
+    masonry(sites.archive.x,sites.archive.z,W,16.336,11.373,9.022,white,'архив',49)
     cornice(4.374,16.381,11.395,0xe3b983)
     const f=5.765
     for(let i=-3;i<=3;i++){
       const x=i*2.135
-      opening(x,2.073,f,1.667,2.936,i===0?42:i%2?44:41)
+      opening(x,i===0?1.967:2.073,f,1.667,2.936,i===0?42:i%2?44:41)
       opening(x,6.484,f,1.559,2.71,i%2?41:40)
       box(x,8.042,f,1.636,.197,.325,ivory)
       for(let t of [-1,0,1])box(x+t*.491,8.592,f,.249,.427,.198,0xe1b893)
@@ -494,11 +541,11 @@ export function createTomsk(T,scene){
     }
   }
   function market(){
-    masonry(-20.978,-12,E,14.992,7.295,8.013,0xffefd0,'рынок')
+    masonry(sites.cityMarket.x,sites.cityMarket.z,E,14.992,7.295,8.013,0xffefd0,'рынок')
     cornice(3.955,15.174,7.405)
     for(let i=-3;i<=3;i++){
       const x=i*1.988
-      opening(x,1.902,3.734,1.734,3.469,i===0?42:41)
+      opening(x,i===0?1.734:1.902,3.734,1.734,3.469,i===0?42:41)
       opening(x,5.92,3.732,1.226,2.527,i%2?40:41)
     }
     for(let i=-3.5;i<=3.5;i++){
@@ -550,6 +597,7 @@ export function createTomsk(T,scene){
         const lit=(i+4+floor(y))%3!==0
         box(px,y,f,1.444,2.051,.122,ivory)
         card(px,y,f+.067,1.258,1.899,lit?5:6,white,lit?.941:.084)
+        label('наличник',px,y+1.281,f+.19,1.63,.57,.175)
         label('окно',px,y,f+.071,1.439,2.063,.178)
         for(let t of sides){
           box(px+t*.729,y,f+.148,.117,2.222,.114,ivory)
@@ -599,7 +647,7 @@ export function createTomsk(T,scene){
         }
       }
       plaque(3.352,3.628,f+.167,2.791,.496,23)
-      block(0,f+.592,6.081,1.248)
+      for(const side of sides)block(side*2.35,f+.592,1.55,1.248)
     }else plaque(-4.42,3.994,f+.102,2.144,.471,30)
   }
   function tram(){
@@ -669,7 +717,7 @@ export function createTomsk(T,scene){
     }
     at()
     for(let z of [-32,-17,-2,13,28,43]){
-      for(let x of [-11.257,1.061]){
+      for(let x of [-11.257,2.549]){
         box(x,3.083,z,.14,6.169,.146,dark)
         cone(x,0,z,.212,.147,.37,6,iron)
         block(x,z,.149,.149)
@@ -818,12 +866,13 @@ export function createTomsk(T,scene){
       }
     }
   }
-  function arcade(x,z,a,n,color,t,h=8.122){
+  function arcade(id,n,color,t,h=8.122){
+    const {x,z,yaw:a,word}=sites[id]
     at(x,z,a)
     const w=n*2.06+.443
     block(0,0,w,8)
     ao(0,0,w*1.326,11.341)
-    label(t===37?'почтамт':t===39?'аптека':t===36?'магазин':'здание',0,h/2,0,w,h,8)
+    label(word,0,h/2,0,w,h,8)
     box(0,h/2,0,w,h,8,color,50)
     box(0,.338,0,w+.16,.64,8.157,0x8c7770,3)
     for(let y of [3.86,h])cornice(y,w+.083,8)
@@ -832,19 +881,156 @@ export function createTomsk(T,scene){
     for(let i=0;i<n;i++){
       const p=(i-(n-1)/2)*2.06
       for(let y=2.025;y<h-1.118;y+=3.921){
-        opening(p,y,4.057,1.431,2.467,y===2.025&&i===floor(n/2)?42:pick([40,41,41,44]))
+        const door=y===2.025&&i===floor(n/2)
+        opening(p,door?1.749:y,4.057,1.431,2.496,door?42:pick([40,41,41,44]))
       }
       box(p-.984,h/2,4.018,.19,h,.169,ivory)
       box(p,h+.479,4.046,.308,.773,.507,ivory)
     }
     if(h>10)cornice(7.859,w,8)
-    plaque(0,3.879,4.257,3.121,.607,t)
+    steps(0,4.059,2.684)
+    if(t)plaque(0,3.879,4.257,3.121,.607,t)
+    else enamel(0,3.879,4.257,3.702,.622,id==='theater'?'ТЕАТР':'СИБИРЬ',id==='theater'?'#773244':'#135364')
+    storefront(id)
     if(t!==38)pediment(0,h+.159,4.373,5.211,1.575,color)
     for(let s of sides){
       at(x+s*cos(a)*w/2,z-s*sin(a)*w/2,a+s*E)
       for(let u of [-2.4,0,2.4])for(let y of [2.163,5.877])opening(u,y,.034,1.396,2.438,pick([40,41]))
     }
   }
+  // Hand-painted enamel signs use a separate canvas for the three new names.
+  function enamel(x,y,z,w,h,text,bg) {
+    box(x,y,z,w+.09,h+.09,.085,beamBrown)
+    box(x,y+h/2+.07,z,w+.12,.082,.151,snow)
+    const c=document.createElement('canvas')
+    c.width=512
+    c.height=128
+    const ctx=c.getContext('2d')
+    ctx.fillStyle=bg
+    ctx.fillRect(0,0,c.width,c.height)
+    ctx.strokeStyle='#ecc887'
+    ctx.lineWidth=4
+    ctx.strokeRect(6,6,500,116)
+    ctx.fillStyle='#fff5ce'
+    ctx.font='bold 79px serif'
+    ctx.textAlign='center'
+    ctx.fillText(text,256,90,465)
+    const map=new T.CanvasTexture(c)
+    map.colorSpace=T.SRGBColorSpace
+    const sign=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}))
+    sign.name=text
+    sign.position.fromArray(pos(x,y,z+.05))
+    sign.rotation.y=Math.atan2(sa,ca)
+    scene.add(sign)
+    label('вывеска',x,y,z+.015,w,h,.159)
+  }
+  function storefront(id){
+    if(id==='cityPharmacy'){
+      box(-3.163,4.058,4.238,1.336,1.336,.311,ivory)
+      box(-3.163,4.058,4.41,.381,1.04,.045,0x24b882,0,1.6)
+      box(-3.163,4.058,4.41,1.04,.381,.045,0x24b882,0,1.6)
+      label('крест',-3.163,4.058,4.428,1.336,1.334,.061)
+    }else if(id==='cityPost'){
+      for(const t of sides){
+        const x=t*3.162
+        box(x,1.278,4.23,.652,.855,.37,0x225e9f)
+        box(x,1.677,4.234,.721,.124,.424,0x254671)
+        box(x,1.756,4.228,.729,.083,.435,snow)
+        box(x,1.594,4.425,.537,.057,.033,black)
+        box(x,1.261,4.425,.42,.238,.031,ivory)
+        for(const side of sides)bar([x,1.236,4.447],[x+side*.21,1.369,4.447],.017,0x3d72b6)
+        label('ящик',x,1.341,4.38,.712,.92,.382)
+      }
+    }else if(id==='bookshop'){
+      for(const t of sides){
+        const x=t*4.117
+        // Three shelves of coloured books in each shop window.
+        for(let row=0;row<3;row++){
+          const y=1.158+row*.503
+          box(x,y,4.148,1.274,.053,.214,cedar)
+          for(let j=0;j<9;j++){
+            const h=rand(.286,.424),p=x+(j-4)*.128
+            box(p,y+h/2+.027,4.152,.117,h,.151,pick([pine,0xcf7e34,oxblood,0x35507b,0x843b6a]),0,.21)
+            box(p,y+.089,4.234,.108,.036,.012,gold,0,.42)
+          }
+        }
+        label('книга',x,1.846,4.197,1.281,1.486,.187)
+      }
+    }else if(id==='florist'){
+      for(let i=-2;i<=2;i++){
+        if(!i)continue
+        const x=i*2.06
+        box(x,1.281,4.167,.737,.371,.192,pick([0x6b9dc1,0x427065,0xe4ebeb]))
+        for(let j=-2;j<=2;j++){
+          const z=4.152+rand(0,.075),h=rand(1.708,2.181),u=x+j*.234
+          bar([x,1.41,z],[u,h,z],.037,pine)
+          cone(u,h,z,.079,.146,.169,7,pick([0xc32f42,0xe16394,0xe4b24a,0xfc938f]),0,.37)
+        }
+        label('букет',x,1.878,4.182,1.279,.976,.291)
+        label('ваза',x,1.205,4.194,.766,.342,.192)
+      }
+    }else if(id==='theater'){
+      for(let t of sides){
+        column(t*3.095,4.442,0,7.885,.263)
+        // Matching playbills, with a curtain and a gold spotlight motif.
+        const x=t*2.038
+        box(x,1.996,4.173,1.295,1.794,.154,gold)
+        box(x,1.996,4.247,1.186,1.679,.061,0x24344d)
+        for(let s of sides)bar([x+s*.271,2.764,4.332],[x+s*.521,1.604,4.324],.283,oxblood)
+        box(x,2.703,4.348,1.197,.193,.094,oxblood)
+        for(let j=0;j<4;j++)box(x,1.274+j*.098,4.284,.912-j*.133,.042,.023,cream)
+        for(let j=0;j<10;j++){
+          const p=i=>[x+(i%2?.126:.306)*sin(i*TAU/10),2.107+(i%2?.126:.306)*cos(i*TAU/10),4.303]
+          face([p(j+1),p(j),[x,2.107,4.303]],gold,0,1)
+        }
+        label('афиша',x,1.996,4.293,1.369,1.827,.255)
+      }
+      for(let i=-8;i<=8;i++){
+        box(i*.37,3.458,4.477,.095,.096,.095,0xfbd66a,0,1.212)
+        glow(i*.37,3.458,4.53,.215)
+      }
+    }else if(id==='cityHotel'){
+      // A snow-capped glazed canopy, high enough for the third-person view.
+      box(0,3.216,4.977,4.674,.115,1.955,0x2c5558)
+      box(0,3.327,4.977,4.742,.127,2.021,snow)
+      for(let j=-7;j<=7;j++)box(j*.31,3.078,5.91,.307,.239,.126,j%2===0?pine:ivory)
+      for(let j=-1;j<=1;j++){
+        box(j*.672,3.129,5.204,.37,.092,.375,0xffd686,0,1.131)
+        glow(j*.672,3.094,5.204,.754)
+      }
+    }
+  }
+
+  function entrances(){
+    for(const d of cityDoors){
+      const [x,,z]=d.at
+      at(x,z,d.yaw)
+      const gap=d.id==='university'?4.72:d.id==='cityMarket'?1.05:d.id==='archive'?1.215:d.id==='theater'?1.131:1.049
+      for(const side of sides){
+        const px=side*gap
+        const y=d.id==='cityMarket'?3.193:2.543
+        const p=d.id==='university'?.4:.345
+        box(px,y+.358,p/2,.092,.11,p+.061,iron)
+        box(px,y+.324,p,.272,.08,.285,dark)
+        cone(px,y,p,.094,.126,.308,6,0xffdf9f,0,.927)
+        cone(px,y-.067,p,.041,.167,.083,6,iron)
+        glow(px,y+.177,p+.031,.851)
+      }
+      if(d.id==='artisan'){
+        enamel(0,3.537,.244,2.613,.549,'РЕЗЬБА','#633529')
+        label('резьба',0,3.542,.276,2.741,.608,.225)
+      }
+      if(d.id==='cathedral'){
+        box(0,4.837,.445,1.117,1.213,.208,0x956139)
+        box(0,4.839,.584,.735,.81,.099,gold)
+        box(0,4.842,.637,.605,.634,.087,oxblood)
+        box(0,4.843,.694,.091,.535,.073,cream)
+        box(0,4.91,.694,.414,.085,.087,cream)
+        label('крест',0,4.84,.559,1.11,1.24,.363)
+      }
+    }
+  }
+
   function promenade(){
     for(const [x,z,a] of [[10.683,6.37,W],[10.614,-5.771,W],[-13.355,-3.734,E],[-13.311,3.777,E],[-28.483,12.076,E],[-28.656,-12.297,E],[4.341,12.622,W],[4.213,-15.866,W]]){
       at(x,z,a)
@@ -874,11 +1060,11 @@ export function createTomsk(T,scene){
       box(x,1.529,s*3.079,.123,3.111,.123,iron)
       box(x,2.762,s*3.079,.426,1.141,.412,black)
       for(let j=0;j<3;j++)for(let t of sides){
-        box(x,3.113-j*.36,s*3.079+t*.211,.246,.242,.055,[0xcf3d29,0x624823,0x1a6042][j],0,j===0?1.143:.08)
+        box(x,3.113-j*.36,s*3.079+t*.211,.246,.242,.055,[0xf33221,0xffbf32,0x23d177][j],0,j+5)
       }
       label('светофор',x,2.806,s*3.079,.548,1.199,.582)
     }
-    for(let [x,z,t,a] of [[-1.287,8.661,26,.14],[3.091,8.671,27,-.221],[-13.479,1.977,28,.12],[8.593,-19.46,29,-.14],[8.282,21.486,16,-.37]]){
+    for(let [x,z,t,a] of [[-1.287,8.661,26,.14],[5.045,8.671,27,-.221],[-13.479,1.977,28,.12],[8.593,-19.46,29,-.14],[8.282,21.486,16,-.37]]){
       at(x,z,a)
       box(0,1.313,0,.117,2.66,.122,iron)
       block(0,0,.153,.153)
@@ -961,8 +1147,8 @@ export function createTomsk(T,scene){
   university()
   archive()
   market()
-  timber(-21.295,9,E,0x237a70,true)
-  timber(23.971,-1.773,W,0x478386)
+  timber(sites.cafe.x,sites.cafe.z,E,0x237a70,true)
+  timber(sites.artisan.x,sites.artisan.z,W,0x478386)
   station()
   tram()
   embankment()
@@ -970,21 +1156,35 @@ export function createTomsk(T,scene){
   promenade()
   festive()
   citySign()
-  arcade(-17.698,-29.696,0,7,0xf2c7a9,37,11.778)
-  arcade(17.882,-33.739,0,7,0xf7ce84,38)
-  arcade(-20.801,24.201,E,7,0xe79579,36,11.784)
-  arcade(21.237,37.883,PI,9,0xe9a66c,39)
-  arcade(2.644,42.039,PI,7,0xf8dfac,36)
-  arcade(-14.622,40.222,PI,7,0xeda474,37,11.812)
+  arcade('cityPost',7,0xf2c7a9,37,11.778)
+  arcade('florist',7,0xf7ce84,38)
+  arcade('bookshop',5,0xe79579,36,11.784)
+  arcade('cityPharmacy',7,0xe9a66c,39)
+  arcade('theater',7,0xf8dfac,0,11.812)
+  arcade('cityHotel',7,0xeda474,0,11.812)
+  entrances()
+  const vents=['cafe','artisan','bookshop','cityHotel']
+  const stacks=vents.map(id=>{
+    const {x,z}=sites[id]
+    const y=id==='cafe'||id==='artisan'?10.32:14.563
+    return [x+1.637,y,z+2.589]
+  })
+  for(const [x,y,z] of stacks){
+    at(x,z)
+    box(0,y-1.416,0,.56,2.722,.505,0xb97351,3)
+    box(0,y-.12,0,.796,.209,.654,slate)
+    box(0,y+.004,0,.823,.104,.666,snow)
+    label('дым',0,y+1.156,0,1.414,2.517,1.136)
+  }
   for(const [x,z] of [[3.487,16.374],[10.093,10.162],[10.171,19.673],[10.269,-10.13],
     [-13.757,12.979],[-13.707,4.918],[-14.076,-6.821],[-14.243,-17.83],
     [-1.722,-18.269],[9.057,-18.168],[10.566,25.775],[10.471,-25.773],
     [-28.762,9.137],[-28.768,-9.237],[-28.747,19.88],[-28.747,-20.122],
-    [-13.458,25.371],[-13.445,-26.577],[-1.031,24.222],[-1.736,6.357]])streetlamp(x,z)
+    [-12.707,25.633],[-13.445,-26.577],[3.8,25.022],[-1.736,6.357]])streetlamp(x,z)
   for(let [x,z,h,k] of [[5.645,11.424,6.938,3],[9.294,3.65,6.467,2],
-    [14.586,4.632,7.737,0],[13.934,23.621,9.278,1],[13.948,-8.364,8.276,0],
+    [14.586,4.632,7.737,0],[11.226,23.137,8.67,1],[13.948,-8.364,8.276,0],
     [12.488,-23.718,10.129,1],[10.33,-12.442,6.143,3],[-11.979,-21.891,8.376,0],
-    [7.739,20.204,7.847,0],[-11.983,5.111,6.009,2],[-14.829,21.433,9.074,3],
+    [7.739,20.204,7.847,0],[-11.983,5.111,6.009,2],[-14.829,18.774,8.342,3],
     [-11.886,-7.59,6.646,2],[-9.137,27.858,8.116,0],[10.684,30.477,9.311,1],
     [-26.081,6.201,7.622,3],[-25.776,18.683,7.377,2],[-26.219,-18.691,6.776,2]])tree(x,z,h,k)
   for(let k=0;k<36;k++){
@@ -994,7 +1194,7 @@ export function createTomsk(T,scene){
   }
   for(let i=0;i<92;i++){
     const x=pick([-28.976,-15.881,-10.712,9.465,16.215,28.612])+rand(-.64,.622),z=rand(-33,34)
-    if(abs(z)<3.832||Object.values(stops).some(([a,b])=>Math.hypot(x-a,z-b)<3.591))continue
+    if(abs(z)<3.832||cityDoors.some(({pos:[a,b]})=>Math.hypot(x-a,z-b)<3.591))continue
     drift(x,z,rand(.495,1.526),rand(.119,.449))
   }
   function forest(){
@@ -1108,8 +1308,80 @@ export function createTomsk(T,scene){
   const lights=billboards(halos.filter(h=>h[3]>2),glowMap,0xffb55d,true)
   const twinkles=billboards(halos.filter(h=>h[3]<=2),glowMap,0xffd696,true)
   twinkles.material.size=1.073
+  // Chimney plumes drift above the roofs. A single dynamic point buffer
+  // handles all four stacks, using the soft light mask for winter steam.
+  const smoke=billboards(stacks.flatMap(p=>Array(7).fill(p)),glowMap,0xeee9dd)
+  smoke.material.size=4.66
+  const fumes=smoke.geometry.getAttribute('position')
+  fumes.setUsage(T.DynamicDrawUsage)
+
+  // Pigeons peck, step and launch from the square in a staggered wave.
+  // All birds share the same batched geometry and motion clock.
+  const flock=new T.InstancedMesh(new T.SphereGeometry(1,8,5),new T.MeshLambertMaterial(),8*9)
+  flock.frustumCulled=false
+  flock.name='Голуби'
+  flock.castShadow=true
+  flock.instanceMatrix.setUsage(T.DynamicDrawUsage)
+  const tempColor=new T.Color()
+  const birdStarts=Array.from({length:8},(_,j)=>[2.79+1.72*sin(j*2.38),-12.216+1.21*cos(j*2.38)])
+  const birdBoxes=birdStarts.map(()=>new T.Box3())
+  let feather=0
+  function part(x,y,z,w,h,d,a,bank,tilt,c){
+    dummy.rotation.set(tilt,a,bank,'YXZ')
+    dummy.position.set(x,y,z)
+    dummy.scale.set(w,h,d)
+    dummy.updateMatrix()
+    if(!flock.userData.palette)flock.setColorAt(feather,tempColor.set(c))
+    flock.setMatrixAt(feather++,dummy.matrix)
+  }
+  scene.add(flock)
+
+  function townLife(t,night01){
+    for(let i=0;i<fumes.count;i++){
+      const [x,y,z]=stacks[Math.floor(i/7)]
+      const phase=(t*.207+i*.142857)%1
+      fumes.setXYZ(i,x+2.882*phase*phase+.362*phase*sin(t*1.662+i*.621),y+phase*5.301,z+phase*.845)
+    }
+    fumes.needsUpdate=true
+    smoke.material.opacity=.182-.094*night01
+    feather=0
+    flock.visible=night01<.9
+    if(!flock.visible)return
+    for(let i=0;i<birdStarts.length;i++){
+      const [startX,startZ]=birdStarts[i]
+      const stage=(t+39-i*.373)%39
+      const flight=Math.max(0,(stage-23)/16),a=flight*TAU
+      const height=sin(PI*flight)
+      const pace=sin(stage*1.34+i*.53)
+      const dir=flight>0?a:sin(stage*.69+i*2.27)*2.013
+      const x=startX+(1-cos(a))*2.58+.21*sin(stage*1.77+i)*(1-height)
+      const z=startZ+sin(a)*7.648+.198*pace*(1-height)
+      const y=.156+height*6.291+abs(pace)*.011
+      birdBoxes[i].min.set(x-.259,y-.157,z-.259)
+      birdBoxes[i].max.set(x+.259,y+.248,z+.259)
+      const fX=sin(dir),fZ=cos(dir)
+      const peck=flight>0?0:Math.pow(Math.max(0,cos(stage*5+i)),4)
+      const wing=flight>0?sin(stage*20.73)*1.117:0
+      part(x,y,z,.089,.088,.174,dir,0,-.235+.718*peck,0x8292a9)
+      part(x-.159*fX,y-.004,z-.159*fZ,.066,.032,.118,dir,0,.098,0x384354)
+      part(x+.119*fX,y+.103-.139*peck,z+.119*fZ,.059,.073,.067,dir,0,0,0x286064)
+      part(x+.151*fX,y+.178-.218*peck,z+.151*fZ,.06,.055,.063,dir,0,0,0x404d67)
+      part(x+.221*fX,y+.171-.237*peck,z+.221*fZ,.026,.023,.046,dir,0,.114+.711*peck,0xb7906a)
+      for(let s of sides){
+        const span=flight>0?.088+.153*cos(wing):.072
+        part(x+s*span*fZ,y+(flight>0?.154*sin(wing):.005),z-s*span*fX,flight>0?.194:.036,flight>0?.029:.071,flight>0?.093:.148,dir,s*wing,0,i%3===0?0xb4a699:0x60748f)
+        part(x+s*.036*fZ,y-.087,z-s*.036*fX,.009,.067,.01,dir,0,0,0xa25836)
+      }
+
+    }
+    flock.userData.palette=true
+    flock.instanceMatrix.needsUpdate=true
+  }
+
   function update(t,night01) {
     night.value=night01
+    clock.value=t
+    townLife(t,night01)
     wind.value=t
     pools.material.opacity=.004+.215*night01
     lights.material.opacity=.106+night01*.676

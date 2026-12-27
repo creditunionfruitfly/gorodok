@@ -1,4 +1,4 @@
-"""Render the 1,200 word guide and both case examples into padded audio sprites.
+"""Render the 1,275 word guide and both case examples into padded audio sprites.
 Needs piper-tts, FFmpeg, numpy, scipy. Give the path to the Russian Irina ONNX file.
 Use --bank zone_14 --bank zone_15 to rebuild just the two expansion banks.
 Use --cast with a directory containing a WAV for each character and script.json.
@@ -33,7 +33,9 @@ def sprite(name,clips):
     mastered=subprocess.check_output(['ffmpeg','-loglevel','error','-f','f32le','-ar','24000','-ac','1','-i','-','-af',chain,'-f','f32le','-'],input=data)
     args=['ffmpeg','-loglevel','error','-y','-f','f32le','-ar','24000','-ac','1','-i','-']
     for ext,codec,br in [('ogg','libopus',32),('webm','libopus',32),('m4a','aac',48)]:
-        args.extend(['-ar','24000','-c:a',codec,'-b:a',str(br)+'k',str(out)+'.'+ext])
+        args.extend(['-ar','24000','-c:a',codec,'-b:a',str(br)+'k'])
+        if ext=='webm':args.extend(['-frame_duration','5'])
+        args.append(str(out)+'.'+ext)
     subprocess.run(args,input=mastered,check=True)
     out.with_suffix('.json').write_text(json.dumps({'sprite':keys},indent=1))
     print(name,len(keys),round(start/rate,1),flush=True)

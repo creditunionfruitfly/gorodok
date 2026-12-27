@@ -354,13 +354,13 @@
         "key": "q6_0",
         "target": "bunker",
         "task": {
-          "ru": "Откры́ть бу́нкер",
-          "en": "Unlock the bunker"
+          "ru": "Откры́ть сейф в бу́нкере",
+          "en": "Unlock the bunker safe"
         },
         "speaker": "aleksei",
         "art": "13",
         "room": "bunker",
-        "action": "contract"
+        "action": "seal"
       },
       {
         "key": "q6_1",

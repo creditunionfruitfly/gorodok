@@ -170,7 +170,7 @@ test('All seven chapters resolve to dialogue and offer a path without a mastery 
 test('Each spoken cue matches its line, speaker and time window in the compiled script', () => {
   const cues = new Map()
   for (const [voice, rows] of Object.entries(scripts)) {
-    const speaker = voice.startsWith('aleksei') ? 'aleksei' : voice
+    const speaker = voice.replace(/[23]$/,'')
     let last = 0
     for (const row of rows) {
       assert.equal(row.delivery, cast[speaker].voice)
@@ -198,6 +198,10 @@ test('Each spoken cue matches its line, speaker and time window in the compiled 
         check(c.reply, id)
       }
     }
+  }
+  for (const [id,lines] of Object.entries(data('neighbors'))) for(const line of lines) {
+    passage(line)
+    check(line,id+'2')
   }
   assert.deepEqual([...cues.keys()], [])
 })

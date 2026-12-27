@@ -1178,6 +1178,7 @@ def animate(arm):
         clips.append(('Wave',48,3))
     if name=='aleksei':
         clips.extend([('Eat',72,2), ('Drink',84,2), ('Sleep',96,6)])
+        clips.extend((clip,48,3) for clip in ('Stir','Scrub','Type','Reach','Rinse','Fold','Read','Stow'))
     for label, count, every in clips:
         action = bpy.data.actions.new(label)
         arm.animation_data.action = action
@@ -1277,6 +1278,33 @@ def animate(arm):
                 else:
                     turn('Arm.R', -3, 6)
                     turn('Forearm.R', -13)
+            elif label in ('Stir','Scrub','Type','Reach','Rinse','Fold','Read','Stow'):
+                # Return to neutral at both ends, with three smaller strokes within the reach.
+                reach = min(1.,u*2.85)
+                stroke, sway = sin(3*p)*reach, cos(3*p)*reach
+                lean = {'Stir':13,'Scrub':23,'Reach':6,'Type':21,'Fold':34,
+                        'Rinse':8,'Read':3,'Stow':38}[label]
+                squat = (226 if label=='Stow' else 56 if label=='Fold' else 8)*reach
+                shift(13*stroke,-squat*.43,-squat)
+                turn('Chest',lean*reach,2*stroke,stroke*6 if label in ('Stir','Fold') else 0)
+                turn('Neck',(-lean*.42+8)*reach)
+                turn('Head',7*reach,0,-3*stroke)
+                for s,side in ((-1,'R'),(1,'L')):
+                    footfall(side,squat*.43,743-squat)
+                    swing,elbow,spread,twist={
+                       'Stir':(-66 if s<0 else -31,-18,9*s,20*s),
+                       'Scrub':(-58+13*s*stroke,-17-10*s*stroke,6*s,33*s),
+                       'Type':(-46+4*s*stroke,-27-4*s*stroke,5*s,13*s),
+                       'Reach':(-82+7*sway,-19,-3,12),
+                       'Rinse':(-45+9*s*stroke,-90+5*sway,16*s,17*s),
+                       'Fold':(-57+16*stroke,-12,(5+13*sway)*s,22*s),
+                       'Read':(-39,-60+2*stroke,6*s,24*s),
+                       'Stow':(-42+11*sway,-14-13*sway,7*s,19*s)
+                    }[label]
+                    r=reach*(.09 if s>0 and label=='Reach' else 1)
+                    turn('Arm.'+side,swing*r,spread*r,(8*stroke if label=='Stir' else 0))
+                    turn('Forearm.'+side,elbow*r,twist*r,8*sway if label=='Stir' else 0)
+                    turn('Hand.'+side, (12+10*s*stroke)*r,0,5*stroke)
             elif label=='Sleep':
                 # The rig origin coincides with the top of the mattress.
                 shift(0,0,-724)

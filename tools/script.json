@@ -962,5 +962,92 @@
       "ru": "Тепе́рь у ка́ждого есть ко́пия. А кассе́ту я отнесу́ в лаборато́рию.",
       "delivery": "26, quietly thoughtful and earnest"
     }
+  ],
+  "ivan2": [
+    {
+      "clipKey": "welcome",
+      "window": [
+        0,
+        5.43
+      ],
+      "ru": "Заходи́, Лёша! У меня́ как раз втора́я па́ртия подоспе́ла.",
+      "delivery": "32, bright and informal"
+    },
+    {
+      "clipKey": "offer",
+      "window": [
+        5.43,
+        12.01
+      ],
+      "ru": "Отнесёшь бу́лочки в шко́лу? О́льга там с ребя́тами.",
+      "delivery": "32, bright and informal"
+    },
+    {
+      "clipKey": "thanks",
+      "window": [
+        12.01,
+        17.5
+      ],
+      "ru": "Вот э́то мёд! Спаси́бо. За́втра бу́дут пря́ники.",
+      "delivery": "32, bright and informal"
+    }
+  ],
+  "olga2": [
+    {
+      "clipKey": "welcome",
+      "window": [
+        0,
+        5.43
+      ],
+      "ru": "Алексе́й, проходи́. У нас сего́дня день откры́тых двере́й.",
+      "delivery": "67, soft and measured"
+    },
+    {
+      "clipKey": "offer",
+      "window": [
+        5.43,
+        12.01
+      ],
+      "ru": "Отвези́ Ни́не в тепли́цу э́ту кни́гу. Она́ про си́бирские тра́вы.",
+      "delivery": "67, soft and measured"
+    },
+    {
+      "clipKey": "thanks",
+      "window": [
+        12.01,
+        17.5
+      ],
+      "ru": "Как вку́сно па́хнет! Де́ти, ско́ро бу́дем пить чай!",
+      "delivery": "67, soft and measured"
+    }
+  ],
+  "nina2": [
+    {
+      "clipKey": "welcome",
+      "window": [
+        0,
+        5.43
+      ],
+      "ru": "Не замёрз? Погре́й ру́ки. Э́то тепло́ от се́рверов.",
+      "delivery": "72, kind and wry"
+    },
+    {
+      "clipKey": "offer",
+      "window": [
+        5.43,
+        12.01
+      ],
+      "ru": "Занеси́ ба́ночку мёда Ива́ну в пека́рню. Он ждёт.",
+      "delivery": "72, kind and wry"
+    },
+    {
+      "clipKey": "thanks",
+      "window": [
+        12.01,
+        17.5
+      ],
+      "ru": "Ой, вот она́, моя́ кни́га! А я уже́ и не наде́ялась.",
+      "delivery": "72, kind and wry"
+    }
   ]
 }

@@ -1,4 +1,5 @@
-import zones from '../data/zones.json'
+import zones from '../data/zones.json' with {type:'json'}
+import {villageDoors, villageBounds, lanes} from './villagePlan.js'
 
 // Metric coordinates, +Z faces south. Detail is batched spatially so the street
 // furniture and fretwork behind the player do not cost one draw call per board.
@@ -8,6 +9,7 @@ export function createVillage(T, scene) {
   const rnd=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
   const rand=(a,b)=>a+rnd()*(b-a), pick=a=>a[floor(rnd()*a.length)]
   const boxes=[], trees=[[],[],[],[]], halos=[], chimneys=[], shade=[], lod=[]
+  boxes.bounds = villageBounds
   const white=0xffffff, snow=0xf8fbff, ice=0xc6d8f2, dark=0x273342, black=0x181d2a, iron=0x35415a
   const cream=0xffedc5, gold=0xe6ae54, cedar=0x8d513c, beamBrown=0x543735, pine=0x2f605c
   const loader=new T.TextureLoader()
@@ -17,7 +19,7 @@ export function createVillage(T, scene) {
     t.anisotropy=4
     return t
   }
-  const ground = new T.Mesh(new T.PlaneGeometry(96,96),
+  const ground = new T.Mesh(new T.PlaneGeometry(128,96),
     new T.MeshLambertMaterial({map:texture('road')}))
   ground.name='Снежные улицы'
   ground.rotation.x=-PI/2
@@ -47,17 +49,29 @@ export function createVillage(T, scene) {
     shader.uniforms.surfaces={value:surfaces}
     shader.fragmentShader=tileShader+'uniform sampler2D grit;\n'+shader.fragmentShader.replace(
       '#include <map_fragment>', `#include <map_fragment>
-        vec2 meters = (vMapUv - 0.5) * 96.0;
+        vec2 meters = (vMapUv - 0.5) * vec2(128.,96.);
         vec2 lane = min(abs(meters), abs(abs(meters) - 24.0));
+        lane.x = min(lane.x,abs(meters.x+56.0));
+        // Continue the worn cobbles west, keeping the same scale as in town.
+        vec2 mirrored = vec2(-24.0 + (meters.x+56.0)*.75,meters.y);
+        vec2 old = mix(mirrored,meters,step(-24.,meters.x));
+        diffuseColor = vec4(texture2D(map,old/96.0+.5).rgb,1.0);
         float edge = min(min(lane.x,lane.y), length(meters + vec2(24.,0.))-4.0);
         float whiteCover = smoothstep(.36,.77,diffuseColor.b);
-        float snowDepth = max(whiteCover,smoothstep(1.86,2.85,edge));
+        float snowDepth = max(whiteCover * .73,smoothstep(1.86,2.85,edge));
         vec3 granite = surfaceAt(vec2(0.,.5),meters * vec2(.45,.60));
         vec3 frost = surfaceAt(vec2(0.),meters * .4);
         vec3 base = diffuseColor.rgb;
         vec3 street = mix(base, granite * (base * .69 + .94),.82);
         vec3 snowy = base * (.29 + .93 * frost);
-        diffuseColor.rgb = mix(street,snowy,snowDepth) * (.92+.16*texture2D(grit,vMapUv*36.).r);
+        // Snow-packed walking paths bordered in granite around each block.
+        float walk = smoothstep(2.1,2.3,edge)*(1.-smoothstep(3.85,4.18,edge));
+        vec2 foot = lane.x<lane.y?meters.xy:meters.yx;
+        float joints = step(.046,fract(foot.y*1.42))*step(.055,fract(edge*1.36));
+        float stripe = step(2.14,edge)*(1.-step(2.32,edge));
+        vec3 slab = mix(granite,frost,0.49) * (0.78+0.22*joints);
+        diffuseColor.rgb = mix(mix(street,snowy,snowDepth),slab,walk*.81) * (.92+.16*texture2D(grit,vMapUv*36.).r);
+        diffuseColor.rgb = mix(diffuseColor.rgb, granite*.55, stripe*.88);
       `)
   }
   ground.position.y=-.008
@@ -108,7 +122,7 @@ export function createVillage(T, scene) {
   }
   // Word targets share the landmark's local frame. They stay independent of
   // visual detail meshes so scanning a window still works at low detail.
-  const labels=[], hit=new T.Vector3(), districts=Object.entries(zones)
+  const labels=[], hit=new T.Vector3(), districts=Object.entries(zones).filter(([id])=>!['home','tomsk'].includes(id))
   function district(x,z){
     let nearest=Infinity,name
     for(const [id,{center:[a,,b]}] of districts){
@@ -137,10 +151,10 @@ export function createVillage(T, scene) {
       const length=-ray.origin.y/ray.direction.y
       if(length>0&&length<distance){
         const {x,z}=ray.at(length,hit)
-        if(abs(x)<46&&abs(z)<46){
-          const street=v=>Math.min(abs(v),abs(abs(v)-24))
+        if(x>-64&&x<46&&abs(z)<46){
+          const street=(v,list)=>Math.min(...list.map(c=>abs(v-c)))
           const plaza=Math.hypot(x+24,z)<6.6
-          const word=plaza?'площадь':street(x)<2.61?'дорога':street(z)<2.52?'улица':'снег'
+          const word=plaza?'площадь':street(x,lanes.x)<2.61?'дорога':street(z,lanes.z)<2.52?'улица':'снег'
           return {word,zone:district(x,z),pos:[x,z],distance:length}
         }
       }
@@ -242,11 +256,46 @@ export function createVillage(T, scene) {
     if(ornate)face([[x-.38,y+.834,z+.07],[x+.38,y+.834,z+.07],[x,y+.987,z+.07]],trim)
     base()
   }
-  function house(x,z,a,color,w=7.4,d=6.6,sign=0,trim=cream,old=false,tall=false){
+  // A small shared glyph sheet for public signs and enamel street numbers.
+  // All sign quads are batched. The lettering stays sharp when approached.
+  const boardSheet=document.createElement('canvas')
+  boardSheet.width=1024;boardSheet.height=1024
+  const lettering=boardSheet.getContext('2d'), boards=newBatch()
+  let boardCount=0
+  function enamel(text,x,y,z,w,h,color='#194976',ink='#fff4dc'){
+    const n=boardCount++,l=n%2*512,t=floor(n/2)*80
+    lettering.fillStyle=color
+    lettering.fillRect(l,t,512,80)
+    lettering.strokeStyle=ink
+    lettering.lineWidth=2
+    lettering.strokeRect(l+5,t+5,502,70)
+    lettering.fillStyle=ink
+    lettering.textAlign='center'
+    lettering.textBaseline='middle'
+    lettering.font='bold 55px sans-serif'
+    const scale=Math.min(1.87,6.4*h/w)
+    lettering.save()
+    lettering.translate(l+256,t+42)
+    lettering.scale(scale,1)
+    lettering.fillText(text,0,0,469/scale)
+    lettering.restore()
+    const start=boards.lit.length
+    for(let [du,dv] of uv) {
+      boards.p.push(...pos(x+w*(du-.5),y+h*(dv-.5),z))
+      boards.uv.push((l+2+508*du)/1024,1-(t+2+76*(1-dv))/1024)
+      boards.lit.push(.24)
+      boards.c.push(1,1,1)
+    }
+    boards.index.push(start,start+1,start+2,start,start+2,start+3)
+    box(x,y,z-.064,w+.06,h+.07,.11,iron)
+    box(x,y+h/2+.056,z-.05,w+.13,.066,.163,snow)
+    label('вывеска',x,y,z,w,h,.16)
+  }
+  function house({id,wood,word}){
+    const {x,z,a,color,w,d,sign,trim,old,tall}=wood
     at(x,z,a)
     const f=d/2,h=tall?6.1:3.74,rise=tall?1.95:rand(1.83,2.43)
-    const name=({17:'магазин',18:'библиотека',19:'музей'})[sign]||'дом'
-    label(name,0,h*.5,0,w,h,d,sign===18?'park':undefined)
+    label(word,0,h*.5,0,w,h,d,sign===18?'park':undefined)
     for(let k=0;k<4;k++){
       const step=w/4
       label('крыша',0,h-.136+(k+.5)*rise/4,0,w+.8-step*k,rise/4+.13,d+.07)
@@ -281,8 +330,39 @@ export function createVillage(T, scene) {
     box(door,2.84,f+.44,1.83,.14,.89,beamBrown)
     box(door,2.93,f+.44,1.88,.10,.95,snow)
     for(let s of [-1,1])bar([door+s*.72,2.32,f+.14],[door+s*.72,2.81,f+.74],.1,trim)
-    if(sign)plaque(.54,3.185,f+.158,sign===19?2.51:3.49,.577,sign)
-    if(!old)card(door+.806,2.2,f+.132,.287,.281,31)
+    if(typeof sign==='number' && sign)plaque(.54,3.185,f+.158,sign===19?2.51:3.49,.577,sign)
+    if(typeof sign==='string' && sign.length>1){
+      const paint={clinic:'#943235',bakery:'#8c3a24',farm:'#30635b',cafeVillage:'#195958',pharmacy:'#286e52',school:'#773448'}
+      enamel(sign,.47,3.136,f+.164,Math.min(4.12,sign.length*.328+.663),.618,paint[id])
+      if(id==='clinic'||id==='pharmacy'){
+        const color=id==='clinic'?0xc73439:0x008551
+        box(0,h+.79,f+.24,.803,.803,.085,white,0,.42)
+        box(0,h+.79,f+.29,.568,.187,.035,color,0,.57)
+        box(0,h+.79,f+.29,.187,.568,.035,color,0,.57)
+      }
+      if(['bakery','cafeVillage'].includes(id)){
+        // Striped shades over the counters. Leave a clear view of the lettering.
+        const red=id==='bakery'?0xb94942:0x266663
+        for(let i=0;i<11;i++){
+          const u=1+(i-5)*.445,c=i%2?cream:red
+          face([[u-.224,2.414,f+.86],[u+.224,2.414,f+.86],[u+.224,2.896,f+.03],[u-.224,2.896,f+.03]],c)
+          box(u,2.312,f+.865,.447,.226,.066,c)
+        }
+      }
+    }else if(!old)enamel(id==='home'?'ЛЕСНАЯ 7':String(sign),door+1.054,2.21,f+.163,id==='home'?.74:.41,.29)
+    // Enamel and brass hardware, a lit porch and carved gable trim.
+    detail()
+    box(door+.354,1.415,f+.192,.084,.251,.056,gold)
+    box(door+.303,1.451,f+.238,.194,.058,.062,gold)
+    box(door,2.729,f+.624,.258,.098,.19,0xffcf82,0,1.2)
+    glow(door,2.689,f+.702,.624)
+    for(const side of [-1,1])for(let j=1;j<6;j++){
+      const xx=side*w/12*j
+      const yy=h+rise-(rise+.25)*abs(xx)/(w/2+.47)-.26
+      const v=.12+.135*(j%2)
+      face([[xx-.134,yy,f+.208],[xx,yy-v,f+.208],[xx+.134,yy,f+.208]],trim)
+    }
+    base()
     for(let s of [-1,1]){
       at(x+ca*s*w/2,z-sa*s*w/2,a+s*E)
       for(let q of [-.214,.214]){
@@ -323,8 +403,8 @@ export function createVillage(T, scene) {
   }
   // Cream and green PAZ-style rural route bus with split glass and folding door.
   function bus(){
-    const x=-5.31,z=24.1,mint=0x4c8880,paint=0xffdf9d
-    at(x,z)
+    const x=-7,z=28.8,mint=0x4c8880,paint=0xffdf9d
+    at(x,z,E)
     label('автобус',0,1.76,0,2.47,2.568,8.107)
     label('дверь',1.343,1.57,3.28,.148,2.312,1.195)
     label('номер',1.283,1.067,1.632,.09,.37,.39)
@@ -337,7 +417,7 @@ export function createVillage(T, scene) {
     box(0,2.99,0,2.37,.165,7.97,snow)
     box(0,3.08,-.74,1.74,.113,1.29,snow)
     for(const s of [-1,1]){
-      at(x,z,s===1?0:PI)
+      at(x,z,s===1?E:W)
       label('маршрут',0,2.755,4.076,1.414,.239,.116)
       box(0,.47,4.067,2.62,.218,.21,dark)
       for(const t of [-1,1]){
@@ -355,7 +435,7 @@ export function createVillage(T, scene) {
       card(0,.986,4.055,.948,.487,11)
       card(0,2.755,3.986,1.414,.229,24)
       box(0,1.375,4.063,2.487,.047,.067,cream)
-      at(x,z,s*E)
+      at(x,z,E+s*E)
       label('окно',0,2.228,1.244,7.743,.983,.047)
       for(let i=0;i<7;i++){
         const p=1.105*(i-3)
@@ -385,13 +465,14 @@ export function createVillage(T, scene) {
         card(-1.632,1.069,1.264,.379,.357,31)
       }
     }
-    at(5.5,24,W)
+    at(6.1,28.98,PI)
     label('остановка',0,1.23,-.937,4.348,2.48,.174)
     label('остановка',0,2.71,0,4.733,.595,2.659)
     label('расписание',-1.174,1.64,-.806,.765,.91,.129)
     label('скамья',0,.647,-.466,3.79,.627,.619)
     for(let s of [-1,1])label('остановка',s*2.11,1.13,0,.15,2.48,1.923)
-    block(0,0,4.29,1.95);ao(0,0,6.5,3.6)
+    block(0,-.57,4.29,.821);ao(0,0,6.5,3.6)
+    for(let side of [-1,1])block(side*2.11,.12,.158,1.78)
     box(0,1.22,-.941,4.27,2.53,.113,cedar,2)
     for(let s of [-1,1]){
       box(s*2.11,1.1,0,.109,2.24,1.881,cedar,2)
@@ -445,7 +526,7 @@ export function createVillage(T, scene) {
     for(let s=0;s<4;s++){
       at(0,z,E*s)
       label('часы',0,9.188,2.589,2.989,2.989,.158)
-      label('дверь',0,1.257,2.653,1.767,2.513,.261)
+      if(s===0)label('дверь',0,1.257,2.653,1.767,2.513,.261)
       for(let t of [-1,1]){
         box(t*2.308,3.084,2.528,.423,5.86,.332,cream)
         box(t*1.885,8.789,2.144,.305,4.836,.241,cream)
@@ -453,8 +534,10 @@ export function createVillage(T, scene) {
       }
       box(0,9.188,2.218,2.968,2.968,.194,cream)
       card(0,9.188,2.321,2.861,2.861,9,white,.76)
-      box(0,1.257,2.604,1.767,2.513,.259,cream)
-      card(0,1.182,2.742,1.517,2.372,8)
+      if(s===0){
+        box(0,1.257,2.604,1.767,2.513,.259,cream)
+        card(0,1.182,2.742,1.517,2.372,8)
+      } else windowFrame(0,1.68,2.594,cream,5,false)
     }
     at(0,z)
     cone(0,11.56,0,3.42,1.64,1.764,4,pine,0,0,PI/4)
@@ -469,14 +552,17 @@ export function createVillage(T, scene) {
   function park(){
     at(-6.94,6.91,PI/8)
     label('парк',0,1.77,0,4.042,3.463,4.04)
-    block(0,0,4.729,4.729);ao(0,0,8,8)
-    cone(0,0,0,2.96,2.872,.187,8,beamBrown)
-    cone(0,.188,0,2.812,2.73,.218,8,cedar)
+    ao(0,0,8,8)
+    cone(0,-.07,0,2.96,2.872,.061,8,beamBrown)
+    cone(0,-.021,0,2.812,2.73,.036,8,cedar)
     for(let j=0;j<8;j++){
       const p=(i,y)=>[2.452*sin(i*PI/4),y,2.452*cos(i*PI/4)]
       const [x,,z]=p(j,0)
       box(x,1.74,z,.138,2.778,.138,cedar,2)
+      block(x,z,.14,.14)
       if(j%2!==1){
+        const [u,,v]=p(j+.5,0)
+        block(u*.93,v*.93,.97,.97)
         for(let y of [.53,1.26])bar(p(j,y),p(j+1,y),.103,cedar)
         for(let t of [0,.5]){
           bar(p(j+t,.59),p(j+t+.5,1.22),.063,gold)
@@ -493,7 +579,7 @@ export function createVillage(T, scene) {
     cone(0,4.71,0,.158,.061,.306,8,gold)
     box(0,2.844,0,.358,.467,.358,cream,0,1)
     glow(0,2.8,0,2.49)
-    at(5.61,0,.0)
+    at(7.3,5.68,.0)
     label('колодец',0,.523,0,2.061,1.057,1.887)
     label('колодец',0,2.772,0,2.591,.727,2.235)
     label('колодец',0,1.777,0,2.347,.257,.242)
@@ -538,7 +624,7 @@ export function createVillage(T, scene) {
     box(0,1.051,1.917,.997,2.06,.091,0x576c6e)
     card(0,1.322,1.97,.867,1.399,10)
     label('дверь',0,1.051,1.94,1,2.06,.104)
-    at(15.532,-31.242)
+    at(12.716,-28.47)
     for(let j of [-1,1]){
       box(0,.159,j*.478,2.925,.309,.735,cedar,2)
       box(0,.336,j*.478,2.85,.072,.674,snow,4)
@@ -551,7 +637,7 @@ export function createVillage(T, scene) {
       }
     }
     block(0,0,2.921,1.716)
-    at(18.99,-31.34)
+    at(19.951,-31.34)
     label('сад',0,.622,0,1.85,1.179,1.731)
     label('калитка',-.95,.544,1.945,.912,1.054,.338)
     box(-1.601,.699,2.014,.181,1.368,.224,beamBrown)
@@ -774,6 +860,7 @@ export function createVillage(T, scene) {
   }
   function streetlamp(x,z){
     at(x,z)
+    block(0,0,.315,.315)
     label('фонарь',0,1.578,0,.351,3.163,.351)
     label('свет',0,3.612,0,.655,.963,.653)
     ao(0,0,1.53,1.53)
@@ -806,8 +893,9 @@ export function createVillage(T, scene) {
   }
   function wires(){
     at()
-    const row=[-36,-20,-4,12,28,44],x=4.384
+    const row=[-36,-20,-4,9.15,20.32,35.83],x=4.384
     for(const z of row){
+      block(x,z,.228,.228)
       label('электричество',x,3.789,z,.264,7.613,.271)
       box(x,3.789,z,.212,7.602,.228,cedar,2)
       box(x,7.027,z,2.08,.159,.184,cedar)
@@ -816,8 +904,9 @@ export function createVillage(T, scene) {
         box(px,7.215,z,.118,.324,.131,iron)
         box(px,7.381,z,.21,.11,.212,ice)
         if(z===row[0])continue
-        const p=t=>[px,7.314-2.61*t*(1-t),z-16*t]
-        label('провод',px,7.014,z-8,.125,.774,16)
+        const span=z-row[row.indexOf(z)-1]
+        const p=t=>[px,7.314-2.61*t*(1-t),z-span*t]
+        label('провод',px,7.014,z-span/2,.125,.774,span)
         for(let k=0;k<8;k++)bar(p(k/8),p((k+1)/8),.026,dark)
       }
     }
@@ -829,43 +918,141 @@ export function createVillage(T, scene) {
     plaque(0,1.714,.068,1.854,.395,u)
     ao(0,0,1,1)
   }
+  function villageDetails(){
+    // The marked entrance on one of the two workshop bays shares the exact position of the seal in the sabotage sequence.
+    at(-24,34.46,PI)
+    label('дверь',-2.612,1.55,3.74,4.12,3.21,.18)
+    enamel('ВХОД',-2.612,2.035,3.79,1.313,.37,'#195958')
+    // Crosswalks leave sightlines through each junction.
+    for(const [x,z,a] of [[-56,-3.15,0],[-56,3.15,0],[-51.6,0,E],
+      [-24,-4.37,0],[-24,4.45,0],[-19.55,0,E],[0,19.31,0],
+      [0,-4.63,0],[4.21,0,E],[-4.21,0,E],[24,4.21,0],[24,-19.68,0],
+      [-38.1,24,E],[-38.1,-24,E],[-24,19.92,0],[24,19.85,0]]){
+      at(x,z,a)
+      for(let k=-3;k<=3;k++){
+        const dx=.515*k
+        face([[dx-.142,.001,.715],[dx+.142,.001,.715],[dx+.142,.001,-.715],[dx-.142,.001,-.715]],
+          k%2 ? 0xffe7b6 : 0xe4e6eb,4,0,.852)
+      }
+    }
+    // A clear walk connects each stoop to the sidewalk. The walking strip
+    // includes the approach marker, without a mailbox or furniture on it.
+    for(const site of villageDoors){
+      const {at:[x,,z],street:[sx,sz],yaw}=site
+      const len=Math.hypot(x-sx,z-sz)-3.57
+      at(x,z,yaw)
+      const p=site.wood?1.07:.14,n=Math.ceil((len-p)/.71)
+      for(let j=0;j<n;j++){
+        const l=p+j*(len-p)/n, end=p+(j+1)*(len-p)/n-.019
+        face([[-.953,.001,end],[.953,.001,end],[.953,.001,l],[-.953,.001,l]],0xababaa,15,0,.79)
+      }
+      if(site.wood)block(0,.473,1.874,1.054)
+      // Painted low picket fences flank the front gardens.
+      if(site.kind==='house'||site.id==='home'){
+        const {x,z,a,d,w}=site.wood
+        const v=d*.5+2.298
+        at(x+sin(a)*v+cos(a)*1.853,z+cos(a)*v-sin(a)*1.853,a)
+        fence(x0,z0,w-2.442,a)
+      }
+    }
+    // New street-name posts are set back from the cleared lanes.
+    for(const [x,z,a,title] of [[-52.31,4.478,E,'ул. КЕДРОВАЯ'],[-27.86,-4.38,0,'ул. МИРА'],[19.267,4.7,PI,'ул. ЛЕСНАЯ'],[-52.18,-20.493,0,'ул. ЛУГОВАЯ']]){
+      at(x,z,a)
+      block(0,0,.141,.141)
+      box(0,1.207,0,.102,2.422,.102,iron)
+      enamel(title,0,2.34,.14,1.92,.373)
+    }
+    // Small glass cold frames behind the school.
+    for(let i=0;i<2;i++){
+      at(-36.29,15.11+i*1.762)
+      block(0,0,5.054,1.236)
+      box(0,.285,0,5.054,.579,1.236,cedar,2)
+      for(let j=-2;j<=2;j++){
+        box(j,.6,0,.951,.074,1.193,ice,10)
+        box(j+.492,.635,0,.064,.116,1.32,cream)
+      }
+      label('грядка',0,.366,0,5.06,.697,1.246)
+    }
+    // A public hockey rink with low wooden boards, a wide gap by the road,
+    // two red goals and regulation-inspired line markings.
+    at(-43,32)
+    label('лёд',0,.021,0,20.57,.058,7.01)
+    face([[-10.25,.005,3.5],[10.25,.005,3.5],[10.25,.005,-3.5],[-10.25,.005,-3.5]],0xb4d5e0,4)
+    for(let x of [-2.84,0,2.84])box(x,.008,0,.083,.008,7,x?0x5080b5:0xa9534f)
+    for(const x of [-6.88,0,6.88]){
+      for(let j=0;j<30;j++){
+        const point=(k,r)=>[x+r*sin(k*TAU/30),.014,r*cos(k*TAU/30)]
+        face([point(j,1.54),point(j+1,1.54),point(j+1,1.494),point(j,1.494)],x?0xa9534f:0x5080b5)
+      }
+    }
+    for(const side of [-1,1]){
+      const x=side*10.23
+      box(x,.462,0,.111,.925,7.11,0xc2dded,1)
+      box(x,.947,0,.134,.081,7.119,0xba4933)
+      block(x,0,.111,7.11)
+      const gx=side*8.62
+      block(gx,0,.86,1.892)
+      for(const j of [-1,1])box(gx-side*.366,.527,j*.9,.081,1.064,.081,0xcb4037)
+      box(gx-side*.366,1.041,0,.081,.081,1.88,0xcb4037)
+      for(let j=-7;j<8;j++)bar([gx+side*.365,.037,j*.119],[gx-side*.366,1.038,j*.119],.016,cream)
+      for(let j=1;j<7;j++)box(gx+.365*side-side*.122*j,.036+j*.168,0,.016,.016,1.786,cream)
+      box(gx+side*.365,.036,0,.064,.07,1.818,0xcb4037)
+      label('ворота',gx,.53,0,.843,1.068,1.893)
+    }
+    for(const [x,z,w] of [[0,3.5,20.45],[-5.975,-3.5,8.5],[5.975,-3.5,8.5]]){
+      block(x,z,w,.11)
+      box(x,.46,z,w,.92,.11,0xe4e3da,1)
+      box(x,.945,z,w,.077,.139,0xba4933)
+      for(let i=0;i<Math.floor(w);i+=2)box(x+i-w/2+.69,.39,z,.065,.783,.143,cream)
+    }
+    at(-39.45,28.49,PI)
+    enamel('КАТОК',0,.486,.128,2.172,.569)
+    // Bunting and warm lamps above the western commercial street and rink.
+    for(const [x,z,length] of [[-46.45,3.17,6.34],[-35.33,3.17,6.34],[-51.77,27.73,7.91]]){
+      at(x,z)
+      const point=u=>[0,4.137-.53*sin(u*PI),-u*length]
+      for(let i=0;i<17;i++){
+        const a=point(i/17),c=point((i+1)/17),[,,zz]=a
+        bar(a,c,.019,iron)
+        if(i%2){
+          cone(0,a[1]-.159,zz,.052,.04,.126,5,0xffd692,0,1.55)
+          glow(0,a[1]-.107,zz,.54)
+        }else if(i){
+          const v=[0,a[1]-.328,zz-.19]
+          const color=[0xb43632,0x2a7161,0xdb9925][i%3]
+          face([a,c,v],color)
+          face([v,c,a],color)
+        }
+      }
+    }
+  }
   bus()
   tower()
   park()
   industry()
   garden()
   const waves=water()
-  stall(-29.53,0,E,40)
-  stall(-18.076,0,W,41)
-  house(-24,-8.48,0,0xb4573f,8.478,6.913,17,cream)
-  house(-11.473,-8.623,0,0xe4a84e,9.241,7.368,19,cream,false,true)
-  house(10.619,-24,W,0x578989,8.435,7.379,18,cream,false,true)
-  house(24,-33.587,0,0x754c47,7.845,6.746,0,0x8cabc3,true)
-  house(11.451,13.213,W,0xd8a14e,7.212,6.893)
-  house(-10.834,13.733,E,0xb65242,7.716,6.742,0,0xe6e5c7)
-  house(11.37,-8.693,0,0x488475,7.448,6.336)
-  house(33.083,0,W,0xb66442,7.284,6.943,30)
-  house(33.057,-10.774,W,0x435b77,7.773,6.842,0,0xb1d5d9)
-  house(24,10.678,PI,0xe4ad67,7.274,6.844)
-  house(-34.31,10.837,E,0x55958b,8.051,7.892)
-  house(-34.047,-9.766,E,0x467472,7.117,6.691)
-  house(-10.834,-23.776,E,0x9c4c32,7.952,6.991)
-  house(-10.374,33.67,PI,0x4d8785,7.397,6.754)
-  house(9.083,33.669,PI,0xbe5943,8.112,6.917)
+  stall(-29.91,7.08,PI,40)
+  stall(-17.72,7.08,PI,41)
+  for(const door of villageDoors)if(door.wood)house(door)
+  villageDetails()
   for(const [x,z,w,a] of [
-    [-13.491,18.864,9], [13.614,18.177,9], [18.922,9.61,9,E],
-    [30.112,-16.742,5,E], [15.102,-29.588,3.611], [-16.418,-28.914,5],
-    [29.2,7.01,4.237,E],[17.837,32.071,6,E],[-16.961,9.317,8,E],
-    [7.034,-14.985,4.639,E],[-6.442,-14.933,4.764,E],
-    [29.278,-30.624,4.832,E],[18.659,-32.957,5.592,E]
+    [13.4,19.95,9],[18.42,12.34,10,E],[18.06,-11.92,12,E],
+    [29.42,-18.13,5.34,E],[29.71,11.31,3.6,E],[-17.38,14.5,8,E],
+    [-10.65,19.94,10],[29.2,-31.48,3.214,E],[18.659,-33.625,5.592,E],
+    [-41.38,-12,12.61,E],[-41.38,12,12.61,E],[-51.73,-12,13,E],[-51.73,12,13,E],
+    [-30.38,-11.81,14.119,E],[-36,18.763,7.52],[-30.29,15.491,5.369,E]
   ])fence(x,z,w,a)
-  for(const [x,z] of [[-3.9,17.813],[3.87,17.831],[-3.992,5.883],[3.763,5.85],
-    [-4.11,-5.319],[4.214,-5.318],[-4.414,-18.21],[4.183,-18.21],
-    [-18.014,-4.031],[-29.392,4.329],[17.828,3.762],[28.678,-4.401],
-    [-18.541,19.87],[18.631,20.126],[28.512,28.201],[-18.844,-19.521]])streetlamp(x,z)
+  for(const [x,z] of [[-4.28,14.246],[4.26,17.831],[-3.85,4.915],[3.96,4.79],
+    [-4.31,-4.819],[4.301,-4.718],[-4.414,-18.21],[4.183,-18.21],
+    [-16.98,-4.081],[-28.675,4.534],[17.828,4.392],[28.8,-5.263],
+    [-17.541,19.87],[18.842,19.71],[28.512,28.201],[-18.844,-19.521],
+    [-46.45,-3.17],[-35.33,-3.17],[-29.05,-5.12],[-46.45,3.17],[-35.33,3.17],
+    [-51.782,19.82],[-51.77,27.73],[-32.452,20.01],[-46.554,-20.287],[-37.287,-20.284]
+  ])streetlamp(x,z)
   wires()
-  signs(-3.384,14.02,.251,32,26)
-  signs(3.892,-13.362,-.217,38,28)
+  signs(-3.684,10.334,.251,32,26)
+  signs(3.992,-10.306,-.217,38,28)
   signs(-20.146,4.711,.233,36,29)
   signs(20.639,19.337,-.361,28,26)
   // Drifts flank the cleared streets. A small base radius avoids floating props.
@@ -890,32 +1077,36 @@ export function createVillage(T, scene) {
     if(i>=2){
       cone(0,.071,0,.158,.071,h*.41,7,i===2?white:beamBrown,i===2?43:2)
     }
-    if(abs(x)<36&&abs(z)<36)block(0,0,.31,.31)
+    block(0,0,.31,.31)
   }
-  for(let [x,z,h,i] of [[-7.39,19.815,9,1],[7.741,19.936,9.6,2],
-    [8.8,26.233,11,0],[-8.139,27.2,10.3,0],[6.922,7.241,7.118,2],[-6.02,10.756,7.689,3],
-    [-4.981,-4.863,8.142,2],[6.013,-4.118,7.521,3],[-5.199,-12.137,7.77,2],[5.402,-12.138,9.448,2],
+  function reserved(x,z,pad){
+    if((x>29&&z>10) || (x<-29&&x>-57&&z>27))return true
+    if(abs(x+24)<6&&abs(z)<5 || abs(z-24)<5&&abs(x)<7)return true
+    if(abs(x+24)<7&&z<-21 || x>16&&z<-19)return true
+    if(abs(x+24)<5&&z>20||x>22&&z>18)return true
+    if(lanes.x.some(v=>abs(x-v)<4.18)||lanes.z.some(v=>abs(z-v)<4.18))return true
+    return villageDoors.some(({at:[a,,c],street:[u,v]})=>
+      x>Math.min(a,u)-pad&&x<Math.max(a,u)+pad&&z>Math.min(c,v)-pad&&z<Math.max(c,v)+pad)
+  }
+  function plant(x,z,h,i){
+    if(reserved(x,z,1.81)||boxes.some(a=>abs(x-a.x)<a.w/2+.713&&abs(z-a.z)<a.d/2+.713))return
+    tree(x,z,h,i)
+  }
+  for(let v of [[-6.98,19.633,8.334,1],[7.341,19.148,9.6,2],[9.533,29.75,11,0],
+    [-5.689,11.23,7.278,3],[-5.199,-12.137,7.77,2],[5.402,-11.126,9.448,2],
     [13.421,4.866,7.668,1],[-12.655,4.991,7.634,3],[-18.544,17.089,7.066,2],
-    [18.323,16.643,8.552,2],[-19.274,28.637,7.735,0],[-30.259,20.013,9.15,1],
-    [19.094,28.515,8.974,0],[20.036,-19.476,7.48,2],[28.46,-17.299,9.601,0],
-    [17.093,-17.485,11.658,1],[19.846,-27.948,7.621,3],[-4.685,-29.629,8.349,0],
-    [4.773,-29.688,8.664,0],[-29.391,-18.671,6.972,2],[28.451,14.832,7.231,3]])tree(x,z,h,i)
-  for(let i=0;i<153;i++){
-    const x=rand(-42,42),z=rand(-42,42)
-    if(abs(x)<6.74 || abs(z)<4.22 || abs(abs(x)-24)<4.18 || abs(abs(z)-24)<4.18 || (x>29&&z>10))continue
-    if(boxes.some(a=>abs(x-a.x)<a.w/2+.86&&abs(z-a.z)<a.d/2+.86))continue
-    tree(x,z,rand(4.8,11.7),pick([0,1,2,0,3]))
+    [16.673,16.643,8.552,2],[19.094,28.515,8.974,0],[17.093,-17.485,11.658,1],
+    [-4.685,-29.629,8.349,0],[-29.391,-18.671,6.972,2],[-34,16,7.8,2],[-39,14,6.5,3]])plant(...v)
+  for(let i=0;i<240;i++)plant(rand(-60,42),rand(-42,42),rand(4.8,11.7),pick([0,1,2,0,3]))
+  for(let i=0;i<485;i++){
+    const q=rnd()*TAU,r=rand(44,82)/max(abs(cos(q)),abs(sin(q)))
+    let x=r*cos(q),z=r*sin(q)
+    if(x<0 && abs(z)<45)x-=21
+    tree(x,z,rand(7.2,18.612),pick([0,1,1,0,2]),true)
   }
-  for(let i=0;i<464;i++){
-    const q=rnd()*TAU,r=rand(48,79)/max(abs(cos(q)),abs(sin(q)))
-    tree(r*cos(q),r*sin(q),rand(7.2,18.612),pick([0,1,1,0,2]),true)
-  }
-  for(let j=0;j<3;j++)for(let s of [-1,1])for(let i=0;i<20;i++){
-    let x=24*(j-1)+s*rand(3.199,4.288),z=rand(-38,38)
-    if(abs(z)>4.28 && abs(abs(z)-24)>4.69){
-      drift(x,z,rand(.559,1.283),rand(.081,.294))
-      drift(z,x,rand(.734,1.499),rand(.074,.274))
-    }
+  for(const lane of lanes.x)for(let side of [-1,1])for(let i=0;i<16;i++){
+    const x=lane+side*rand(4.127,4.56),z=rand(-38,38)
+    if(!reserved(x,z,1.91))drift(x,z,rand(.412,.844),rand(.081,.314))
   }
 
   function forest(){
@@ -963,7 +1154,7 @@ export function createVillage(T, scene) {
   const ring=[]
   for(let j=0;j<97;j++){
     const a=j*TAU/96
-    const r=rand(86,112),h=rand(15,24)+6*sin(a*5)+4*sin(a*11)
+    const r=rand(100,116),h=rand(15,24)+6*sin(a*5)+4*sin(a*11)
     const p=(d,y)=>[d*sin(a),y,d*cos(a)]
     ring.push([p(r*.7,-1),p(r*.867,h*rand(.48,.821)),p(r,h)])
   }
@@ -973,7 +1164,7 @@ export function createVillage(T, scene) {
     face([d,a,b,e],pick([0x58728e,0x6b839d,0x7692ae]))
     face([e,b,c,f],pick([0x93a7bb,0xc4d8e7,0x9eb9ce]))
   }
-  function mesh(batch,title,trim){
+  function mesh(batch,title,trim,mat=material){
     if(!batch.p.length)return
     const g=new T.BufferGeometry()
     for(const [key,data,size] of [['position',batch.p,3],['color',batch.c,3],['uv',batch.uv,2],['lit',batch.lit,1]]){
@@ -982,7 +1173,7 @@ export function createVillage(T, scene) {
     g.setIndex(batch.index)
     g.computeVertexNormals()
     g.computeBoundingSphere()
-    const m=new T.Mesh(g,material)
+    const m=new T.Mesh(g,mat)
     m.name=title
     m.castShadow=!trim
     m.receiveShadow=true
@@ -994,6 +1185,10 @@ export function createVillage(T, scene) {
     mesh(base,'Улица '+key,false)
     mesh(trim,'Резьба '+key,true)
   }
+  const boardMap=new T.CanvasTexture(boardSheet)
+  boardMap.colorSpace=T.SRGBColorSpace
+  boardMap.anisotropy=4
+  mesh(boards,'Адреса',false,new T.MeshLambertMaterial({map:boardMap,emissiveMap:boardMap,emissive:0x797979}))
   cells.clear()
   // Ground contact and ambient glows remain visible with mobile shadows off.
   function radial(kind) {
@@ -1090,7 +1285,7 @@ export function createVillage(T, scene) {
   // Weathered slush recedes at each restoration milestone. Snowdrops and
   // winter berries start to show even while the paths stay covered in snow.
   const recovery=[]
-  for(const [id,{center:[x,,z]}] of Object.entries(zones)){
+  for(const [id,{center:[x,,z]}] of districts){
     const points=[]
     for(let i=0;i<12;i++){
       const a=rand(0,TAU),r=rand(2.923,4.821)

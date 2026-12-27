@@ -1,6 +1,8 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
+import { placement, villageFurniture } from './placement.js'
+import { busLocations } from './addresses.js'
 import { buildProp, buildTool } from './props.js'
 import { S, zones, on } from '../core/state.js'
 import { cast, center, schedule, step, lex, district } from '../narrative/story.js'
@@ -166,14 +168,16 @@ export function sceneObjects(scene, actors, nav) {
     items = {},
     creatures = [],
     player = actors.aleksei
-  const clones = {}
+  const clones = {},
+    site = placement(nav)
   function mesh(type, fixed) {
     const key = type + fixed
     clones[key] ??= buildProp(T, type, fixed)
     return clones[key].clone()
   }
   function add(id, type, zone, pos, word, shape = word, more = {}) {
-    const [x, z] = nav.openAt(pos, 0.48)
+    const fixedSite = ['wait', 'study', 'water', 'repair', 'sweep'].includes(type)
+    const [x, z] = fixedSite ? site(pos, shape) : nav.openAt(pos, 0.48)
     const item = {
       id,
       type,
@@ -200,33 +204,14 @@ export function sceneObjects(scene, actors, nav) {
     }
   const landmarks = [
     ['lake', 29, 24, 'озеро', 'вода', 'lake'],
-    ['museum', -9, 0, 'музей', 'знак', '07'],
-    ['garden', 18, -29, 'дерево', 'почтовый', '10'],
-    ['old', 24, -29, 'дом', 'портфель', '09'],
-    ['library', 6, -24, 'библиотека', 'знак', '08'],
-    ['bunker', 29, -24, 'ключ', 'портфель', '13'],
+    ['garden', 18, -28, 'дерево', 'почтовый', '10'],
     ['market', -24, 0, 'площадь', 'знак', '05'],
-    ['shop', -24, -4, 'магазин', 'почтовый', '04'],
-    ['clock', 0, -29, 'часы', 'часы', '02'],
-    ['energy', -24, -29, 'центр', 'знак', '14'],
-    ['home', 28, 0, 'дом', 'почтовый', '02'],
-    ['bus', -3.1, 24, 'автобус', 'знак', '01'],
-    ['father', 28, -22, 'радио', 'радио', '13'],
+    ['bus', ...busLocations.bus, 'автобус', 'знак', '01'],
   ]
   for (const [id, x, z, w, m, art] of landmarks) add(id, 'site', district([x, z]), [x, z], w, m, { art })
-  for (let i = 0; i < zones.length; i++) {
-    const zone = zones[i],
-      [x, z] = center(zone)
-    const spot = (dx, dz) => [x + dx, z + dz]
-    add(zone + '-bench', 'wait', zone, spot(3.1, 2.7), 'скамейка', 'скамейка', { fixed: true })
-    add(zone + '-box', 'study', zone, spot(-3.2, 3), 'урна')
-    add(zone + '-litter', 'sort', zone, spot(-0.94, -1.05), trash[i % 5])
-    add(zone + '-waste', 'sort', zone, spot(2.4, -3.4), trash[(i + 2) % 5])
-    add(zone + '-water', 'water', zone, spot(3.4, -0.7), 'клумба')
-    const task = ['водосток', 'граффити', 'скамейка', 'граффити', 'скамейка', 'водосток', 'скамейка', 'водосток'][
-      i
-    ]
-    add(zone + '-maintain', task === 'скамейка' ? 'repair' : 'sweep', zone, spot(-2.9, -3.4), task)
+  for (const fixture of villageFurniture(zones, center, trash)) add(...fixture)
+  for (const zone of zones) {
+    const [x, z] = center(zone)
     for (const [i, name] of ['птица', 'белка', 'бабочка'].entries()) {
       const animal = mesh(name)
       scene.add(animal)
@@ -247,7 +232,7 @@ export function sceneObjects(scene, actors, nav) {
   }
   function refresh() {
     for (const e of all) {
-      if (e.type === 'npc') continue
+      if (e.type === 'npc' || e.type === 'door') continue
       const done = !!S.done[e.id]
       if (e.type !== 'sort' && done !== !!e.repaired && ['water', 'repair', 'sweep'].includes(e.type)) {
         scene.remove(e.root)
@@ -271,7 +256,15 @@ export function sceneObjects(scene, actors, nav) {
       if (a.zone !== z || snap || appeared) {
         const [x, y] = center(z),
           [u, v] = offsets[id],
-          p = nav.openAt([x + u, y + v])
+          p = nav.openAt(
+            id === 'anya' && z === 'market'
+              ? [-44, 1.56]
+              : id === 'boris' && z === 'market'
+                ? [-45, 24.7]
+                : id === 'nina' && z === 'market'
+                  ? [-43, -24.5]
+                  : [x + u, y + v],
+          )
         a.zone = z
         if (snap || appeared) {
           a.pos = p
@@ -326,6 +319,7 @@ export function sceneObjects(scene, actors, nav) {
     for (const a of all) {
       const d = dist(S.pos, a.pos)
       if (!a.root.visible || d > 2.6 || !nav.clear(S.pos, a.pos)) continue
+      if (a.type === 'door' && d > 1.95) continue
       const v = d - 0.8 * Math.cos(angle(S.pos, a.pos) - S.heading) - (a === goal() ? 3 : 0)
       if (v < score) {
         score = v

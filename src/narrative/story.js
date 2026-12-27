@@ -1,4 +1,6 @@
 import { S, emit, collect, save, allowed, zones, learn, mastery } from '../core/state.js'
+import { addresses, rooms } from '../world/addresses.js'
+import { receive, needs } from '../core/bag.js'
 import { outdoorReward } from '../core/life.js'
 import chapters from '../data/chapters.json'
 import cast from '../data/schedules.json'
@@ -26,6 +28,22 @@ export const center = (z) =>
   z === 'library' ? [0, -24] : z === 'bunker' ? [29, -24] : [districts[z].center[0], districts[z].center[2]]
 export function currentDistrict() {
   if (S.area === 'tomsk' || S.area === 'home') return S.area
+  if (rooms[S.area] === 'tomsk') return 'tomsk'
+  if (addresses[S.area])
+    return (
+      {
+        bakery: 'market',
+        cafeVillage: 'market',
+        post: 'lane',
+        school: 'lane',
+        clinic: 'lane',
+        pharmacy: 'lane',
+        greenhouse: 'forest',
+        farm: 'market',
+        workshop: 'workshop',
+        clock: 'station',
+      }[S.area] || district(addresses[S.area].pos)
+    )
   return (
     { archive: 'tomsk', university: 'tomsk', museum: 'park', old: 'forest', library: 'park', bunker: 'forest' }[
       S.area
@@ -38,7 +56,10 @@ export function district(pos) {
 export function advance(key, choice) {
   const cur = step()
   if (!cur || key !== cur.key || !allowed(choice?.gate)) return false
+  if (needs[key] && S.bag.used[key] !== needs[key]) return false
   S.flags[cur.key] = true
+  const gifts = receive(S, key)
+  if (gifts.length) emit('gifts', gifts)
   if (choice) S.flags[choice.flag] = true
   collect(cur.art)
   S.money += 5
