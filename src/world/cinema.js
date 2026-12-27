@@ -1,5 +1,6 @@
 // Real-time chapter sequences. All tracks are sampled from elapsed seconds,
 // so dropped frames or a backgrounded tab cannot leave half a set on screen.
+import {assembly} from './occupancy.js'
 import {buildProp} from './props.js'
 
 const {PI, sin, cos, atan2} = Math
@@ -205,10 +206,10 @@ const shots = [
     [6.45,32, [35.17,1.82,24.21],[35.13,1.76,23.86],[36.43,1.62,24.39],[36.43,1.63,24.37]],
     [10,39, [33.7,1.77,24.1],[32.1,2.68,24.86],[36.38,1.52,24],[36.74,1.45,24]]
   ],
-  [ // Old house. The warm pipe near the footprints, then a watcher.
+  [ // Old house. The warm pipe near the footprints, then follow the prints to the door.
     [3.8,35, [25.07,.78,-26.14],[24.4,.69,-26.64],[23.21,.6,-27.26],[23.31,.45,-27.69]],
     [6.25,36, [24.88,2.63,-23.85],[24.56,2.02,-24.81],[22.59,1.72,-28.7],[22.6,1.21,-27.74]],
-    [8.5,33, [22.82,1.58,-27.05],[22.56,1.61,-27.32],[21.4,1.51,-29.08],[21.55,1.55,-28.51]],
+    [8.5,33, [22.45,1.4,-26.7],[22.25,1.03,-27.44],[21.91,.01,-28.21],[21.53,.01,-29.07]],
     [10,31, [21.58,1.5,-28.02],[21.7,1.49,-28.08],[22.73,1.57,-27.78],[22.73,1.56,-27.78]]
   ],
   [ // Heat exchange. Crane down to the engineers' drafting table.
@@ -488,7 +489,6 @@ function blocking(actors,index,t) {
     walk('aleksei',[31.04,23.61],[36.15,23.61],.24,4.56,mix(.32,E,between(t,6.38,7.48)),'Idle',.162)
   }else if(index===2) {
     walk('aleksei',[22.93,-23.37],[22.73,-27.78],0,3.56,mix(1.29,4.19,between(t,5.57,6.41)),t<5.72?'Study':'Idle')
-    walk('sergey',[21.38,-29.19],[21.55,-28.51],5.91,6.9,1.02,t<9.23?'Talk':'Idle')
   }else if(index===3) {
     pose('sveta',-25.35,-26.08,W,t<3.25?'Talk':'Study')
     pose('aleksei',-26.82,-26.08,E,t>2.73&&t<7.96?'Study':'Idle')
@@ -502,13 +502,7 @@ function blocking(actors,index,t) {
     walk('sergey',[25.76,-25.32],[27.49,-25.27],2.7,4.64,1.14)
   }else if(index===6) {
     walk('aleksei',[-25.89,-2.97],[-24,-2.39],.4,2.1,0,t>5.8?'Talk':'Idle')
-    const crowd=[
-      ['maria',.96,-.62],['sergey',-1.38,-.49],['elena',-2.13,.35],
-      ['ivan',2.18,.76],['olga',-.76,1.43],['pavel',-1.91,1.95],
-      ['nina',1.57,1.95],['sveta',-.22,.66],['yuri',2.41,2.82],
-      ['anya',.49,2.52],['boris',-2.54,3.02]
-    ]
-    for(const [id,x,z] of crowd)pose(id,-24+x,z,atan2(-x,-2.39-z),id==='maria'&&t>6.33&&t<8.4?'Wave':'Idle')
+    for(const [id,[x,z]] of Object.entries(assembly))pose(id,-24+x,z,atan2(-x,-2.39-z),id==='maria'&&t>6.33&&t<8.4?'Wave':'Idle')
   }else if(index===7) {
     walk('sergey',[21.34,-26.62],[22.61,-26.62],0,1.46,1.47,t>1.92?'Talk':'Idle')
     walk('elena',[24.73,-26.39],[23.49,-26.43],.08,1.5,-1.76)

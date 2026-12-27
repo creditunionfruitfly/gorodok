@@ -1,0 +1,104 @@
+{
+  "maria": {
+    "ru": "Ви́дишь, ско́лько люде́й пришло́? Ты не оди́н, Лёша.",
+    "en": "See how many people came? You’re not alone, Lyosha.",
+    "audioBank": "staff_gathering",
+    "clipKey": "maria"
+  },
+  "sergey": {
+    "ru": "У меня́ с собо́й о́ба отчёта. Е́сли спро́сят, покажу́.",
+    "en": "I have both reports with me. If anyone asks, I’ll show them.",
+    "audioBank": "staff_gathering",
+    "clipKey": "sergey"
+  },
+  "elena": {
+    "ru": "Я принесла́ подли́нники. Любо́й мо́жет све́рить по́дписи.",
+    "en": "I brought the originals. Anyone can check the signatures.",
+    "audioBank": "staff_gathering",
+    "clipKey": "elena"
+  },
+  "ivan": {
+    "ru": "Я в пе́рвом ряду́. Отсю́да ка́ждое сло́во слы́шно!",
+    "en": "I’m in the front row. I can hear every word from here!",
+    "audioBank": "staff_gathering",
+    "clipKey": "ivan"
+  },
+  "olga": {
+    "ru": "Я принесла́ ста́рую ка́рту. Вдруг кто-то захо́чет взгляну́ть.",
+    "en": "I brought the old map in case anyone wants a look.",
+    "audioBank": "staff_gathering",
+    "clipKey": "olga"
+  },
+  "pavel": {
+    "ru": "Зна́ешь, ка́ждый второ́й в авто́бусе спра́шивал про собра́ние.",
+    "en": "You know, every other passenger on the bus asked about the meeting.",
+    "audioBank": "staff_gathering",
+    "clipKey": "pavel"
+  },
+  "nina": {
+    "ru": "За о́зеро я пережива́ю. Хорошо́, что мы все здесь.",
+    "en": "I’m worried about the lake. I’m glad we’re all here.",
+    "audioBank": "staff_gathering",
+    "clipKey": "nina"
+  },
+  "sveta": {
+    "ru": "Я прове́рила расчёты. Гото́ва отве́тить на вопро́сы.",
+    "en": "I checked the calculations. I’m ready to answer questions.",
+    "audioBank": "staff_gathering",
+    "clipKey": "sveta"
+  },
+  "yuri": {
+    "ru": "Насо́с на маке́те рабо́тает как часы́. Сам прове́рил!",
+    "en": "The pump on the model runs like clockwork. I checked it myself!",
+    "audioBank": "staff_gathering",
+    "clipKey": "yuri"
+  },
+  "anya": {
+    "ru": "Я запи́сываю вопро́сы. Уже́ це́лая страни́ца!",
+    "en": "I’m writing down the questions. I’ve already filled a whole page!",
+    "audioBank": "staff_gathering",
+    "clipKey": "anya"
+  },
+  "boris": {
+    "ru": "Я слежу́ за вре́менем. У ка́ждого три мину́ты.",
+    "en": "I’m keeping time. Everyone gets three minutes.",
+    "audioBank": "staff_gathering",
+    "clipKey": "boris"
+  },
+  "mariaBunker": {
+    "ru": "Я подожду́ у вхо́да. Е́сли что, зови́.",
+    "en": "I’ll wait by the entrance. Call me if you need anything.",
+    "audioBank": "staff_gathering",
+    "clipKey": "mariaBunker"
+  },
+  "sergeyBunker": {
+    "ru": "Оте́ц рабо́тал здесь. Я да́же не зна́л, где вход.",
+    "en": "My father worked here. I didn’t even know where the entrance was.",
+    "audioBank": "staff_gathering",
+    "clipKey": "sergeyBunker"
+  },
+  "mariaReturn": {
+    "ru": "Лёша, смотри́! Там же́нщина. Поговори́ с ней.",
+    "en": "Lyosha, look! There’s a woman over there. Go talk to her.",
+    "audioBank": "staff_gathering",
+    "clipKey": "mariaReturn"
+  },
+  "sergeyReturn": {
+    "ru": "Ле́на? Я бою́сь, что оши́бся. Подойди́ ты.",
+    "en": "Lena? What if I’m wrong? You go over to her.",
+    "audioBank": "staff_gathering",
+    "clipKey": "sergeyReturn"
+  },
+  "sergeyStudy": {
+    "ru": "Заходи́. По вечера́м я разбира́ю здесь бума́ги отца́.",
+    "en": "Come in. I spend my evenings here sorting through my father’s papers.",
+    "audioBank": "staff_gathering",
+    "clipKey": "sergeyStudy"
+  },
+  "elenaLab": {
+    "ru": "Я запи́сываю температу́ру воды́ ка́ждый день. Как хорошо́, что мы вме́сте забо́тимся об о́зере!",
+    "en": "I record the water temperature every day. I’m glad we’re looking after the lake together!",
+    "audioBank": "staff_gathering",
+    "clipKey": "elenaLab"
+  }
+}

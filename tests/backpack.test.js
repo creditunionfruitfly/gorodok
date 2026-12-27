@@ -38,6 +38,13 @@ test('An equipped parcel is delivered once and only to its intended address', ()
     assert.equal(useGear(s, id, null, origin), false)
     migrateBag(s)
     assert.equal(s.bag.held, id)
+    s.area = to
+    s.ended = false
+    assert.equal(useGear(s, id, null, to), false, 'wait for introductions')
+    s.ended = true
+    s.time = 1380
+    assert.equal(useGear(s, id, null, to), false, 'nobody on shift')
+    s.time = 540
     assert.ok(useGear(s, id, null, to))
     assert.equal(useGear(s, id, null, to), false)
     assert.equal(putOn(s, id), false)

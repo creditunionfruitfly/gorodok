@@ -39,7 +39,9 @@ try {
   const click = async (k) => {
     await b(k).waitFor()
     await page.evaluate((k) => {
-      const el = [...document.querySelectorAll('[data-cmd]')].find((x) => x.dataset.cmd === k && x.offsetWidth)
+      const el = [...document.querySelectorAll('[data-cmd]')].find(
+        (x) => x.dataset.cmd === k && x.offsetWidth,
+      )
       if (!el) throw Error(k + ' button disappeared')
       el.click()
     }, k)
@@ -58,7 +60,16 @@ try {
           document.querySelector('#hud').dataset.target,
         ])
         console.log('  walk', area, id)
-        const portal = ['exit', 'home', 'archive', 'university', 'old', 'museum', 'bunker', 'library'].includes(id)
+        const portal = [
+          'exit',
+          'home',
+          'archive',
+          'university',
+          'old',
+          'museum',
+          'bunker',
+          'library',
+        ].includes(id)
         await click('go')
         if (portal) {
           await page.waitForFunction((prev) => document.querySelector('#hud').dataset.area !== prev, area, {
@@ -84,6 +95,10 @@ try {
         const item = needs[q.key]
         await click('hold:' + item)
         await click('apply:' + item)
+        if (q.key === 'q6_1') {
+          await page.locator('#film:visible').filter({ hasText: 'Two years earlier' }).waitFor()
+          await click('skip')
+        }
       }
       if (['tea', 'mail', 'backup', 'cook'].includes(q.action)) {
         await click('do:' + q.action)
@@ -111,7 +126,9 @@ try {
         await click('book:tools')
         await click('local:lake')
         await click('chore:пластик')
-        await page.waitForFunction(() => JSON.parse(localStorage.getItem('gorodok.1.resume')).clean.lake >= 25)
+        await page.waitForFunction(
+          () => JSON.parse(localStorage.getItem('gorodok.1.resume')).clean.lake >= 25,
+        )
         await click('go')
       }
       if (investigate && ['q2_1', 'q4_2', 'q7_1', 'q7_2'].includes(q.key)) await click('reply:1')
@@ -119,7 +136,8 @@ try {
       await click('next')
       const state = await page.evaluate(() => JSON.parse(localStorage.getItem('gorodok.1.resume')))
       assert.ok(state.flags[q.key], q.key)
-      if (q.key === 'q6_0') await click('skip')
+      if (q.key === 'q1_4' || q.key === 'q4_3') assert.equal(state.time, 480)
+      if (q.key === 'q6_0') assert.equal(state.bag.used.q6_1, undefined)
     }
   }
   await click('skip')

@@ -326,11 +326,31 @@ export function createCottage(T, group) {
   ball(tx + 0.052, 0.726, tz, 0.044, 0.031, 0.047, red, food)
   fixture = 'fruit'
   for (let i = 0; i < 3; i++)
-    ball(tx - 0.62 + i * 0.085, 0.71, tz + 0.07 * Math.cos(i * 2), 0.093, 0.102, 0.093, i === 1 ? 0x8b9e32 : red)
+    ball(
+      tx - 0.62 + i * 0.085,
+      0.71,
+      tz + 0.07 * Math.cos(i * 2),
+      0.093,
+      0.102,
+      0.093,
+      i === 1 ? 0x8b9e32 : red,
+    )
   prop('table', 'стол', tx, 0.58, tz, 1.8, 1.15, 1.09, -1.67, -0.7)
   prop('fruit', 'яблоко', tx - 0.55, 0.74, tz, 0.38, 0.28, 0.31, -4.49, 0.38)
   prop('spoon', 'ложка', tx + 0.33, 0.634, tz + 0.14, 0.16, 0.11, 0.42, -1.67, -0.61)
   fixture = undefined
+  // The second chair and crockery only occupy the walkway during supper.
+  const supper = new T.Group()
+  supper.visible = false
+  group.add(supper)
+  box(tx, 0.402, 0.23, 0.61, 0.062, 0.54, green, 0, supper)
+  box(tx, 0.675, 0.54, 0.61, 0.94, 0.068, chest, 0, supper)
+  for (const s of [-1, 1]) {
+    for (const u of [-1, 1]) box(tx + s * 0.244, 0.2, 0.23 + u * 0.21, 0.06, 0.42, 0.06, chest, 0, supper)
+    drum(tx + s * 0.43, 0.68, tz + s * 0.19, 0.055, 0.135, cream, 0.05, supper)
+    drum(tx + s * 0.43, 0.749, tz + s * 0.19, 0.05, 0.003, chest, 0.043, supper)
+  }
+  ball(tx, 0.689, tz, 0.15, 0.055, 0.15, gold, supper)
   // Washroom and laundry.
   block(-5.19, 2.99, 1.0, 3.28)
   box(-5.64, 1.41, 2.98, 0.04, 2.8, 3.31, tile)
@@ -353,7 +373,8 @@ export function createCottage(T, group) {
   drum(-5.43, 1.22, 4.21, 0.024, 2.08, steel)
   drum(-5.17, 2.25, 4.21, 0.028, 0.56, steel).rotation.z = Math.PI / 2
   drum(-4.91, 2.19, 4.21, 0.099, 0.1, steel, 0.161)
-  for (let i = 0; i < 6; i++) box(-4.45, 1.27, 3.03 + 0.085 * i, 0.076, 2.07, 0.11, i % 2 ? sea : green, 0.026)
+  for (let i = 0; i < 6; i++)
+    box(-4.45, 1.27, 3.03 + 0.085 * i, 0.076, 2.07, 0.11, i % 2 ? sea : green, 0.026)
   prop('shower', 'душ', -4.45, 1.24, 3.239, 0.14, 2.07, 0.55, -3.82, 3.47)
   fixture = 'mirror'
   box(-3.33, 1.7, 4.498, 1.22, 1.18, 0.14, oak)
@@ -455,7 +476,12 @@ export function createCottage(T, group) {
   prop('closet', 'шкаф', 5.13, 1.19, -1.039, 0.94, 2.4, 2.177, 4.081, -1.127)
   fixture = undefined
   // Warm contact shading under furniture.
-  const shadow = new T.MeshBasicMaterial({ color: 0x34151a, transparent: true, opacity: 0.129, depthWrite: false })
+  const shadow = new T.MeshBasicMaterial({
+    color: 0x34151a,
+    transparent: true,
+    opacity: 0.129,
+    depthWrite: false,
+  })
   for (const { x, z, w, d } of boxes)
     if (w > 0.3 && d > 0.3)
       for (let j = 0; j < 3; j++) plane(x, 0.014 + j * 0.001, z, w + j * 0.21, d + j * 0.2, shadow, 0, -1.571)
@@ -468,7 +494,8 @@ export function createCottage(T, group) {
       let g = child.geometry
       if (g.index) g = g.toNonIndexed()
       g.applyMatrix4(child.matrix)
-      if (!batches.has(child.material)) batches.set(child.material, { pieces: [], ends: [], owners: [], total: 0 })
+      if (!batches.has(child.material))
+        batches.set(child.material, { pieces: [], ends: [], owners: [], total: 0 })
       const batch = batches.get(child.material)
       batch.total += g.attributes.position.count / 3
       batch.pieces.push(g)
@@ -507,5 +534,5 @@ export function createCottage(T, group) {
     for (let i = 0; i < flames.length; i++) flames[i].scale.y = 0.16 + 0.125 * Math.sin(t * 5 + i * 0.71)
     flicker.intensity = 2.3 + 0.31 * Math.sin(t * 5.37)
   }
-  return { items, boxes, spawn, update }
+  return { items, boxes, spawn, update, supper }
 }

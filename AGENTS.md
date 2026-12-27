@@ -4,6 +4,10 @@ Use npm ci, npm test and npm run build. Exercise the production build using npm 
 
 Home and travel changes require the checks in tests/interiors.test.js and node tests/home.mjs on a production build. Run both story routes after changes to rooms, travel, schedules or objectives. Preserve existing IDs, the save migration, the free bus pass and a source of free food.
 
+## Residents and story order
+
+Use `src/world/occupancy.js` for all resident placement. A room’s normal assignment can be empty during a scene or between shifts. Keep the clock, map, solid picking, collision boxes, purchases and deliveries in sync. Use `node tests/encounters.mjs` on the production build for the pharmacy save, Maria’s first reply, Sveta’s meeting and overnight shopping. Run both story routes and the full town tour after any schedule change.
+
 ## Street plans and playable rooms
 
 Edit src/world/villagePlan.js and src/world/cityPlan.js for addresses. The entrance centre, street approach, collision checks and map must agree. Rebuild both annotated plans with `node tools/plans.mjs`. Run `node tests/town.mjs` on the build to walk every doorway and exercise the delivery loop. Check third-person sightlines on entry and when using objects. Keep the cottage’s triangle owners aligned with the merged meshes. Match each listening cue in src/world/addresses.js to an actual prop. When changing an item, check new and existing saves, wrong-item handling and both campaign endings.

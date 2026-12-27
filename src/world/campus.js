@@ -2,9 +2,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 // Tomsk's reading room and teaching lab share a simple local coordinate system.
 // The schematic, chalk drawing and pump plate use the same Cyrillic identifier.
-const code = 'Р-17'
-
-export function createCampus(T,group,id) {
+export function createCampus(T,group,id,reveal = false) {
+  const code = reveal ? 'Р-17' : '—'
   if (id!=='archive' && id!=='university') throw Error('Unknown campus interior '+id)
   const archive=id==='archive'
   const W=4.94,D=4.11,H=3.84,spawn=[0,1.4],boxes=[],items=[]
@@ -367,8 +366,8 @@ export function createCampus(T,group,id) {
         textAt(code,700,bottom+67,123,bg)
         rect(45,765,1310,106)
         line([[444,765],[444,871]]);line([[949,765],[949,871]])
-        textAt('ФОНД  14',240,832,41);textAt('ОПИСЬ  3',700,832,41)
-        textAt('ЛИСТ  17',1165,832,41)
+        textAt('ФОНД  7',240,832,41);textAt('ОПИСЬ  3',700,832,41)
+        textAt(reveal ? 'ЛИСТ  17' : 'ЛИСТ  —',1165,832,41)
       } else {
         textAt('ПОДАЧА',465,y-51,34,hot)
         textAt('ОБРАТНАЯ ЛИНИЯ',700,bottom+78,33,cool)

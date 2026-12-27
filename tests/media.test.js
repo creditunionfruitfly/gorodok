@@ -28,6 +28,19 @@ for (const [id,lines] of Object.entries(script)) {
   for (const line of lines) cue('npc_'+id, line.clipKey)
 }
 
+for (const file of ['asides','gathering']) for (const [key,line] of Object.entries(json('src/data/'+file+'.json'))) {
+  assert.ok(line.ru && line.en && line.clipKey === key)
+  cue(line.audioBank, line.clipKey)
+}
+const staff = json('src/data/staff.json')
+for (const [id,person] of Object.entries(staff)) {
+  for (const key of ['hello','again','tip',...(person.walk ? ['walk'] : [])]) {
+    const line = person[key]
+    assert.ok(line.ru && line.en && line.clipKey === id+'_'+key)
+    cue(line.audioBank, line.clipKey)
+  }
+}
+
 function position(bytes, marker, file) {
   const i = bytes.indexOf(marker)
   assert.ok(i >= 0, 'Missing container header in ' + file)
@@ -80,7 +93,7 @@ test('Every voice bank has the expected sprite keys, silence intervals and encod
     // Nikolai appears in an archival transcript. Validate his bank if voiced.
     if (id !== 'father') assert.ok(expected.has('npc_'+id),id)
   }
-  const banks = readdirSync(path('public/audio/')).filter(f => /^(zone|npc)_.*\.json$/.test(f))
+  const banks = readdirSync(path('public/audio/')).filter(f => /^(zone|npc|staff)_.*\.json$/.test(f))
   assert.deepEqual(new Set(banks), new Set([...expected.keys()].map(b => b+'.json')))
   for (const [name,keys] of expected) {
     const {sprite} = json('public/audio/'+name+'.json')
@@ -174,6 +187,8 @@ function checkAnimations(model,bin,name) {
   }
   if (name === 'aleksei') {
     for (const key of ['Eat','Drink','Sleep','Stir','Scrub','Type','Reach','Rinse','Fold','Read','Stow']) assert.ok(clips.has(key),name + ' needs ' + key)
+  }
+  if (name === 'aleksei' || name === 'maria') {
     assert.ok(joints.has('Pack'))
     assert.ok(model.animations.every(a=>a.channels.every(c=>c.target.node !== joints.get('Pack'))),
       'Indoor visibility must remain independent of animation')
@@ -207,7 +222,7 @@ function checkAnimations(model,bin,name) {
 
 test('The cast decodes, has normalized skin weights and contains playable animation clips', async () => {
   const D = await loadDraco()
-  for (const id of Object.keys(cast)) {
+  for (const id of [...Object.keys(cast), ...Object.keys(staff)]) {
     const b = read('public/models/characters/'+id+'.glb')
     assert.equal(b.toString('ascii',0,4),'glTF',id)
     assert.equal(b.readUInt32LE(4),2,id)

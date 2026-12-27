@@ -1306,3 +1306,16 @@ button.stack {
   width: 16px;
   color: #78d6b5;
 }
+
+/* Keep the resident visible over Aleksei's shoulder while reading a greeting. */
+.dialogue .hostActions button {
+  justify-content: flex-start;
+  min-height: 40px;
+  padding: 9px 13px;
+}
+#layer.dialogue:has(.hostActions) .panel {
+  max-height: 54dvh;
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  #layer.dialogue:has(.hostActions) .panel { max-height: 61dvh; }
+}

@@ -5,7 +5,8 @@ import { placement, villageFurniture } from './placement.js'
 import { busLocations } from './addresses.js'
 import { buildProp, buildTool } from './props.js'
 import { S, zones, on } from '../core/state.js'
-import { cast, center, schedule, step, lex, district } from '../narrative/story.js'
+import { whereabouts, people } from './occupancy.js'
+import { center, step, lex, district } from '../narrative/story.js'
 import { dist, angle, turn } from './paths.js'
 export const trash = ['бутылка', 'банка', 'газета', 'стекло', 'огрызок']
 const offsets = {
@@ -87,7 +88,7 @@ export async function actorsFor(scene, progress) {
     )
   }
   await Promise.all(
-    Object.keys(cast).map(async (id) => {
+    Object.keys(people).map(async (id) => {
       const gltf = await loader.loadAsync('./models/characters/' + id + '.glb')
       const root = gltf.scene
       root.traverse((o) => {
@@ -114,7 +115,7 @@ export async function actorsFor(scene, progress) {
         height: 2.08,
         // Each rig has its own stature. Use the head rest pose, not jaw motion, to frame dialogue.
         eyeHeight: root.getObjectByName('Head').getWorldPosition(new T.Vector3()).y * (1613 / 1516),
-        name: cast[id].name,
+        name: people[id].name,
         clips,
         setIndoor(inside) {
           pack?.scale.setScalar(inside ? 0.001 : 1)
@@ -137,7 +138,7 @@ export async function actorsFor(scene, progress) {
         },
       })
       actor.play('Idle')
-      progress(Object.keys(actors).length / 13)
+      progress(Object.keys(actors).length / Object.keys(people).length)
     }),
   )
   draco.dispose()
@@ -198,7 +199,7 @@ export function sceneObjects(scene, actors, nav) {
     return item
   }
   for (const a of Object.values(actors))
-    if (a !== player && a.id !== 'father') {
+    if (offsets[a.id]) {
       all.push(a)
       items[a.id] = a
     }
@@ -248,25 +249,27 @@ export function sceneObjects(scene, actors, nav) {
     actors.father.root.visible = false
     for (const id in offsets) {
       const a = actors[id],
-        stop = schedule(id),
-        z = stop.zoneId
+        stop = whereabouts(id, S),
+        z = stop?.zoneId
       const appeared = !a.root.visible
-      a.root.visible = id !== 'elena' || !!S.flags.q6_1 || S.ended
+      a.root.visible = stop?.area === 'village'
       if (!a.root.visible) continue
-      if (a.zone !== z || snap || appeared) {
+      if (a.zone !== z || a.pin !== stop.pos || snap || appeared) {
         const [x, y] = center(z),
           [u, v] = offsets[id],
           p = nav.openAt(
-            id === 'anya' && z === 'market'
-              ? [-44, 1.56]
-              : id === 'boris' && z === 'market'
-                ? [-45, 24.7]
-                : id === 'nina' && z === 'market'
-                  ? [-43, -24.5]
-                  : [x + u, y + v],
+            stop.pos ??
+              (id === 'anya' && z === 'market'
+                ? [-44, 1.56]
+                : id === 'boris' && z === 'market'
+                  ? [-45, 24.7]
+                  : id === 'nina' && z === 'market'
+                    ? [-43, -24.5]
+                    : [x + u, y + v]),
           )
         a.zone = z
-        if (snap || appeared) {
+        a.pin = stop.pos
+        if (snap || appeared || stop.pos) {
           a.pos = p
           a.route = []
           a.root.rotation.y = Math.atan2(-u, -v)

@@ -1,3 +1,5 @@
+import { hostAt, introduced } from '../world/occupancy.js'
+import { hostFor } from '../world/addresses.js'
 // A tool stays in the bag after use. A parcel belongs to a single delivery.
 export const gear = {
   lens: ['лупа', 'Осмотри́те маке́т в музе́е.', 'Examine the model in the museum.'],
@@ -21,6 +23,14 @@ export const deliveries = [
   { id: 'herbs', origin: 'school', to: 'greenhouse', person: 'olga' },
   { id: 'honey', origin: 'greenhouse', to: 'bakery', person: 'nina' },
 ]
+// Do not offer an errand until both people have been introduced.
+// A parcel can stay in the backpack overnight without losing progress.
+export function availableJob(s, job) {
+  return introduced(job.person, s) && introduced(hostFor(job.to), s)
+}
+export function canDeliver(s, job) {
+  return job.to === s.area && hostAt(job.to, s) === hostFor(job.to) && availableJob(s, job)
+}
 const rewards = {
   q2_2: ['lens'],
   q3_3: ['drawing'],
@@ -66,7 +76,7 @@ export function useGear(s, id, quest, area) {
   if (!b.items.includes(id) || b.held !== id) return false
   const delivery = deliveries.find((d) => d.id === id)
   if (delivery) {
-    if (delivery.to !== area || b.done[id]) return false
+    if (delivery.to !== area || !canDeliver(s, delivery) || b.done[id]) return false
     b.done[id] = true
     b.items = b.items.filter((k) => k !== id)
     s.money += 6

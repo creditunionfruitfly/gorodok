@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { buildings, hostFor, rooms } from '../src/world/addresses.js'
+import { fresh } from '../src/core/state.js'
 import { deliveries } from '../src/core/bag.js'
 
 const server = await preview({
@@ -56,8 +57,19 @@ async function leave(id) {
 }
 
 async function host(id) {
-  await walk('host')
-  await button('hostLine:welcome').waitFor()
+  await page.keyboard.press('m')
+  await button('waitHost').or(button('walk:host')).first().waitFor()
+  if (await button('waitHost').isVisible()) {
+    await click('waitHost')
+    assert.ok(await button('walk:host').isVisible(), 'wait for ' + id + ' shift at ' + (await state()).time)
+  }
+  await click('walk:host')
+  await page.locator('button[data-cmd^="hostLine:"]:visible').first().waitFor()
+  assert.equal(await page.locator('#hud').getAttribute('data-host'), hostFor(id))
+  if (await button('hostLine:tip').isVisible()) {
+    await click('hostLine:tip')
+    await button('nearLesson').waitFor()
+  }
   await button('nearLesson').waitFor()
   met.add(id)
 }
@@ -153,9 +165,17 @@ try {
     let t = performance.now()
     window.requestAnimationFrame = (fn) => next((stamp) => fn((t = Math.max(t + 120, stamp))))
   })
+  // Use free exploration for the all-address tour. Both story routes
+  // exercise the authored introductions from a fresh arrival.
+  await page.addInitScript((record) => localStorage.setItem('gorodok.1.resume', JSON.stringify(record)), {
+    ...fresh(),
+    chapter: 6,
+    step: 2,
+    ended: true,
+    time: 525,
+  })
   await page.goto(server.resolvedUrls.local[0])
   await click('start')
-  await click('skip')
   await where('village')
   await errandLoop()
   await tour('village')

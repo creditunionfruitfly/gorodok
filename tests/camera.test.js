@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import * as T from 'three'
-import { buildings, hostFor } from '../src/world/addresses.js'
+import { buildings } from '../src/world/addresses.js'
 import { createRoom } from '../src/world/rooms.js'
 import { createCottage } from '../src/world/cottage.js'
 import { createCampus } from '../src/world/campus.js'
@@ -11,7 +11,7 @@ test('Door frames and furnishings leave a clear view of Aleksei on arrival at ev
   t.mock.method(T.TextureLoader.prototype, 'load', () => new T.Texture())
   for (const d of buildings) {
     const group = new T.Group()
-    const room = hostFor(d.id)
+    const room = !['home', 'museum', 'library', 'old', 'bunker', 'archive', 'university'].includes(d.id)
       ? createRoom(T, group, d)
       : d.id === 'home'
         ? createCottage(T, group)

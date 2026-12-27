@@ -1,6 +1,7 @@
 import { villageDoors, lanes } from './villagePlan.js'
 import { cityDoors } from './cityPlan.js'
-import { deliveries } from '../core/bag.js'
+import { hostAt } from './occupancy.js'
+import { deliveries, availableJob } from '../core/bag.js'
 
 const outline = '#637687',
   ink = '#15334a',
@@ -131,7 +132,7 @@ export function mapEntries(region, city, goal) {
   if (goal && !entries.includes(goal)) entries.push(goal)
   return entries
 }
-export function plan(region, city, player, goal, bag, english = false) {
+export function plan(region, city, player, goal, bag, english = false, state) {
   const entries = mapEntries(region, city, goal)
   const roads = city ? downtown : lanesInVillage
   const bg = city ? '-37 -39 77 81' : '-64 -41 104 85'
@@ -236,7 +237,10 @@ export function plan(region, city, player, goal, bag, english = false) {
     const label = String(i + 1),
       target = e === goal,
       job = deliveries.some(
-        (d) => !bag.done[d.id] && (bag.items.includes(d.id) ? d.to === e.id : d.origin === e.id),
+        (d) =>
+          !bag.done[d.id] &&
+          (bag.items.includes(d.id) ? d.to === e.id : d.origin === e.id) &&
+          (!state || (availableJob(state, d) && hostAt(e.id, state) && hostAt(d.to, state))),
       )
     const title = english ? e.name?.en || e.word.en : e.name?.ru || e.word.ru
     s +=

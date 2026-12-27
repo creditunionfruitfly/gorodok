@@ -5,6 +5,7 @@ import { createVillage } from './village.js'
 import { actorsFor, sceneObjects } from './entities.js'
 import { navigation, turn, dist, angle, clamp } from './paths.js'
 import { film, endFilm } from './cinema.js'
+import { stage } from './occupancy.js'
 import { rooms } from './routes.js'
 import { pickInside, shoulder } from './indoor.js'
 import { carried } from './held.js'
@@ -72,7 +73,13 @@ export async function createWorld(canvas, progress) {
   snowGeo.setAttribute('position', new T.BufferAttribute(snowData, 3))
   const snow = new T.Points(
     snowGeo,
-    new T.PointsMaterial({ color: 0xfffaf4, size: 0.036, transparent: true, opacity: 0.8, depthWrite: false }),
+    new T.PointsMaterial({
+      color: 0xfffaf4,
+      size: 0.036,
+      transparent: true,
+      opacity: 0.8,
+      depthWrite: false,
+    }),
   )
   snow.frustumCulled = false
   scene.add(snow)
@@ -172,6 +179,8 @@ export async function createWorld(canvas, progress) {
   function reset() {
     cancel()
     indoorAction = null
+    if (S.area === 'home') places.current().supper.visible = false
+    actors.maria.setIndoor(false)
     world.equip()
     world.refresh()
     populate()
@@ -191,6 +200,7 @@ export async function createWorld(canvas, progress) {
     dest = null
     axes.x = axes.y = 0
     moving = false
+    if (focus?.person) focus.play('Idle')
     if (focus?.type === 'npc') {
       hero.root.visible = true
       focus.play('Idle')
@@ -217,8 +227,15 @@ export async function createWorld(canvas, progress) {
     }
     emit('use', e)
   }
+  function available(e) {
+    if (e.type !== 'npc' && !e.person) return true
+    if (e.root.visible && places.current().items[e.id] === e) return true
+    dest = null
+    emit('unavailable')
+    return false
+  }
   function travel(e) {
-    if (!e) return
+    if (!e || !available(e)) return
     if (dist(e.pos, S.pos) <= (e.at ? 0.38 : 2.6) && nav.clear(S.pos, e.pos)) {
       arrive(e)
       return
@@ -236,6 +253,15 @@ export async function createWorld(canvas, progress) {
     tick(dt * 2.2)
     if (S.area === 'village') world.routine(false, dt)
     if (S.area === 'tomsk') places.cityLife(dt)
+    if (rooms[S.area]) {
+      places.syncHost(S.area)
+      const room = places.current()
+      if (nav !== room.nav) {
+        nav = room.nav
+        if (nav.blocked(S.pos)) S.pos = nav.openAt(S.pos, 0.36)
+        if (dest && available(dest.e)) dest.path = nav.path(S.pos, dest.e.pos)
+      }
+    }
     const host = places.current().items.host
     if (host) host.root.rotation.y = turn(host.root.rotation.y, angle([host.at[0], host.at[2]], S.pos), 0.065)
     if (t - walkSave > 9) {
@@ -262,6 +288,7 @@ export async function createWorld(canvas, progress) {
     if (mag > 0.06 || keys.has('ArrowLeft') || keys.has('ArrowRight')) dest = null
     if (dest) {
       const e = dest.e
+      if (!available(e)) return
       if (dist(e.pos, S.pos) <= (e.at ? 0.14 : 1.7) && nav.clear(S.pos, e.pos)) {
         S.heading = angle(S.pos, e.pos)
         S.yaw = S.heading - Math.PI
@@ -313,7 +340,17 @@ export async function createWorld(canvas, progress) {
       return
     }
     if (indoor()) {
-      shoulder(camera, places.current(), S.pos, S.yaw, pitch, !!indoorAction)
+      if (focus?.person) {
+        const [fx, , fz] = focus.at
+        const toward = angle(S.pos, [fx, fz])
+        // Keep Aleksei in the foreground and the speaker above the text.
+        const side = [-1, 1].find((sign) => nav.clear(S.pos, [x + sign * 0.62, z + 0.97], 0.13))
+        if (side) {
+          camera.position.set(x + side * 0.62, 1.65, z + 0.97)
+          camera.lookAt(fx + side * 0.36, 0.9, fz)
+        } else shoulder(camera, places.current(), S.pos, S.yaw, pitch, true)
+        focus.root.rotation.y = toward + Math.PI
+      } else shoulder(camera, places.current(), S.pos, S.yaw, pitch, !!indoorAction)
       return
     }
     if (S.mode === 'DIALOGUE' && focus?.type === 'npc') {
@@ -378,7 +415,9 @@ export async function createWorld(canvas, progress) {
   }
   function project(item) {
     if (!item) return null
-    const p = (item.at ? new V(...item.at) : new V(item.pos[0], item.height || 1, item.pos[1])).project(camera)
+    const p = (item.at ? new V(...item.at) : new V(item.pos[0], item.height || 1, item.pos[1])).project(
+      camera,
+    )
     return {
       x: ((p.x + 1) * innerWidth) / 2,
       y: ((1 - p.y) * innerHeight) / 2,
@@ -551,7 +590,7 @@ export async function createWorld(canvas, progress) {
         },
       }
     },
-    moment(name, cb) {
+    moment(name, cb, supper = false) {
       cancel()
       const sleep = name === 'Sleep'
       camera.fov = camera.aspect > 1 ? (sleep ? 49 : 42) : 70
@@ -563,10 +602,23 @@ export async function createWorld(canvas, progress) {
       indoorAction = sleep
         ? { eye: [2.55, 2.01, 3.79], look: [4.65, 0.76, 2.87] }
         : { eye: [-1.83, 1.35, -0.18], look: [-3.16, 1.045, -1.32] }
+      if (supper && stage(S) === 403 && S.area === 'home') {
+        const guest = actors.maria
+        guest.root.visible = true
+        guest.setIndoor(true)
+        guest.root.position.set(-3.18, 0, -0.07)
+        guest.root.rotation.y = Math.PI
+        guest.play('Sit')
+        guest.act.stopFading().setEffectiveWeight(1)
+        guest.mixer.update(0)
+        places.current().supper.visible = true
+        indoorAction = { eye: [-1.15, 1.31, -0.65], look: [-3.18, 0.92, -0.65] }
+      }
       Object.assign(indoorAction, { until: t + (sleep ? 2.7 : 3.45), cb })
     },
     face(e) {
       focus = e
+      if (e.person) e.play('Talk')
       if (e.type === 'npc') {
         e.play('Talk')
         e.root.rotation.y = angle(S.pos, e.pos) + Math.PI

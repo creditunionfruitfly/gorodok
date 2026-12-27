@@ -15,13 +15,22 @@ Aleksei explores a winter village near Tomsk. The seven chapters follow the orig
 - Save the equipped item, owned items, servings, completed deliveries and applied quest items in `bag`. Recover story items from earlier `flags` on load. Keep address visits in `visits`, listening successes in `found` and the active prompt in `listeningAt`. A delivery removes the parcel and pays six tokens. The first successful listening challenge per address pays two.
 - Add w1201–w1275 across five topics. Keep previous vocabulary, chapter and interaction IDs stable. The seven required items are the lens, plan, wrench, flash drive, safe key, cassette and report. No item requires spending tokens.
 
+## Resident schedules and story continuity
+
+- Resolve every resident through `whereabouts` in `src/world/occupancy.js`. An introduction or story event overrides a work shift. A shift overrides a street route. No fallback actor fills an absence. Use `hostAt` for the current occupant and `hostFor` for the normal assignment.
+- Street scenes, room collision, picking, the directory, the notebook, sales and parcel handovers follow that same result. Release a resident’s previous interaction point when moving between areas or when a shift ends. A missing shift start means the story must advance.
+- Keep contacts in `known`, first indoor greetings in `routines` by actor ID, and earned listening rewards in `found` by address. Preserve inventory and earned rewards when loading an old save that contains a premature encounter.
+- Use `src/data/staff.json` for first visits, return visits, job explanations and walks. Use `asides.json` and `gathering.json` for story-dependent conversations. Keep their spoken keys aligned with the four staff banks.
+- Aleksei meets Maria at the station before his first cleanup. The first meeting with Ivan unlocks the cottage. Maria’s message follows tea. Meet Olga before starting her deliveries. Inspect the garden and photograph before meeting Sergey. Verify the pump before meeting Sveta. Yuri helps during the repair. Maria joins the evening meal. Search the library and back up the report before entering the lab. Play the cassette before Elena appears. Keep the hearing participants together until the vote, then return Maria to the bus stop.
+- In free exploration Sergey can work in the study and Elena in the lab. Keep the rest of the campaign cast on their normal shifts and street routes. Nikolai appears only in the archival film, portrait and transcript.
+
 ## Home and Tomsk expansion
 
 - Keep all seven chapters. In chapter one, make tea and read Maria’s message at home. In chapter two, inspect the museum model. In chapter three, visit the study, request plans at the Tomsk archive and check the identifier at the university. Cook for volunteers in chapter four. Search the library and back up the report at home in chapter five. Recover the contract and tape inside the bunker in chapter six. Return to the village hearing in chapter seven.
 - Store the current area in `area`. Store needs, pantry counts, meal, daily flags and cumulative activity counts under `life`. Default earlier saves to the village with a stocked house. Keep time, vocabulary, choices, album and village progress across areas.
 - Use the local interaction and collision coordinates of each interior. Navigation uses a 25 cm grid indoors. The objective resolver selects an exit, bus, entrance or interaction according to the current area. Bus 17 has six stops, including Cedar Street. Round the next departure up to the next half hour and use the absolute difference in stop offsets as travel time. Skipping the scene has the same cost in game time.
 - Extend w0001–w1050 with 75 domestic words and 75 travel and city words, preserving all previous keys. The house and Tomsk use separate lesson districts. Recipes listen for ingredients, deplete stock only on success and support replay and bilingual hints.
-- Use the portrait-detail character budget in AGENTS.md. Compare the seven main models with the original artwork in docs/cast.webp and retain the independent tests for all 13 rigs.
+- Use the portrait-detail character budget in AGENTS.md. Compare the seven main models with the original artwork in docs/cast.webp and retain the independent tests for all 33 rigs.
 
 1. Project Overview & Core Pillars
 

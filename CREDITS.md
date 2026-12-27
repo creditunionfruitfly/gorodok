@@ -10,6 +10,8 @@ Street and house references for the new blocks included [Zorkaltsevo](https://so
 
 OpenAI Sound generated the original instrumental score, kitchen radio music, ambience, household and outdoor foley and twelve character voices, including new errand dialogue for Ivan, Olga and Nina. Nikolai’s archival dialogue is presented as a written transcript. Piper’s **Irina medium** voice (`ru_RU`) reads the individual Russian words and case examples. The game distributes rendered clips. The [Irina model card](https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/irina/medium/MODEL_CARD) lists the training dataset license as unknown.
 
+The 20 additional residents and situational lines use [Russian Piper medium voices](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU) with pitch, pacing and expression adjustments. The model cards credit [OHF Voice](https://github.com/OHF-Voice/voice-datasets) for Denis and Dmitri (CC0), [RHVoice](https://github.com/RHVoice/RHVoice) for Irina (dataset license unspecified), and [SOVA TTS](http://dataset.sova.ai/SOVA-TTS/natasha) for Natasha ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The project distributes the resulting speech clips only.
+
 ## Runtime dependencies
 
 | Component | License and notices |

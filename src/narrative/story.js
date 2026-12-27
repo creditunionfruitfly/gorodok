@@ -1,4 +1,4 @@
-import { S, emit, collect, save, allowed, zones, learn, mastery } from '../core/state.js'
+import { S, tick, emit, collect, save, allowed, zones, learn, mastery } from '../core/state.js'
 import { addresses, rooms } from '../world/addresses.js'
 import { receive, needs } from '../core/bag.js'
 import { outdoorReward } from '../core/life.js'
@@ -8,10 +8,9 @@ import districts from '../data/zones.json'
 import words from '../data/vocab.json'
 export { chapters, cast, districts, words }
 export const scripts = Object.fromEntries(
-  Object.entries(import.meta.glob('../data/dialogue/*.json', { eager: true, import: 'default' })).map(([k, v]) => [
-    k.split('/').pop().split('.')[0],
-    v,
-  ]),
+  Object.entries(import.meta.glob('../data/dialogue/*.json', { eager: true, import: 'default' })).map(
+    ([k, v]) => [k.split('/').pop().split('.')[0], v],
+  ),
 )
 export const lex = Object.fromEntries(
   words.flatMap((w) => [
@@ -45,9 +44,14 @@ export function currentDistrict() {
       }[S.area] || district(addresses[S.area].pos)
     )
   return (
-    { archive: 'tomsk', university: 'tomsk', museum: 'park', old: 'forest', library: 'park', bunker: 'forest' }[
-      S.area
-    ] || district(S.pos)
+    {
+      archive: 'tomsk',
+      university: 'tomsk',
+      museum: 'park',
+      old: 'forest',
+      library: 'park',
+      bunker: 'forest',
+    }[S.area] || district(S.pos)
   )
 }
 export function district(pos) {
@@ -73,6 +77,12 @@ export function advance(key, choice) {
       S.step = 0
       S.chapter++
       collect(chapter().art)
+      // Both the lake invitation and the campaign supper lead into the next morning.
+      if (key === 'q1_4' || key === 'q4_3') {
+        tick(1920 - S.time)
+        S.life.energy = 100
+        save('morning')
+      }
       emit('chapter')
     }
   }
@@ -100,8 +110,4 @@ export function completeChore(entity, word) {
   emit('restored', entity)
   save()
   return true
-}
-export function schedule(id, at = S.time) {
-  const r = cast[id].route
-  return r.findLast((stop) => at >= stop.time) || r[0]
 }

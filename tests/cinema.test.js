@@ -46,7 +46,7 @@ function castIn(scene) {
 const beats=[
   [[0,'aleksei'],[2.8,'aleksei'],[4.62,'maria'],[7.3,'aleksei'],[9.6,'maria']],
   [[1,'aleksei'],[5.2,'maria'],[9.4,'aleksei']],
-  [[.4,[23.39,.35,-27.57]],[4.68,'aleksei'],[7.42,'sergey'],[9.3,'aleksei']],
+  [[.4,[23.39,.35,-27.57]],[4.68,'aleksei'],[7.42,[21.7,.01,-28.7]],[9.3,'aleksei']],
   [[1,[-26.1,4.01,-30.17]],[4.66,'sveta'],[7.4,[-26.08,.915,-26.08]],[9.65,'aleksei']],
   [[1.7,[-21.388,1.71,30.634]],[4.15,'aleksei'],[7.01,'yuri'],[9.62,'aleksei']],
   [[1.32,[30.239,1.25,-24]],[4.81,'aleksei'],[6.82,[29.41,.825,-24]],[8.97,'maria']],
@@ -72,6 +72,7 @@ test('All nine films frame their actors and inserts on desktop and portrait phon
         assert.ok(z>=-1 && z<=1 && Math.abs(x)<.99 && y<.86 && y>-.8,
           'Shot '+index+' at '+elapsed+'s loses '+target+' at '+aspect+' ('+x+', '+y+', '+z+')')
         assert.equal(actors.father.root.visible,index===8)
+        if(index===2)assert.equal(actors.sergey.root.visible,false)
       }
       endFilm(scene)
       assert.equal(camera.fov,56)

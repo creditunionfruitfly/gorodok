@@ -34,6 +34,33 @@ CAST = {
     'sveta': (.972, .92, True, 36, 'ecbb9a', '573632', '75523c', '267780', '285356', '203548', 'ebc663', '254458', '42352c', 'bun', 'engineer'),
     'yuri': (.99, 1.04, False, 32, 'ecb694', '402430', '375e71', '485049', '293639', '4b5b67', 'e69732', '3c4951', '433833', 'swept', 'work'),
 }
+
+# Local shopkeepers and staff, in village and city order. Keep them part of
+# the same batch so a complete rebuild uses the same rigs and compression.
+STAFF = {
+    'galina':  (.891, 1.03, True, 54, 'eeb593', '864533', '497463', 'e0c692', '683036', 'eee5c9', 'a93835', '363445', '60392f', 'bun', 'apron'),
+    'matvei':  (1.03, 1.15, False, 40, 'db9e7f', '533328', '749398', '648285', '584735', 'd8d0b9', 'e9b857', '39474e', '473734', 'shaggy', 'work'),
+    'inna':    (.912, .88, True, 27, 'f9d0b5', '9e642f', '3a6b83', '396756', 'a05530', 'f0e0b8', 'f9cc78', '45455c', '824330', 'bob', 'apron'),
+    'viktor':  (1.015, 1.00, False, 57, 'ebbea6', '85888c', '797249', 'e8ece6', '5b8090', '89b6b6', '325172', '344760', '452f2d', 'brushed', 'lab'),
+    'polina':  (.933, .90, True, 31, 'f3b69b', '442634', '59818c', '3658a5', '233261', 'f2edcf', 'cd4c3b', '2a3650', '5f3d29', 'braid', 'post'),
+    'lydia':   (.901, .99, True, 48, 'fed2bc', 'c89167', '568178', 'd8eae0', '4a9383', '519384', '396956', '403345', '463240', 'bob', 'medical'),
+    'timur':   (.993, .98, False, 32, 'd69b75', '241c21', '6a4331', '92a0ac', '53352c', 'ffedd7', '854c35', '2d3748', '5f4037', 'curly', 'apron'),
+    'oleg':    (.978, 1.13, False, 46, 'e7a781', 'a06539', '46515d', '79502e', '402739', 'ba8058', '52a089', '3e495c', '543d36', 'brushed', 'market'),
+    'kirill':  (.964, 1.02, False, 60, 'ecb79d', 'a6a29c', '455776', '323843', '21212d', '706459', '895840', '32343a', '493435', 'shaggy', 'greatcoat'),
+    'roman':   (1.018, 1.08, False, 51, 'd79a78', '654436', '57796f', 'f0cf94', '793934', 'fff4cf', 'a7442c', '364b52', '59352a', 'curly', 'shirt'),
+    'irina':   (.947, .94, True, 41, 'e9b18e', '954432', '674d34', '274580', '192c5a', 'fff0db', '5dade1', '243048', '352941', 'bun', 'post'),
+    'alina':   (.886, .90, True, 28, 'ffd4b7', 'ca7a3d', '458975', 'df9eac', '26483d', 'f9d3ab', '4d805d', '3f3c56', '70473a', 'braid', 'apron'),
+    'lev':     (.943, .97, False, 66, 'e5bba0', 'dad1bf', '4d7589', '555847', '3d3133', 'd5bd82', 'a95930', '4c3e36', '583932', 'brushed', 'clock'),
+    'dina':    (.953, .92, True, 35, 'e2ac8b', '332731', '684c35', '69b6b5', '2a686d', 'edebe1', 'f2f7db', '284650', '423448', 'bun', 'medical'),
+    'vera':    (.938, .94, True, 42, 'f9c6ab', '50232b', '648887', '902e46', '612238', 'fee8c7', 'd9aa5b', '322938', '452933', 'bob', 'formal'),
+    'maksim':  (1.032, 1.04, False, 36, 'dfa489', '352439', '416577', '313852', '232437', 'e4ecef', 'ab3443', '272f42', '302c34', 'swept', 'formal'),
+    'tatyana': (.869, .97, True, 58, 'f0c0ae', 'b19b8e', '625239', '414d69', '262b47', 'e8d4ad', 'b97640', '4b4854', '594042', 'bun', 'shawl'),
+    'artem':   (.988, .96, False, 26, 'fac5a4', 'b67944', '6c7949', '427679', '324555', 'f4e3c5', 'eddeaa', '4b423a', '73452e', 'shaggy', 'formal'),
+    'larisa':  (.921, .96, True, 50, 'e6bb9e', '554040', '506c7c', '524564', '372841', 'd9b8c6', 'd5969a', '423b4c', '44323c', 'braid', 'formal'),
+    'denis':   (.994, 1.02, False, 30, 'f1b898', '6d392b', '518985', '384758', '212837', '8ba4ac', 'e28441', '30404a', '413b37', 'swept', 'engineer'),
+}
+CAST.update(STAFF)
+
 ink = '211c2a'
 brass = 'd79f5c'
 steel = 'c6c8bc'
@@ -225,7 +252,7 @@ def sleeves():
             ribbon(upper,tone(coat,.76),[(ox+s*45,-96,1261,1),(ox+s*26,-100,1355,3),(ox+s*4,-80,1411,1)],True)
             if outfit=='traveller':
                 shape(upper,lining,[(1260,81*r,93,ox+s*51,-4),(1272,81*r,93,ox+s*50,-4)],16,caps=0)
-        glove = skin if outfit in ('lab', 'shirt', 'shawl', 'clock') else tone(leather, .80)
+        glove = skin if outfit in ('lab', 'shirt', 'shawl', 'clock', 'post', 'medical', 'formal', 'apron') else tone(leather, .80)
         # Tapered palm with individual curved fingers and an opposed thumb.
         shape(hand,glove,[(775,18,33,wrist,81,.77),(793,30,46,wrist+3*s,78,1.03),
              (824,32,48,wrist+4*s,69),(852,29,38,wrist,59,.89),(869,30,37,wrist,57,.78)],12)
@@ -320,7 +347,7 @@ def inner_layer(hem, mid):
             ribbon(bone,ink,[(-w-12,y+8-w*.16,z-6,2),(-w-12,y+8-w*.16,z+6,2)])
 
 def torso():
-    long = outfit in ('greatcoat', 'lab', 'field', 'shawl', 'garden', 'market', 'clock')
+    long = outfit in ('greatcoat', 'lab', 'field', 'shawl', 'garden', 'market', 'clock', 'medical', 'apron')
     hem = 690 if long else 874
     mid = mix('Hips', 'Chest', .37)
     b = breadth
@@ -336,7 +363,7 @@ def torso():
     shape('Neck', skin, [(1422, 71, 69, 0, -9, .58), (1515, 62, 61, 0, -2, .83),
                          (1575, 74, 74, 0, -3, .91, mix('Neck', 'Head'))], 18, caps=0)
     # Collars, facing, lapels and fastenings.
-    if outfit in ('lab', 'greatcoat', 'traveller', 'alpine', 'field', 'clock'):
+    if outfit in ('lab', 'greatcoat', 'traveller', 'alpine', 'field', 'clock', 'medical', 'formal', 'post'):
         inner_layer(hem, mid)
     elif outfit == 'shirt':
         shape(chest, lining, [(1432, 103, 88), (1487, 86, 80)], 10, caps=2)
@@ -356,7 +383,7 @@ def torso():
             y=(166,164,158,150,130)[i]
             badge(chest,'f3d4a9',40,y,1250+i*43,8,11,4)
             badge(chest,lining,40,y+1,1250+i*43,4,5,4)
-    else:
+    elif outfit != 'apron':
         ribbon(chest, lining, [(0, 158, 938, 7), (0, 159, 1250, 7), (0, 149, 1350, 7), (0, 105, 1461, 7)])
     if outfit in ('shirt', 'field', 'driver', 'garden', 'lab', 'greatcoat', 'work', 'market'):
         belt = lining if outfit in ('lab', 'shirt') else leather
@@ -365,7 +392,7 @@ def torso():
             ribbon(mid, belt, [(95, 165, 809, 13), (58, 160, 931, 18), (70, 143, 1044, 22)])
         else:
             patch(mid, brass, [(-28, 161, 1012), (28, 161, 1012), (28, 161, 1052), (-28, 161, 1052)])
-    if outfit not in ('shirt', 'alpine', 'shawl', 'garden'):
+    if outfit not in ('shirt', 'alpine', 'shawl', 'garden', 'apron', 'formal', 'post'):
         for s in [-1, 1]:
             x = s*125*b
             shape(chest, tone(coat, .83), [(1117, 37, 12, x, 116), (1136, 49, 20, x, 116), (1224, 50, 21, x, 121)], 12, square=.42, caps=0)
@@ -373,7 +400,7 @@ def torso():
             badge(chest, brass, x, 148, 1222, 6, 6)
         if outfit != 'traveller':
             for i,y in enumerate((151, 157, 164, 165, 152)):
-                if outfit in ('lab', 'greatcoat', 'field', 'clock') and i > 0:
+                if outfit in ('lab', 'greatcoat', 'field', 'clock', 'medical') and i > 0:
                     break
                 badge('Hips' if i==0 else mid if i==1 else chest, brass, 14,y,956+98*i,9,9)
     if outfit in ('traveller','alpine'):
@@ -452,8 +479,7 @@ def torso():
     if outfit in ('traveller', 'alpine'):
         start=len(weights)
         backpack()
-        if name=='aleksei':
-            for v in range(start,len(weights)):weights[v]={'Pack':1.}
+        for v in range(start,len(weights)):weights[v]={'Pack':1.}
 
     if outfit == 'field':
         shape(chest,shirt,[(1445,76,73,0,34,.9),(1496,82,77,0,25),(1504,78,69,0,19)],20,tilt=-13)
@@ -467,6 +493,161 @@ def torso():
         badge('Hips', brass, 150, 196, 918, 13, 18, 6)
     if outfit in ('engineer', 'work'):
         shape(mid, 'dcd5b9', [(1072, (waist+15)*b, 145), (1108, (waist+17)*b, 144)], 10, caps=0)
+
+
+def staff_details():
+    """Workwear and occupational cues readable from across a room."""
+    chest, hips = 'Chest', 'Hips'
+    mid = mix(hips, chest, .37)
+    b = breadth
+
+    def tag(x, y, z, edge, face):
+        shape(chest, edge, [(z-20,44,5,x,y), (z+20,44,5,x,y)], 10, square=.3)
+        patch(chest, face, [(x-40,y+6,z-14),(x+40,y+6,z-14),
+                            (x+40,y+6,z+14),(x-40,y+6,z+14)])
+        badge(chest, edge, x-26,y+7,z,8,8)
+        for dz, w in ((5,41),(-4,26)):
+            ribbon(chest, edge, [(x-9,y+7,z+dz,2),(x-9+w,y+7,z+dz,2)])
+
+    def bow(c):
+        for s in (-1,1):
+            oval(chest,c,31*s,125,1429,30,13,24)
+            ribbon(chest,tone(c,.7),[(9*s,140,1429,2),(44*s,140,1426,1)])
+        oval(chest,tone(c,1.14),0,135,1427,12,10,15)
+
+    if outfit=='apron':
+        # Conform the bib to the torso and skirt at each joint boundary.
+        # The two strips of binding continue up and over the shoulders.
+        shape(chest,lining,[(1433,99,89),(1483,83,80)],16,tilt=-10)
+        for s in (-1,1):
+            ribbon(chest,scarf,[(s*x*b,y,z,15) for x,y,z in
+                    [(86,149,1321),(100,110,1405),(109,81,1451),(105,32,1464)]])
+            ribbon(chest,scarf,[(s*x*b,y,z,15) for x,y,z in
+                    [(125,-105,1050),(111,-137,1264),(107,-94,1403),
+                     (107,-68,1457),(105,32,1464)]],True)
+        last=None
+        for z,w,d,bend,shade,bone in [
+                (699,169,160,47,.76,hips),(719,170,164,47,1.08,hips),
+                (731,170,164,47,shirt,hips),(743,170,164,47,.95,hips),
+                (975,158,152,43,.88,hips),(1040,143,143,44,.8,mid),
+                (1110,147,148,43,.92,mid),(1250,113,165,18,1,chest),
+                (1322,104,160,16,1.02,chest),(1338,104,157,16,shirt,chest)]:
+            dye=tone(scarf,shade) if isinstance(shade,(int,float)) else shade
+            row=[]
+            for i in range(-7,8):
+                t=i/7
+                c=lining if abs(i)==7 else dye
+                row.append(vertex((w*t*b,d-bend*t*t,z),tone(c,.97+.03*cos(i*2)),bone))
+            if last:
+                for j in range(14):
+                    poly((last[j],last[j+1],row[j+1],row[j]))
+            last=row
+        for s in (-1,1):
+            badge(chest,brass,s*85*b,158,1311,8,8,9)
+            ribbon(hips,lining,[(s*91*b,144,857,3),(s*101*b,142,974,3)])
+        shape(mid,lining,[(1019,(170 if female else 199)*b,150),
+                          (1059,(170 if female else 199)*b,148)],20,square=.79,caps=0)
+        patch(hips,tone(scarf,.84),[(-101*b,141,978),(-90*b,144,854),(0,169,841),
+                                   (90*b,144,854),(101*b,141,978),(0,165,978)])
+        ribbon(hips,shirt,[(-101*b,145,972,4),(0,168,972,4),(101*b,145,972,4)])
+        if name=='galina':
+            tag(0,169,1244,lining,shirt)
+        elif name=='alina':
+            for x,z,c in ((-32,1239,'fff5dc'),(10,1270,'eb8d90'),(36,1227,'ffc061')):
+                ribbon(chest,'bbce81',[(0,167,1155,4),(x,167,z,3)])
+                for i in range(6):
+                    a=tau*i/6
+                    badge(chest,c,x+15*cos(a),169,z+15*sin(a),11,11)
+                badge(chest,'b36735',x,170,z,11,11)
+        else:
+            bow(lining)
+            # Cup, handle and steam on the café bib.
+            badge(chest,shirt,38,168,1235,17,16,12)
+            badge(chest,scarf,38,169,1235,10,10,12)
+            patch(chest,shirt,[(-37,170,1252),(-24,170,1206),(24,170,1206),(37,170,1252)])
+            ribbon(chest,shirt,[(-42,170,1197,3),(42,170,1197,3)])
+            for x in (-10,9):
+                ribbon(chest,shirt,[(x,168,1262,3),(x+7,168,1275,4),(x-1,168,1292,1)])
+    if outfit in ('formal','post','medical'):
+        shape(chest,shirt,[(1420,82,78),(1491,75,73)],16,tilt=-13)
+        for s in (-1,1):
+            patch(chest,tone(shirt,1.14),[(s*5,114,1455),(s*69,94,1479),(s*51,143,1380)])
+        if outfit=='formal':
+            for i in range(3):
+                badge(hips if not i else mid,brass,0,153,929+66*i,8,8)
+            if name=='maksim':
+                ribbon(chest,scarf,[(0,154,1133,3),(0,167,1190,22),
+                       (0,167,1301,18),(0,124,1417,11),(0,117,1457,25)])
+            elif name=='vera':
+                bow(scarf)
+                for s in (-1,1):
+                    ribbon(chest,brass,[(s*x,y,z,4) for x,y,z in
+                            [(16,151,1120),(71,159,1297),(83,151,1350),(91,98,1458)]])
+            elif name=='artem':
+                # Knitted, ribbed turtle neck.
+                shape(chest,shirt,[(1400,81,78,0,38),(1481,85,85,0,25)],14,caps=2)
+                for x in range(-4,5):
+                    ribbon(chest,tone(shirt,.76),[(x*14,122-x*x,1409,2),(x*15,115-x*x,1480,2)])
+            else:
+                for k in range(-6,7):
+                    oval(chest,'faebcb',k*11,159-1.2*k*k,1343+2*k*k,6,6,7)
+            if name!='larisa':
+                tag(-118*b,155,1311,lining,brass if name!='artem' else shirt)
+        elif outfit=='medical':
+            tag(-117*b,155,1306,lining,'f8f8e7')
+            for w,h in ((32,10),(10,32)):
+                patch(chest,'188f65',[(112*b+s*w,157,1335+t*h)
+                         for s,t in ((-1,-1),(1,-1),(1,1),(-1,1))])
+            if name=='dina':
+                shape(mid,lining,[(1019,170*b,143),(1057,170*b,141)],20,caps=0)
+        else:
+            bow(scarf)
+            if name=='polina':
+                # Cross-body letter bag. The strap and case move with the torso.
+                ribbon(chest,leather,[(143,167,983,21),(0,178,1220,21),(-71,169,1344,21),(-134,99,1453,21)])
+                shape(hips,leather,[(798,105,36,137,137),(995,113,47,137,137)],14,square=.42)
+                shape(hips,lining,[(885,118,58,137,137),(999,119,53,137,137)],14,square=.46)
+                y,x,z=198,137,941
+            else:
+                tag(-115*b,155,1307,lining,shirt)
+                y,x,z=160,118*b,1311
+            patch(hips if name=='polina' else chest,shirt,
+                  [(x+s*42,y,z+t*27) for s,t in ((-1,-1),(1,-1),(1,1),(-1,1))])
+            ribbon(hips if name=='polina' else chest,coat,
+                   [(x-42,y+1,z+26,3),(x,y+1,z-7,3),(x+42,y+1,z+26,3)])
+    if name=='viktor':
+        # Stethoscope over the lapels, with metal bell and eartips.
+        tube(chest,ink,[(-106,166,1210),(-121,151,1351),(-98,94,1456),(-76,0,1475),
+                        (0,-85,1461),(76,0,1475),(103,95,1456),(126,144,1363),
+                        (130,149,1291)],8,8)
+        for s in (-1,1):
+            tube(chest,steel,[(130,149,1291),(130+s*30,153,1246),
+                              (130+s*36,154,1188),(130+s*23,155,1172)],4)
+            oval(chest,ink,130+s*21,155,1172,9,6,7)
+        oval(chest,steel,-106,167,1202,28,11,28,12)
+        badge(chest,lining,-106,180,1202,20,20,12)
+    if name=='roman':
+        # Worn tool roll with turning tools and contrasting brass ferrules.
+        for i in range(3):
+            x=39+i*37
+            shape(hips,leather,[(903,9,10,x,163),(970,11,12,x,163,brass),
+                                (979,13,13,x,163,'ac7141'),(1003+11*i,15,15,x,163,'d28a52')])
+        shape(hips,leather,[(818,69,24,76,143,.8),(948,78,42,76,143)],12,square=.43)
+        for x in (24,129):
+            badge(hips,brass,x,185,932,6,6)
+    if name in ('lev','oleg'):
+        # Sloped wool flat cap with a contrasting peak.
+        shape('Head',lining,[(1654,132,146,0,-9,.62),(1680,148,164,0,-10),
+              (1713,162,178,0,-13,1.16),(1771,148,154,-17,-25),
+              (1812,68,81,-23,-35)],24,tilt=14)
+        shape('Head',tone(lining,.79),[(1668,126,98,0,81),(1683,130,99,0,83)],18)
+    if name=='kirill':
+        tube(chest,brass,[(-79,92,1457),(-58,153,1357),(0,171,1224),
+                          (58,153,1357),(79,92,1457)],3)
+        ribbon(chest,brass,[(0,176,1159,6),(0,176,1228,6)])
+        ribbon(chest,brass,[(-22,176,1204,6),(22,176,1204,6)])
+    if name in ('denis','tatyana'):
+        tag(113*b if name=='denis' else 0,154 if name=='denis' else 171,1306,lining,'f3e4c0')
 
 
 def backpack():
@@ -542,7 +723,27 @@ MASKS = {
     'anya':(.91,.79,43,25,13,3,18,8),
     'boris':(1.01,1.04,45,20,8,-1,28,0),
     'sveta':(.92,.86,44,22,10,4,24,-1),
-    'yuri':(.99,1,43,21,10,-1,27,2)
+    'yuri':(.99,1,43,21,10,-1,27,2),
+    'galina':(.99,.94,44,22,10,1,23,8),
+    'matvei':(1.05,1.03,47,22,9,-1,32,2),
+    'inna':(.90,.78,42,24,13,2,19,9),
+    'viktor':(.95,1.01,44,20,7,1,34,0),
+    'polina':(.92,.82,44,23,11,4,20,5),
+    'lydia':(.96,.88,45,21,9,3,27,2),
+    'timur':(.97,.95,46,23,8,4,27,7),
+    'oleg':(1.04,1.04,45,21,9,1,30,12),
+    'kirill':(.98,.97,44,20,8,-1,35,1),
+    'roman':(1.02,1.02,47,22,7,2,30,4),
+    'irina':(.93,.87,42,22,10,3,27,1),
+    'alina':(.91,.81,43,24,14,2,18,10),
+    'lev':(.94,.95,43,21,8,0,32,6),
+    'dina':(.95,.85,45,23,10,4,21,4),
+    'vera':(.92,.82,43,23,10,4,25,5),
+    'maksim':(.96,.97,43,22,9,2,30,3),
+    'tatyana':(.95,.92,44,21,9,1,24,7),
+    'artem':(.91,.88,45,22,10,2,26,4),
+    'larisa':(.94,.89,43,22,8,3,28,-1),
+    'denis':(.98,.96,44,23,9,0,28,7),
 }
 
 
@@ -571,7 +772,7 @@ def face():
     width,jaw,cx,rx,ry,tilt,nose,smile=MASKS[name]
     cz=mask_elevation()
     older=age>55
-    stern=name in ('sergey','father','sveta')
+    stern=name in ('sergey','father','sveta','irina','kirill','larisa','roman')
     # The ring table describes the skull in sagittal section. The cheek,
     # philtrum, eyelid, bridge and chin are continuous with the skin.
     profile=[
@@ -647,7 +848,7 @@ def face():
         badge(head,'b96959',ox+8*s,22,1605,9,16,13)
         ribbon(head,'f8b291',[(ox+s*x,24,z,w) for x,z,w in [(5,1591,1),(10,1597,2),
                           (4,1607,3),(7,1617,2),(14,1614,1)]])
-        if name in ('olga','elena','anya'):
+        if name in ('olga','elena','anya','galina','vera','larisa','dina','inna'):
             oval(head,brass,ox,15,1570,6,6,7,9)
             badge(head,'fff2ca',ox-2,23,1572,2,2,7)
         # Sclera and outlined irises share a convex surface. The apertures
@@ -713,7 +914,7 @@ def face():
         brow='514047' if older else tone(hair,.60)
         browpath=[(15,1646-arch,1.25),(26,1649-arch,4.3),(43,1652,4.1),(59,1653+arch*.36,3.18),(78,1647,.28)]
         face_line('Brow.'+side,brow,half(s,[(x,z,w*attitude) for x,z,w in browpath]),3.1,13)
-        if older or name=='sergey':
+        if older or name=='sergey' or (name in STAFF and age>=45):
             creases=[[(25,1615,.22),(48,1609,1.24),(66,1614,.31)],
                    [(65,1623,.14),(75,1623,.98),(85,1626,.19)],
                    [(27,1573,.4),(39,1560,1.28),(42,1543,.21)]]
@@ -723,9 +924,9 @@ def face():
                          [(2,1680,.3),(25,1681,.67),(43,1681,.18)]])
             for line in creases:
                 face_line(head,blend(skin,'853b36',.65),half(s,line))
-        if name in ('aleksei','olga','father','sveta','boris'):
+        if name in ('aleksei','olga','father','sveta','boris','viktor','lydia','lev','tatyana','artem','larisa','denis'):
             # The reading glasses sit lower than Aleksei's acetate frames.
-            roundrim=name in ('olga','boris')
+            roundrim=name in ('olga','boris','lev','artem','lydia')
             frame='764533' if roundrim else ('342936' if name=='aleksei' else '3b313c')
             frame_width=3.35 if name=='aleksei' else (1.57 if roundrim else 2.12)
             outer=38 if roundrim else 36
@@ -744,7 +945,7 @@ def face():
                 (s*(ox*s+2),39,center+7),(ox,10,center+4)],frame_width*1.12,6)
             badge(head,brass,s*83,114,center+11,2,1.6,7)
         face_line(head,blend(skin,'642630',.81),half(s,[(4,1580,.24),(9,1582,1.32),(13,1581,.37)]),2.7)
-        if name in ('maria','elena','ivan'):
+        if name in ('maria','elena','ivan','alina','inna','artem'):
             for x,z in [(47,1598),(54,1601),(63,1596)]:
                 badge(head,'c88470',s*x,surface(x,z)+1.35,z,.79,.62,5)
     face_line(head,'ffc6a4',[(-3,1591,.2),(-1,1589,1.1),(1,1591,.43)],2.6)
@@ -773,7 +974,7 @@ def face():
         if last:
             for k in range(len(row)-1):poly([last[k],row[k],row[k+1],last[k+1]])
         last=row
-    if name in ('sergey','boris','yuri'):
+    if name in ('sergey','boris','yuri','matvei','kirill','roman','timur'):
         # A fitted beard line with extra density below the chin.
         last=None
         for i in range(45):
@@ -790,7 +991,7 @@ def face():
             last=row
         shape('Jaw',hair,[(1475,27,29,0,52,.79),(1496,57,56,0,35),
                           (1536,89*jaw,76,0,6),(1581,105*width,84,0,-19)],20,caps=1)
-    if name in ('sergey','father','pavel','boris','yuri'):
+    if name in ('sergey','father','pavel','boris','yuri','matvei','kirill','roman','timur','oleg','lev'):
         for s in (-1,1):
             for k in range(8):
                 dx=4.15*k
@@ -939,7 +1140,7 @@ def hairstyle():
                   (127*sin(a+.11),-15+152*cos(a+.11),1654,10),
                   (117*x,-15+138*y,z+46,6),(116*sin(a-.08),-17+130*cos(a-.08),z,.1)],
                  .92+.16*(i%2),(x,y,0),6,9,depth=.45)
-    elif outfit in ('driver','engineer'):
+    elif outfit in ('driver','engineer') or name=='matvei':
         for i in range(3):
             x=-64+i*37
             lock([(x+24,86,1698,7),(x+11,98,1677,16),(x-13,97,1642+9*i,.2)],.88)
@@ -1062,7 +1263,7 @@ def rig(mesh):
     bone('Hips', None, (0,0,877), (0,0,1040))
     bone('Chest', 'Hips', (0,0,1040), (0,0,1440))
     bone('Neck', 'Chest', (0,0,1440), (0,0,1516))
-    if name=='aleksei':
+    if name in ('aleksei','maria'):
         bone('Pack','Chest',(0,-76,1230),(0,-76,1390))
     bone('Head', 'Neck', (0,0,1516), (0,0,1752))
     bone('Jaw', 'Head', (0,12,1574), (0,85,1520))
@@ -1363,6 +1564,8 @@ def build(key):
     legs()
     sleeves()
     torso()
+    if name in STAFF:
+        staff_details()
     face()
     hairstyle()
     print('CAST', name, ntri(), 'triangles')

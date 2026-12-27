@@ -2,30 +2,38 @@ import { villageDoors } from './villagePlan.js'
 import { cityDoors } from './cityPlan.js'
 export const buildings = [...villageDoors, ...cityDoors]
 export const addresses = Object.fromEntries(buildings.map((d) => [d.id, d]))
-export const rooms = Object.fromEntries(buildings.map((d) => [d.id, cityDoors.includes(d) ? 'tomsk' : 'village']))
+export const rooms = Object.fromEntries(
+  buildings.map((d) => [d.id, cityDoors.includes(d) ? 'tomsk' : 'village']),
+)
 export const hosts = {
-  shop: 'ivan',
+  old: 'sergey',
+  bunker: 'elena',
+  shop: 'galina',
   bakery: 'ivan',
-  farm: 'nina',
+  farm: 'matvei',
   greenhouse: 'nina',
   school: 'olga',
-  cafeVillage: 'pavel',
-  clinic: 'sveta',
+  cafeVillage: 'inna',
+  clinic: 'viktor',
   workshop: 'yuri',
   clock: 'boris',
-  post: 'anya',
+  post: 'polina',
   energy: 'sveta',
-  pharmacy: 'maria',
-  cafe: 'pavel',
-  cityMarket: 'anya',
-  cathedral: 'boris',
-  artisan: 'yuri',
-  cityPost: 'pavel',
-  florist: 'nina',
-  bookshop: 'olga',
-  cityPharmacy: 'sveta',
-  theater: 'maria',
-  cityHotel: 'anya',
+  pharmacy: 'lydia',
+  museum: 'tatyana',
+  library: 'artem',
+  cafe: 'timur',
+  cityMarket: 'oleg',
+  cathedral: 'kirill',
+  artisan: 'roman',
+  cityPost: 'irina',
+  florist: 'alina',
+  bookshop: 'lev',
+  cityPharmacy: 'dina',
+  theater: 'vera',
+  cityHotel: 'maksim',
+  archive: 'larisa',
+  university: 'denis',
 }
 export const hostFor = (id) => addresses[id]?.npc || hosts[id]
 export const busLocations = {
@@ -48,6 +56,12 @@ export const venueArt = {
 // Each host asks the player to listen for a real object in this room.
 // Keep nouns in dictionary form so the cue, word card and prop share one ID.
 export const listening = {
+  old: 'книга',
+  bunker: 'счётчик',
+  museum: 'посуда',
+  library: 'свиток',
+  archive: 'каталог',
+  university: 'тетрадь',
   yuriHouse: 'тиски',
   pavelHouse: 'билет',
   olgaHouse: 'палитра',

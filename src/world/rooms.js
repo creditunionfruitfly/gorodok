@@ -543,7 +543,6 @@ export function createRoom(T, group, door) {
     select('подушка', x, 0.732, 0.45, 1.257, 0.251, 0.516, x, 2.798)
   }
   station()
-  barrier(-1.7, -1.15, 0.54, 0.47)
   select('человек', -1.7, 0.93, -1.15, 0.55, 1.8, 0.5, -1.7, 0.23, 'host')
   if (['shop', 'market', 'post', 'pharmacy', 'cafe', 'bakery', 'florist', 'bookshop', 'hotel'].includes(kind))
     register(1.22, -0.998, 2.476)

@@ -1,0 +1,50 @@
+{
+  "bottle": {
+    "ru": "У остано́вки в снегу́ буты́лка. Помо́жете убра́ть?",
+    "en": "There’s a bottle in the snow by the bus stop. Can you help clean up?",
+    "audioBank": "staff_asides",
+    "clipKey": "bottle"
+  },
+  "shop": {
+    "ru": "Ива́н сейча́с у вхо́да в магази́н. Скажи́те, что вы от меня́.",
+    "en": "Ivan’s outside the shop entrance. Tell him I sent you.",
+    "audioBank": "staff_asides",
+    "clipKey": "shop"
+  },
+  "kettle": {
+    "ru": "Завари́те до́ма чай, согре́йтесь. Прия́тного чаепи́тия!",
+    "en": "Brew some tea at home and warm up. Enjoy it!",
+    "audioBank": "staff_asides",
+    "clipKey": "kettle"
+  },
+  "mail": {
+    "ru": "Я отпра́вила вам письмо́. Прове́рьте до́ма по́чту.",
+    "en": "I sent you a message. Check your mail at home.",
+    "audioBank": "staff_asides",
+    "clipKey": "mail"
+  },
+  "shore": {
+    "ru": "Посмотри́ на лёд у са́мого бе́рега. Заме́тил что-нибу́дь?",
+    "en": "Look at the ice right along the shore. Notice anything?",
+    "audioBank": "staff_asides",
+    "clipKey": "shore"
+  },
+  "meeting": {
+    "ru": "Я гото́ва, Лёша. Что бы ни реши́ли на собра́нии, я ря́дом.",
+    "en": "I’m ready, Lyosha. Whatever they decide at the hearing, I’m here with you.",
+    "audioBank": "staff_asides",
+    "clipKey": "meeting"
+  },
+  "pump": {
+    "ru": "Ты пока́ почини́ скаме́йку, а я соберу́ насо́с для маке́та.",
+    "en": "You fix the bench while I put together a pump for the model.",
+    "audioBank": "staff_asides",
+    "clipKey": "pump"
+  },
+  "greenhouse": {
+    "ru": "Заходи́ в тепли́цу! Ви́дишь, как укро́п вы́тянулся?",
+    "en": "Come into the greenhouse! See how tall the dill has grown?",
+    "audioBank": "staff_asides",
+    "clipKey": "greenhouse"
+  }
+}

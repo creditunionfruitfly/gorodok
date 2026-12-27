@@ -1,0 +1,586 @@
+{
+  "galina": {
+    "name": {
+      "ru": "Гали́на",
+      "en": "Galina"
+    },
+    "role": {
+      "ru": "Продаве́ц",
+      "en": "Grocer"
+    },
+    "hello": {
+      "ru": "Здра́вствуйте! Вам хле́ба? Его́ то́лько что привезли́.",
+      "en": "Hello! Would you like some bread? It just came in.",
+      "audioBank": "staff_0",
+      "clipKey": "galina_hello"
+    },
+    "again": {
+      "ru": "А вот и вы! Я́блоки сего́дня осо́бенно сла́дкие.",
+      "en": "There you are! The apples are especially sweet today.",
+      "audioBank": "staff_0",
+      "clipKey": "galina_again"
+    },
+    "tip": {
+      "ru": "Ви́дите весы́? На них я взве́шиваю о́вощи.",
+      "en": "See the scales? I use them to weigh vegetables.",
+      "audioBank": "staff_0",
+      "clipKey": "galina_tip"
+    }
+  },
+  "matvei": {
+    "name": {
+      "ru": "Матве́й",
+      "en": "Matvei"
+    },
+    "role": {
+      "ru": "Фе́рмер",
+      "en": "Dairy farmer"
+    },
+    "hello": {
+      "ru": "Добро́ пожа́ловать на фе́рму! Чу́вствуете, как па́хнет се́ном?",
+      "en": "Welcome to the farm! Can you smell the hay?",
+      "audioBank": "staff_0",
+      "clipKey": "matvei_hello"
+    },
+    "again": {
+      "ru": "Сно́ва к нам? У нас тут сыр созрева́ет.",
+      "en": "Back again? We’ve got cheese aging in here.",
+      "audioBank": "staff_0",
+      "clipKey": "matvei_again"
+    },
+    "tip": {
+      "ru": "На одну́ голо́вку сы́ра ухо́дит мно́го молока́.",
+      "en": "It takes a lot of milk to make one wheel of cheese.",
+      "audioBank": "staff_0",
+      "clipKey": "matvei_tip"
+    }
+  },
+  "inna": {
+    "name": {
+      "ru": "И́нна",
+      "en": "Inna"
+    },
+    "role": {
+      "ru": "Официа́нтка",
+      "en": "Café server"
+    },
+    "hello": {
+      "ru": "Заходи́те, гре́йтесь! Вам чай и́ли ко́фе?",
+      "en": "Come in and warm up! Tea or coffee?",
+      "audioBank": "staff_0",
+      "clipKey": "inna_hello"
+    },
+    "again": {
+      "ru": "Ра́да вас ви́деть! Сего́дня у нас блины́.",
+      "en": "Good to see you! We’re serving pancakes today.",
+      "audioBank": "staff_0",
+      "clipKey": "inna_again"
+    },
+    "tip": {
+      "ru": "В самова́ре у нас кипято́к. А чай зава́риваем в ма́леньком ча́йнике.",
+      "en": "We keep boiling water in the samovar. We brew tea in a little teapot.",
+      "audioBank": "staff_0",
+      "clipKey": "inna_tip"
+    }
+  },
+  "viktor": {
+    "name": {
+      "ru": "Ви́ктор",
+      "en": "Viktor"
+    },
+    "role": {
+      "ru": "Врач",
+      "en": "Doctor"
+    },
+    "hello": {
+      "ru": "Здра́вствуйте. Я Ви́ктор, участко́вый врач.",
+      "en": "Hello. I’m Viktor, the local doctor.",
+      "audioBank": "staff_0",
+      "clipKey": "viktor_hello"
+    },
+    "again": {
+      "ru": "А, знако́мое лицо́! Как у вас дела́?",
+      "en": "Ah, a familiar face! How are you doing?",
+      "audioBank": "staff_0",
+      "clipKey": "viktor_again"
+    },
+    "tip": {
+      "ru": "Я говорю́ «термо́метр», а мой внук говори́т «гра́дусник». Э́то одно́ и то же.",
+      "en": "I say “termometr” and my grandson says “gradusnik.” Both mean thermometer.",
+      "audioBank": "staff_0",
+      "clipKey": "viktor_tip"
+    }
+  },
+  "polina": {
+    "name": {
+      "ru": "Поли́на",
+      "en": "Polina"
+    },
+    "role": {
+      "ru": "Сотру́дница по́чты",
+      "en": "Postal clerk"
+    },
+    "hello": {
+      "ru": "До́брый день! Вы за посы́лкой и́ли за ма́рками?",
+      "en": "Hello! Are you here for a parcel or stamps?",
+      "audioBank": "staff_0",
+      "clipKey": "polina_hello"
+    },
+    "again": {
+      "ru": "Погляди́те, каки́е откры́тки нам присла́ли из То́мска!",
+      "en": "Look at the postcards they sent us from Tomsk!",
+      "audioBank": "staff_0",
+      "clipKey": "polina_again"
+    },
+    "tip": {
+      "ru": "Ма́рку на конве́рт я накле́иваю спра́ва вверху́.",
+      "en": "I put the stamp in the upper right corner of the envelope.",
+      "audioBank": "staff_0",
+      "clipKey": "polina_tip"
+    }
+  },
+  "lydia": {
+    "name": {
+      "ru": "Ли́дия",
+      "en": "Lydia"
+    },
+    "role": {
+      "ru": "Фармаце́вт",
+      "en": "Pharmacist"
+    },
+    "hello": {
+      "ru": "Проходи́те! Я Ли́дия. Рабо́таю в э́той апте́ке.",
+      "en": "Come in! I’m Lydia. I work at this pharmacy.",
+      "audioBank": "staff_0",
+      "clipKey": "lydia_hello"
+    },
+    "again": {
+      "ru": "Мы с ва́ми уже́ встреча́лись. Запо́мнила ваш го́лос.",
+      "en": "We’ve met before. I remember your voice.",
+      "audioBank": "staff_0",
+      "clipKey": "lydia_again"
+    },
+    "tip": {
+      "ru": "Реце́пт на лека́рство выпи́сывает врач. А на ку́хне реце́пт подска́жет, как испе́чь пиро́г.",
+      "en": "At the pharmacy, a “retsept” is a doctor’s prescription. In the kitchen it’s a recipe for baking a pie.",
+      "audioBank": "staff_0",
+      "clipKey": "lydia_tip"
+    }
+  },
+  "timur": {
+    "name": {
+      "ru": "Тиму́р",
+      "en": "Timur"
+    },
+    "role": {
+      "ru": "Бари́ста",
+      "en": "Barista"
+    },
+    "hello": {
+      "ru": "Здра́вствуйте! У окна́ есть свобо́дный сто́лик.",
+      "en": "Hello! There’s a free table by the window.",
+      "audioBank": "staff_0",
+      "clipKey": "timur_hello"
+    },
+    "again": {
+      "ru": "О, вы верну́лись! На э́тот раз сове́тую суп.",
+      "en": "Oh, you’re back! This time I recommend the soup.",
+      "audioBank": "staff_0",
+      "clipKey": "timur_again"
+    },
+    "tip": {
+      "ru": "У нас к ча́ю ча́сто про́сят пря́ник. Я люблю́ медо́вые.",
+      "en": "People often ask for gingerbread with their tea. I like the honey ones.",
+      "audioBank": "staff_0",
+      "clipKey": "timur_tip"
+    }
+  },
+  "oleg": {
+    "name": {
+      "ru": "Оле́г",
+      "en": "Oleg"
+    },
+    "role": {
+      "ru": "Продаве́ц на ры́нке",
+      "en": "Market trader"
+    },
+    "hello": {
+      "ru": "Подходи́те! Я́блоки, гру́ши, капу́ста!",
+      "en": "Step right up! Apples, pears, cabbage!",
+      "audioBank": "staff_0",
+      "clipKey": "oleg_hello"
+    },
+    "again": {
+      "ru": "Узнаю́ вас! Как вам наш ры́нок?",
+      "en": "I recognize you! How do you like our market?",
+      "audioBank": "staff_0",
+      "clipKey": "oleg_again"
+    },
+    "tip": {
+      "ru": "На це́ннике напи́сано, ско́лько сто́ит килогра́мм.",
+      "en": "The label shows the price per kilogram.",
+      "audioBank": "staff_0",
+      "clipKey": "oleg_tip"
+    }
+  },
+  "kirill": {
+    "name": {
+      "ru": "Кири́лл",
+      "en": "Kirill"
+    },
+    "role": {
+      "ru": "Смотри́тель собо́ра",
+      "en": "Cathedral caretaker"
+    },
+    "hello": {
+      "ru": "До́брый день. В собо́ре дава́йте говори́ть поти́ше.",
+      "en": "Good afternoon. Let’s keep our voices down in the cathedral.",
+      "audioBank": "staff_0",
+      "clipKey": "kirill_hello"
+    },
+    "again": {
+      "ru": "Рад сно́ва вас ви́деть. Вы заме́тили цветно́е окно́?",
+      "en": "Good to see you again. Did you notice the colored window?",
+      "audioBank": "staff_0",
+      "clipKey": "kirill_again"
+    },
+    "tip": {
+      "ru": "Э́то витра́ж. На со́лнце от него́ по по́лу бегу́т цветны́е пя́тна.",
+      "en": "It’s a stained glass window. In the sun it casts moving patches of color across the floor.",
+      "audioBank": "staff_0",
+      "clipKey": "kirill_tip"
+    }
+  },
+  "roman": {
+    "name": {
+      "ru": "Рома́н",
+      "en": "Roman"
+    },
+    "role": {
+      "ru": "Ре́зчик по де́реву",
+      "en": "Woodcarver"
+    },
+    "hello": {
+      "ru": "Заходи́те в мастерску́ю! Осторо́жно, тут стру́жки.",
+      "en": "Come into the workshop! Mind the wood shavings.",
+      "audioBank": "staff_0",
+      "clipKey": "roman_hello"
+    },
+    "again": {
+      "ru": "А я как раз за но́вую матрёшку взя́лся.",
+      "en": "I’ve just started on a new nesting doll.",
+      "audioBank": "staff_0",
+      "clipKey": "roman_again"
+    },
+    "tip": {
+      "ru": "Э́та резна́я ра́мка вокру́г окна́ называ́ется нали́чником.",
+      "en": "This carved frame around the window is called a “nalichnik.”",
+      "audioBank": "staff_0",
+      "clipKey": "roman_tip"
+    }
+  },
+  "irina": {
+    "name": {
+      "ru": "Ири́на",
+      "en": "Irina"
+    },
+    "role": {
+      "ru": "Опера́тор почта́мта",
+      "en": "Main post office clerk"
+    },
+    "hello": {
+      "ru": "Здра́вствуйте! Куда́ отправля́ем письмо́?",
+      "en": "Hello! Where are we sending the letter?",
+      "audioBank": "staff_1",
+      "clipKey": "irina_hello"
+    },
+    "again": {
+      "ru": "А вот и мой люби́мый посети́тель! Как вам Томск?",
+      "en": "Here’s my favorite visitor! How do you like Tomsk?",
+      "audioBank": "staff_1",
+      "clipKey": "irina_again"
+    },
+    "tip": {
+      "ru": "В строке́ «кому́» укажи́те и́мя получа́теля.",
+      "en": "Write the recipient’s name on the line marked “To.”",
+      "audioBank": "staff_1",
+      "clipKey": "irina_tip"
+    },
+    "walk": {
+      "ru": "Е́сли ви́дите собо́р, зна́чит, почта́мт уже́ бли́зко.",
+      "en": "If you can see the cathedral, the main post office is close by.",
+      "audioBank": "staff_1",
+      "clipKey": "irina_walk"
+    }
+  },
+  "alina": {
+    "name": {
+      "ru": "Али́на",
+      "en": "Alina"
+    },
+    "role": {
+      "ru": "Флори́ст",
+      "en": "Florist"
+    },
+    "hello": {
+      "ru": "Здра́вствуйте! Как вам э́ти тюльпа́ны?",
+      "en": "Hello! How do you like these tulips?",
+      "audioBank": "staff_1",
+      "clipKey": "alina_hello"
+    },
+    "again": {
+      "ru": "Вы как раз во́время. Я собира́ю буке́т.",
+      "en": "You’re just in time. I’m putting a bouquet together.",
+      "audioBank": "staff_1",
+      "clipKey": "alina_again"
+    },
+    "tip": {
+      "ru": "Для высо́ких роз я беру́ ва́зу с у́зким го́рлышком.",
+      "en": "For long-stemmed roses, I use a vase with a narrow neck.",
+      "audioBank": "staff_1",
+      "clipKey": "alina_tip"
+    },
+    "walk": {
+      "ru": "Мне нра́вится гуля́ть по на́бережной. Там па́хнет реко́й.",
+      "en": "I like walking along the embankment. You can smell the river there.",
+      "audioBank": "staff_1",
+      "clipKey": "alina_walk"
+    }
+  },
+  "lev": {
+    "name": {
+      "ru": "Лев",
+      "en": "Lev"
+    },
+    "role": {
+      "ru": "Книготорго́вец",
+      "en": "Bookseller"
+    },
+    "hello": {
+      "ru": "Заходи́те! Каки́е кни́ги вы лю́бите?",
+      "en": "Come in! What kind of books do you like?",
+      "audioBank": "staff_1",
+      "clipKey": "lev_hello"
+    },
+    "again": {
+      "ru": "Вы опя́ть у нас! Прия́тно ви́деть чита́теля.",
+      "en": "You’re back! Always good to see a reader.",
+      "audioBank": "staff_1",
+      "clipKey": "lev_again"
+    },
+    "tip": {
+      "ru": "Вме́сто закла́дки я иногда́ испо́льзую ста́рый биле́т на авто́бус.",
+      "en": "Sometimes I use an old bus ticket as a bookmark.",
+      "audioBank": "staff_1",
+      "clipKey": "lev_tip"
+    },
+    "walk": {
+      "ru": "Люблю́ чита́ть на скаме́йке. Лишь бы ве́тер не листа́л за меня́ страни́цы!",
+      "en": "I love reading on a bench. As long as the wind doesn’t turn the pages for me!",
+      "audioBank": "staff_1",
+      "clipKey": "lev_walk"
+    }
+  },
+  "dina": {
+    "name": {
+      "ru": "Ди́на",
+      "en": "Dina"
+    },
+    "role": {
+      "ru": "Фармаце́вт",
+      "en": "Pharmacist"
+    },
+    "hello": {
+      "ru": "До́брый день! Я Ди́на. Чем могу́ помо́чь?",
+      "en": "Hello! I’m Dina. How can I help?",
+      "audioBank": "staff_1",
+      "clipKey": "dina_hello"
+    },
+    "again": {
+      "ru": "Здра́вствуйте ещё раз! Согре́лись с доро́ги?",
+      "en": "Hello again! Have you warmed up after your trip?",
+      "audioBank": "staff_1",
+      "clipKey": "dina_again"
+    },
+    "tip": {
+      "ru": "Я собира́ю апте́чку в доро́гу. Вот бинт, вот пла́стырь.",
+      "en": "I’m putting a travel first aid kit together. Here’s a bandage and some adhesive tape.",
+      "audioBank": "staff_1",
+      "clipKey": "dina_tip"
+    }
+  },
+  "vera": {
+    "name": {
+      "ru": "Ве́ра",
+      "en": "Vera"
+    },
+    "role": {
+      "ru": "Билетёр",
+      "en": "Theatre usher"
+    },
+    "hello": {
+      "ru": "Добро́ пожа́ловать в теа́тр! Вы у нас впервы́е?",
+      "en": "Welcome to the theatre! Is this your first time here?",
+      "audioBank": "staff_1",
+      "clipKey": "vera_hello"
+    },
+    "again": {
+      "ru": "Как я ра́да! Ещё оди́н постоя́нный зри́тель.",
+      "en": "How lovely! Another regular in the audience.",
+      "audioBank": "staff_1",
+      "clipKey": "vera_again"
+    },
+    "tip": {
+      "ru": "За́навес скрыва́ет сце́ну. А за сце́ной уже́ ждут актёры.",
+      "en": "The curtain hides the stage. Behind it the actors are already waiting.",
+      "audioBank": "staff_1",
+      "clipKey": "vera_tip"
+    }
+  },
+  "maksim": {
+    "name": {
+      "ru": "Макси́м",
+      "en": "Maksim"
+    },
+    "role": {
+      "ru": "Администра́тор гости́ницы",
+      "en": "Hotel manager"
+    },
+    "hello": {
+      "ru": "Добро́ пожа́ловать в гости́ницу «Сиби́рь»!",
+      "en": "Welcome to the Siberia Hotel!",
+      "audioBank": "staff_1",
+      "clipKey": "maksim_hello"
+    },
+    "again": {
+      "ru": "Вы уже́ нашли́ доро́гу к на́бережной?",
+      "en": "Have you found your way to the riverfront yet?",
+      "audioBank": "staff_1",
+      "clipKey": "maksim_again"
+    },
+    "tip": {
+      "ru": "Ко́мнату в гости́нице мы называ́ем но́мером.",
+      "en": "We call a hotel room a “nomer.”",
+      "audioBank": "staff_1",
+      "clipKey": "maksim_tip"
+    },
+    "walk": {
+      "ru": "Удо́бнее всего́ встре́титься у теа́тра. Гости́ница совсе́м ря́дом.",
+      "en": "The easiest place to meet is by the theatre. The hotel is right next door.",
+      "audioBank": "staff_1",
+      "clipKey": "maksim_walk"
+    }
+  },
+  "tatyana": {
+    "name": {
+      "ru": "Татья́на",
+      "en": "Tatyana"
+    },
+    "role": {
+      "ru": "Экскурсово́д",
+      "en": "Museum guide"
+    },
+    "hello": {
+      "ru": "Здра́вствуйте! Хоти́те уви́деть весь посёлок сра́зу?",
+      "en": "Hello! Would you like to see the whole village at once?",
+      "audioBank": "staff_1",
+      "clipKey": "tatyana_hello"
+    },
+    "again": {
+      "ru": "Вы сно́ва у маке́та! Я и сама́ могу́ часа́ми его́ разгля́дывать.",
+      "en": "Back at the model! I could spend hours looking at it myself.",
+      "audioBank": "staff_1",
+      "clipKey": "tatyana_again"
+    },
+    "tip": {
+      "ru": "Маке́т — э́то уме́ньшенная ко́пия. Присмотри́тесь к кры́шам домо́в.",
+      "en": "A model is a small-scale copy. Look closely at the rooftops.",
+      "audioBank": "staff_1",
+      "clipKey": "tatyana_tip"
+    }
+  },
+  "artem": {
+    "name": {
+      "ru": "Артём",
+      "en": "Artem"
+    },
+    "role": {
+      "ru": "Помо́щник библиоте́каря",
+      "en": "Library assistant"
+    },
+    "hello": {
+      "ru": "Ти́ше, пожа́луйста. Я разбира́ю ста́рые бума́ги.",
+      "en": "Quiet, please. I’m sorting through some old papers.",
+      "audioBank": "staff_1",
+      "clipKey": "artem_hello"
+    },
+    "again": {
+      "ru": "Опя́ть за кни́гами? Вот э́то я понима́ю!",
+      "en": "Back for more books? That’s the spirit!",
+      "audioBank": "staff_1",
+      "clipKey": "artem_again"
+    },
+    "tip": {
+      "ru": "На корешке́ кни́ги обы́чно ви́дно фами́лию а́втора.",
+      "en": "You can usually see the author’s last name on the spine of a book.",
+      "audioBank": "staff_1",
+      "clipKey": "artem_tip"
+    }
+  },
+  "larisa": {
+    "name": {
+      "ru": "Лари́са",
+      "en": "Larisa"
+    },
+    "role": {
+      "ru": "Архиви́ст",
+      "en": "Archivist"
+    },
+    "hello": {
+      "ru": "До́брый день. В чита́льном за́ле рабо́таем с докуме́нтами.",
+      "en": "Hello. We work with documents in the reading room.",
+      "audioBank": "staff_1",
+      "clipKey": "larisa_hello"
+    },
+    "again": {
+      "ru": "Опя́ть и́щете что-то интере́сное?",
+      "en": "Looking for something interesting again?",
+      "audioBank": "staff_1",
+      "clipKey": "larisa_again"
+    },
+    "tip": {
+      "ru": "Ка́ждой па́пке мы присва́иваем но́мер. Так её ле́гче найти́.",
+      "en": "We give each folder a number. That makes it easier to find.",
+      "audioBank": "staff_1",
+      "clipKey": "larisa_tip"
+    }
+  },
+  "denis": {
+    "name": {
+      "ru": "Дени́с",
+      "en": "Denis"
+    },
+    "role": {
+      "ru": "Лабора́нт",
+      "en": "Lab technician"
+    },
+    "hello": {
+      "ru": "Приве́т! Я Дени́с. Пока́жешь, что тебя́ интересу́ет?",
+      "en": "Hi! I’m Denis. Can you show me what you’re interested in?",
+      "audioBank": "staff_1",
+      "clipKey": "denis_hello"
+    },
+    "again": {
+      "ru": "О, ты сно́ва зде́сь! Как тебе́ на́ша лаборато́рия?",
+      "en": "Hey, you’re back! How do you like our lab?",
+      "audioBank": "staff_1",
+      "clipKey": "denis_again"
+    },
+    "tip": {
+      "ru": "Ви́дишь э́тот прибо́р со стре́лкой? Он пока́зывает давле́ние.",
+      "en": "See that gauge with a needle? It shows the pressure.",
+      "audioBank": "staff_1",
+      "clipKey": "denis_tip"
+    }
+  }
+}
