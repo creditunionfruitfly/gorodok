@@ -1,0 +1,20 @@
+{
+  "hello": {
+    "ru": "В тепли́це взошёл укро́п. Поле́й его́, пожа́луйста.",
+    "en": "The dill has sprouted in the greenhouse. Please water it.",
+    "audioBank": "npc_nina",
+    "clipKey": "hello"
+  },
+  "snow": {
+    "ru": "Снег лу́чше не ута́птывать. Под ним спят ко́рни.",
+    "en": "Leave the snow loose. The roots are sleeping under it.",
+    "audioBank": "npc_nina",
+    "clipKey": "snow"
+  },
+  "night": {
+    "ru": "К ве́черу расса́ду пора́ заноси́ть в дом.",
+    "en": "Time to bring the seedlings inside for the evening.",
+    "audioBank": "npc_nina",
+    "clipKey": "night"
+  }
+}

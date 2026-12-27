@@ -1,0 +1,174 @@
+{
+  "hello": {
+    "ru": "У о́зера тепле́е. Пойдём вме́сте?",
+    "en": "It’s warmer by the lake. Shall we walk together?",
+    "audioBank": "npc_maria",
+    "clipKey": "hello"
+  },
+  "q1_0": {
+    "line": {
+      "ru": "Здра́вствуйте! Вы из То́мска? Я Мари́я, ме́стный эко́лог.",
+      "en": "Hello! Are you from Tomsk? I’m Maria, the local ecologist.",
+      "audioBank": "npc_maria",
+      "clipKey": "q1_0"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "Приве́т, я Алексе́й.",
+          "en": "Hi, I’m Aleksei.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q1_0a0"
+        },
+        "reply": {
+          "ru": "О́чень прия́тно! Ви́дите э́ту буты́лку в снегу́? Ве́тром принесло́.",
+          "en": "Nice to meet you! See that bottle in the snow? The wind brought it here.",
+          "audioBank": "npc_maria",
+          "clipKey": "q1_0r0"
+        },
+        "flag": "q1_0_0"
+      },
+      {
+        "text": {
+          "ru": "Чем я могу́ помо́чь?",
+          "en": "How can I help?",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q1_0a1"
+        },
+        "reply": {
+          "ru": "Спаси́бо! Начнём с му́сора у остано́вки. По́сле зайди́те к Ива́ну.",
+          "en": "Thanks! Let’s start with the litter by the bus stop. Then go see Ivan.",
+          "audioBank": "npc_maria",
+          "clipKey": "q1_0r1"
+        },
+        "flag": "q1_0_1"
+      }
+    ]
+  },
+  "q2_1": {
+    "line": {
+      "ru": "У нас на креще́ние здесь де́лали про́рубь. А тепе́рь и руби́ть не на́до.",
+      "en": "We used to cut a hole here for Epiphany. Now we don’t even have to.",
+      "audioBank": "npc_maria",
+      "clipKey": "q2_1"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "Как давно́ э́то та́к?",
+          "en": "How long has it been like this?",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q2_1a0"
+        },
+        "reply": {
+          "ru": "Три зимы́. У О́льги в библиоте́ке есть ста́рая ка́рта.",
+          "en": "Three winters. Olga has an old map in the library.",
+          "audioBank": "npc_maria",
+          "clipKey": "q2_1r0"
+        },
+        "flag": "q2_1_0"
+      },
+      {
+        "text": {
+          "ru": "Дава́й заме́рим температу́ру.",
+          "en": "Let’s measure the temperature.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q2_1a1"
+        },
+        "reply": {
+          "ru": "Плюс во́семь! Запиши́. Сравни́м с ка́ртой у О́льги.",
+          "en": "Eight degrees above zero! Write it down. We’ll compare it with Olga’s map.",
+          "audioBank": "npc_maria",
+          "clipKey": "q2_1r1"
+        },
+        "flag": "q2_1_1",
+        "gate": {
+          "practiced": 1
+        }
+      }
+    ]
+  },
+  "q4_2": {
+    "line": {
+      "ru": "На собра́нии нам даю́т три мину́ты. Как пока́жем, что есть друго́й путь?",
+      "en": "We have three minutes at the hearing. How do we show there’s another way?",
+      "audioBank": "npc_maria",
+      "clipKey": "q4_2"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "Сде́лаю презента́цию.",
+          "en": "I’ll make slides.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q4_2a0"
+        },
+        "reply": {
+          "ru": "А я принесу́ маке́т. Пусть уви́дят, куда́ идёт тепло́.",
+          "en": "I’ll bring the model. Let them see where the heat goes.",
+          "audioBank": "npc_maria",
+          "clipKey": "q4_2r0"
+        },
+        "flag": "q4_2_0"
+      },
+      {
+        "text": {
+          "ru": "Вы́ложим заме́ры в сеть.",
+          "en": "Let’s post the readings online.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q4_2a1"
+        },
+        "reply": {
+          "ru": "Ты уже́ гото́в поста́вить своё и́мя? Тогда́ я поста́влю своё ря́дом.",
+          "en": "Ready to sign your name again? Then I’ll put mine beside it.",
+          "audioBank": "npc_maria",
+          "clipKey": "q4_2r1"
+        },
+        "flag": "q4_2_1",
+        "gate": {
+          "practiced": 2
+        }
+      }
+    ]
+  },
+  "q7_2": {
+    "line": {
+      "ru": "Пришёл авто́бус на Томск. Твой биле́т ещё де́йствует. Ты уе́дешь?",
+      "en": "The bus to Tomsk is here. Your ticket’s still good. Are you leaving?",
+      "audioBank": "npc_maria",
+      "clipKey": "q7_2"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "Нет. Я до́ма.",
+          "en": "No. I’m home.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q7_2a0"
+        },
+        "reply": {
+          "ru": "Тогда́ за́втра в во́семь на о́зере. И возьми́ две кру́жки.",
+          "en": "Then tomorrow at eight by the lake. Bring two mugs.",
+          "audioBank": "npc_maria",
+          "clipKey": "q7_2r0"
+        },
+        "flag": "q7_2_0"
+      },
+      {
+        "text": {
+          "ru": "Ве́чером верну́сь с отцо́м Серге́я.",
+          "en": "I’ll be back tonight with Sergey’s father.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q7_2a1"
+        },
+        "reply": {
+          "ru": "Я скажу́ Серёже. Мы все бу́дем жда́ть вас на остано́вке.",
+          "en": "I’ll tell Seryozha. We’ll all be waiting at the bus stop.",
+          "audioBank": "npc_maria",
+          "clipKey": "q7_2r1"
+        },
+        "flag": "q7_2_1"
+      }
+    ]
+  }
+}

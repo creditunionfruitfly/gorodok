@@ -1,0 +1,48 @@
+{
+  "hello": {
+    "ru": "За ка́ждой кни́гой стои́т челове́к. Да́же за спра́вочником.",
+    "en": "There’s a person behind every book. Even a directory.",
+    "audioBank": "npc_olga",
+    "clipKey": "hello"
+  },
+  "q2_2": {
+    "line": {
+      "ru": "Вот пла́ны посёлка. Удиви́тельно, что ты второ́й, кто их спра́шивает.",
+      "en": "Here are the village plans. Funny, you’re the second person to ask.",
+      "audioBank": "npc_olga",
+      "clipKey": "q2_2"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "А кто был пе́рвым?",
+          "en": "Who was first?",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q2_2a0"
+        },
+        "reply": {
+          "ru": "Еле́на. Забыла́ в кни́ге запи́ску. Бери́, мо́жет, встре́тишь её.",
+          "en": "Elena. She left a note in a book. Take it, you might run into her.",
+          "audioBank": "npc_olga",
+          "clipKey": "q2_2r0"
+        },
+        "flag": "q2_2_0"
+      },
+      {
+        "text": {
+          "ru": "Покажи́те трубу́ на ка́рте.",
+          "en": "Show me the pipe on the map.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q2_2a1"
+        },
+        "reply": {
+          "ru": "Э́то ста́рый теплопрово́д. Еле́на обвела́ его́ кра́сным.",
+          "en": "That’s an old heating main. Elena circled it in red.",
+          "audioBank": "npc_olga",
+          "clipKey": "q2_2r1"
+        },
+        "flag": "q2_2_1"
+      }
+    ]
+  }
+}

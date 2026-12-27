@@ -1,0 +1,20 @@
+# Городок · Credits
+
+## Story and art
+
+The original Городок project supplied the seven-chapter story, portraits, location illustrations and screen recording that guided this adaptation. The title illustration was generated for this edition. The village textures, Blender characters, rigs, animation clips and Three.js props were created procedurally for the game.
+
+## Sound
+
+OpenAI Sound generated the original instrumental score, ambience, foley and twelve character voices. Nikolai’s archival dialogue is presented as a written transcript. Piper’s **Irina medium** voice (`ru_RU`) reads the individual Russian words and case examples. The game distributes rendered clips. The [Irina model card](https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/irina/medium/MODEL_CARD) lists the training dataset license as unknown.
+
+## Runtime dependencies
+
+| Component | License and notices |
+| --- | --- |
+| Three.js 0.170.0 | [MIT](public/licenses/three.txt) |
+| Howler.js 2.2.4 | [MIT](public/licenses/howler.txt) |
+| Lucide 0.475.0 | [ISC, including attribution to Feather](public/licenses/lucide.txt) |
+| Draco geometry decoder | [Apache 2.0](public/draco/LICENSE.txt) · [Notice](public/draco/NOTICE.txt) |
+| Lora, via Fontsource | [SIL Open Font License 1.1](public/licenses/lora.txt) |
+| Manrope, via Fontsource | [SIL Open Font License 1.1](public/licenses/manrope.txt) |

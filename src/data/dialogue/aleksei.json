@@ -1,0 +1,89 @@
+{
+  "hello": {
+    "ru": "Я ду́мал, что прие́хал на неде́лю.",
+    "en": "I thought I’d come for a week.",
+    "audioBank": "npc_aleksei",
+    "clipKey": "hello"
+  },
+  "q1_1": {
+    "line": {
+      "ru": "Гото́во! Тепе́рь к Ива́ну в ла́вку.",
+      "en": "Done! Now to Ivan’s shop.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "q1_1"
+    },
+    "choices": []
+  },
+  "q2_0": {
+    "line": {
+      "ru": "На льду́ полоса́ откры́той воды́. Она́ тя́нется от са́мого ле́са.",
+      "en": "There’s a ribbon of open water in the ice. It runs all the way from the forest.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "q2_0"
+    },
+    "choices": []
+  },
+  "q2_3": {
+    "line": {
+      "ru": "На маке́те труба́ уходи́т под ста́рый дом. На но́вой ка́рте её нет.",
+      "en": "On the model, the pipe runs under the old house. On the new map it’s gone.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "q2_3"
+    },
+    "choices": []
+  },
+  "q3_0": {
+    "line": {
+      "ru": "Снег вокру́г лю́ка раста́ял. На ру́чке — кра́сная ни́тка от варе́жки.",
+      "en": "The snow has melted around the hatch. A red thread from a mitten hangs on the handle.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "q3_0"
+    },
+    "choices": []
+  },
+  "q3_1": {
+    "line": {
+      "ru": "На столе́ фо́то. Еле́на и мужчи́на с бородо́й. На оборо́те напи́сано «Верну́сь к у́жину».",
+      "en": "A photo on the desk. Elena and a bearded man. Written on the back are the words “Back by supper.”",
+      "audioBank": "npc_aleksei",
+      "clipKey": "q3_1"
+    },
+    "choices": []
+  },
+  "q4_1": {
+    "line": {
+      "ru": "Пока́ я чини́л скаме́йку, Ю́рий собра́л насо́с для на́шего маке́та.",
+      "en": "While I was fixing the bench, Yuri put together a pump for our model.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "q4_1"
+    },
+    "choices": []
+  },
+  "q5_2": {
+    "line": {
+      "ru": "Под па́пками ключ и кассе́та. «Серёже. Прослу́шать в лаборато́рии».",
+      "en": "A key and a cassette under the folders. “For Seryozha. Play in the lab.”",
+      "audioBank": "npc_aleksei",
+      "clipKey": "q5_2"
+    },
+    "choices": []
+  },
+  "q6_0": {
+    "line": {
+      "ru": "Догово́р на забо́р воды́ без ограни́чений. Под ним две по́дписи. Та же фи́рма. Тот же чино́вник.",
+      "en": "A contract for unlimited water extraction. Two signatures. The same company. The same official.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "q6_0"
+    },
+    "choices": []
+  },
+  "q7_0": {
+    "line": {
+      "ru": "Я назва́л имена́ и показа́л о́ба отчёта. Из пе́рвого ря́да встал Ива́н. «А тепе́рь проголосу́ем».",
+      "en": "I named names and showed both reports. Ivan stood up in the front row. “Now let’s vote.”",
+      "audioBank": "npc_aleksei",
+      "clipKey": "q7_0"
+    },
+    "choices": []
+  }
+}

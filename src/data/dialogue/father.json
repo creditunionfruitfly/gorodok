@@ -1,0 +1,40 @@
+{
+  "hello": {
+    "ru": "Серёжа, э́то мой го́лос. Наде́юсь, ты узна́л меня́.",
+    "en": "Seryozha, it’s my voice. I hope you recognized me."
+  },
+  "q6_1": {
+    "line": {
+      "ru": "Сын, я испы́тывал за́мкнутый ко́нтур. Они́ откры́ли кла́пан но́чью, а ава́рию списа́ли на меня́.",
+      "en": "Son, I tested a closed loop. They opened the valve at night and pinned the accident on me."
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "Слу́шать да́льше.",
+          "en": "Keep listening.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q6_1a0"
+        },
+        "reply": {
+          "ru": "Я уезжа́ю с оригина́лами. Ле́на зна́ет, где меня́ иска́ть.",
+          "en": "I’m leaving with the originals. Lena knows where to find me."
+        },
+        "flag": "q6_1_0"
+      },
+      {
+        "text": {
+          "ru": "Перемота́ть в коне́ц.",
+          "en": "Wind to the end.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q6_1a1"
+        },
+        "reply": {
+          "ru": "Серёжа, прости́, что не попроща́лся. Я хочу́, что́бы ты жил споко́йно.",
+          "en": "Seryozha, forgive me for leaving without saying goodbye. I wanted you to live in peace."
+        },
+        "flag": "q6_1_1"
+      }
+    ]
+  }
+}

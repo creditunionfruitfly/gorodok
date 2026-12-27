@@ -1,0 +1,24 @@
+{
+  "name": "gorodok",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "test": "node --test tests/*.test.js",
+    "preview": "vite preview",
+    "smoke": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/lora": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "howler": "2.2.4",
+    "lucide": "^0.475.0",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "vite": "6.4.3"
+  }
+}

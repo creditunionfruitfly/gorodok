@@ -1,0 +1,910 @@
+{
+  "aleksei": [
+    {
+      "clipKey": "ch0",
+      "window": [
+        0,
+        7.4
+      ],
+      "ru": "Я уе́хал из То́мска по́сле сканда́ла в фи́рме. Здесь о нём никто́ не зна́ет. Наве́рное.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "ch1",
+      "window": [
+        7.4,
+        14.2
+      ],
+      "ru": "Мари́я позвала́ меня́ на о́зеро. Впервы́е за ме́сяц я не взял с собо́й ноутбу́к.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "ch2",
+      "window": [
+        14.2,
+        21.6
+      ],
+      "ru": "У кали́тки слы́шно, как под сне́гом гуди́т вода́. Кто-то неда́вно расчи́стил тропи́нку.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "ch3",
+      "window": [
+        21.6,
+        28.7
+      ],
+      "ru": "За́втра объя́вят о строи́тельстве це́нтра ИИ. На чертеже́ я узна́л знако́мую трубу́.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "ch4",
+      "window": [
+        28.7,
+        36.2
+      ],
+      "ru": "У́тром исче́зли все фа́йлы кампа́нии. На двери́ клу́ба распоряже́ние отмени́ть собра́ние.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "ch5",
+      "window": [
+        36.2,
+        44
+      ],
+      "ru": "Я поверну́л ключ. Под ле́сом откры́лась сове́тская лаборато́рия. Ма́ша взяла́ меня́ за ру́ку.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "ch6",
+      "window": [
+        44,
+        51.5
+      ],
+      "ru": "На пло́щади собра́лся весь городо́к. В То́мске я тогда́ промолча́л. Сего́дня скажу́ всё.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "hello",
+      "window": [
+        51.5,
+        55.2
+      ],
+      "ru": "Я ду́мал, что прие́хал на неде́лю.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q1_1",
+      "window": [
+        55.2,
+        58.9
+      ],
+      "ru": "Гото́во! Тепе́рь к Ива́ну в ла́вку.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q2_0",
+      "window": [
+        58.9,
+        64.6
+      ],
+      "ru": "На льду́ полоса́ откры́той воды́. Она́ тя́нется от са́мого ле́са.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q2_3",
+      "window": [
+        64.6,
+        70.6
+      ],
+      "ru": "На маке́те труба́ уходи́т под ста́рый дом. На но́вой ка́рте её нет.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q3_0",
+      "window": [
+        70.6,
+        76.7
+      ],
+      "ru": "Снег вокру́г лю́ка раста́ял. На ру́чке — кра́сная ни́тка от варе́жки.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q3_1",
+      "window": [
+        76.7,
+        84.2
+      ],
+      "ru": "На столе́ фо́то. Еле́на и мужчи́на с бородо́й. На оборо́те напи́сано «Верну́сь к у́жину».",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q4_1",
+      "window": [
+        84.2,
+        90
+      ],
+      "ru": "Пока́ я чини́л скаме́йку, Ю́рий собра́л насо́с для на́шего маке́та.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q5_2",
+      "window": [
+        90,
+        96.1
+      ],
+      "ru": "Под па́пками ключ и кассе́та. «Серёже. Прослу́шать в лаборато́рии».",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q6_0",
+      "window": [
+        96.1,
+        104.2
+      ],
+      "ru": "Догово́р на забо́р воды́ без ограни́чений. Под ним две по́дписи. Та же фи́рма. Тот же чино́вник.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q7_0",
+      "window": [
+        104.2,
+        112.3
+      ],
+      "ru": "Я назва́л имена́ и показа́л о́ба отчёта. Из пе́рвого ря́да встал Ива́н. «А тепе́рь проголосу́ем».",
+      "delivery": "26, quietly thoughtful and earnest"
+    }
+  ],
+  "maria": [
+    {
+      "clipKey": "hello",
+      "window": [
+        0,
+        3.6
+      ],
+      "ru": "У о́зера тепле́е. Пойдём вме́сте?",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q1_0",
+      "window": [
+        3.6,
+        8.9
+      ],
+      "ru": "Здра́вствуйте! Вы из То́мска? Я Мари́я, ме́стный эко́лог.",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q1_0r0",
+      "window": [
+        8.9,
+        14.7
+      ],
+      "ru": "О́чень прия́тно! Ви́дите э́ту буты́лку в снегу́? Ве́тром принесло́.",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q1_0r1",
+      "window": [
+        14.7,
+        20.6
+      ],
+      "ru": "Спаси́бо! Начнём с му́сора у остано́вки. По́сле зайди́те к Ива́ну.",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q2_1",
+      "window": [
+        20.6,
+        27
+      ],
+      "ru": "У нас на креще́ние здесь де́лали про́рубь. А тепе́рь и руби́ть не на́до.",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q2_1r0",
+      "window": [
+        27,
+        32.1
+      ],
+      "ru": "Три зимы́. У О́льги в библиоте́ке есть ста́рая ка́рта.",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q2_1r1",
+      "window": [
+        32.1,
+        36.9
+      ],
+      "ru": "Плюс во́семь! Запиши́. Сравни́м с ка́ртой у О́льги.",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q4_2",
+      "window": [
+        36.9,
+        43.4
+      ],
+      "ru": "На собра́нии нам даю́т три мину́ты. Как пока́жем, что есть друго́й путь?",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q4_2r0",
+      "window": [
+        43.4,
+        48.5
+      ],
+      "ru": "А я принесу́ маке́т. Пусть уви́дят, куда́ идёт тепло́.",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q4_2r1",
+      "window": [
+        48.5,
+        54.5
+      ],
+      "ru": "Ты уже́ гото́в поста́вить своё и́мя? Тогда́ я поста́влю своё ря́дом.",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q7_2",
+      "window": [
+        54.5,
+        60.5
+      ],
+      "ru": "Пришёл авто́бус на Томск. Твой биле́т ещё де́йствует. Ты уе́дешь?",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q7_2r0",
+      "window": [
+        60.5,
+        65.8
+      ],
+      "ru": "Тогда́ за́втра в во́семь на о́зере. И возьми́ две кру́жки.",
+      "delivery": "26, warm and curious, unhurried"
+    },
+    {
+      "clipKey": "q7_2r1",
+      "window": [
+        65.8,
+        71.1
+      ],
+      "ru": "Я скажу́ Серёже. Мы все бу́дем жда́ть вас на остано́вке.",
+      "delivery": "26, warm and curious, unhurried"
+    }
+  ],
+  "aleksei2": [
+    {
+      "clipKey": "q1_0a0",
+      "window": [
+        0,
+        2.7
+      ],
+      "ru": "Приве́т, я Алексе́й.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q1_0a1",
+      "window": [
+        2.7,
+        5.4
+      ],
+      "ru": "Чем я могу́ помо́чь?",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q2_1a0",
+      "window": [
+        5.4,
+        8.1
+      ],
+      "ru": "Как давно́ э́то та́к?",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q2_1a1",
+      "window": [
+        8.1,
+        11.4
+      ],
+      "ru": "Дава́й заме́рим температу́ру.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q4_2a0",
+      "window": [
+        11.4,
+        14.2
+      ],
+      "ru": "Сде́лаю презента́цию.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q4_2a1",
+      "window": [
+        14.2,
+        17.2
+      ],
+      "ru": "Вы́ложим заме́ры в сеть.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q7_2a0",
+      "window": [
+        17.2,
+        19.6
+      ],
+      "ru": "Нет. Я до́ма.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q7_2a1",
+      "window": [
+        19.6,
+        23.3
+      ],
+      "ru": "Ве́чером верну́сь с отцо́м Серге́я.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q1_2a0",
+      "window": [
+        23.3,
+        25.7
+      ],
+      "ru": "Кто там живёт?",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q1_2a1",
+      "window": [
+        25.7,
+        28.4
+      ],
+      "ru": "Я ви́дел там следы́.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q2_2a0",
+      "window": [
+        28.4,
+        31
+      ],
+      "ru": "А кто был пе́рвым?",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q2_2a1",
+      "window": [
+        31,
+        34.1
+      ],
+      "ru": "Покажи́те трубу́ на ка́рте.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q3_2a0",
+      "window": [
+        34.1,
+        36.9
+      ],
+      "ru": "Я нашёл фо́то Еле́ны.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q3_2a1",
+      "window": [
+        36.9,
+        40.7
+      ],
+      "ru": "Я то́же потеря́л рабо́ту из-за лжи.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q5_1a0",
+      "window": [
+        40.7,
+        43.2
+      ],
+      "ru": "Чья э́то по́дпись?",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q5_1a1",
+      "window": [
+        43.2,
+        45.6
+      ],
+      "ru": "Где оригина́л?",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q6_2a0",
+      "window": [
+        45.6,
+        48
+      ],
+      "ru": "Он ждёт тебя́.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q6_2a1",
+      "window": [
+        48,
+        50.8
+      ],
+      "ru": "Ты вы́ступишь с на́ми?",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q6_1a0",
+      "window": [
+        50.8,
+        53.3
+      ],
+      "ru": "Слу́шать да́льше.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q6_1a1",
+      "window": [
+        53.3,
+        56.1
+      ],
+      "ru": "Перемота́ть в коне́ц.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q4_0a0",
+      "window": [
+        56.1,
+        59.2
+      ],
+      "ru": "А е́сли ота́пливать дома́?",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q4_0a1",
+      "window": [
+        59.2,
+        61.9
+      ],
+      "ru": "Подключи́м тепли́цы!",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q7_1a0",
+      "window": [
+        61.9,
+        64.4
+      ],
+      "ru": "Снача́ла в шко́лу.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q7_1a1",
+      "window": [
+        64.4,
+        67.1
+      ],
+      "ru": "В шко́лу и тепли́цу.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q5_0a0",
+      "window": [
+        67.1,
+        69.5
+      ],
+      "ru": "Есть ко́пия?",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q5_0a1",
+      "window": [
+        69.5,
+        72.3
+      ],
+      "ru": "Я помогу́ с ремо́нтом.",
+      "delivery": "26, quietly thoughtful and earnest"
+    }
+  ],
+  "pavel": [
+    {
+      "clipKey": "hello",
+      "window": [
+        0,
+        4.4
+      ],
+      "ru": "До То́мска два часа́. А вы ещё оста́нетесь?",
+      "delivery": "55, patient, dry humour"
+    },
+    {
+      "clipKey": "snow",
+      "window": [
+        4.4,
+        8.5
+      ],
+      "ru": "Снег идёт, но доро́гу уже́ расчи́стили.",
+      "delivery": "55, patient, dry humour"
+    },
+    {
+      "clipKey": "night",
+      "window": [
+        8.5,
+        12.9
+      ],
+      "ru": "После́дний авто́бус ушёл. До утра́ отдохну́.",
+      "delivery": "55, patient, dry humour"
+    }
+  ],
+  "ivan": [
+    {
+      "clipKey": "hello",
+      "window": [
+        0,
+        3.8
+      ],
+      "ru": "Хлеб ещё тёплый. Отломи́ горбу́шку!",
+      "delivery": "32, bright and informal"
+    },
+    {
+      "clipKey": "q1_2",
+      "window": [
+        3.8,
+        10.3
+      ],
+      "ru": "Ты но́венький? Вот ключ от ко́мнаты. А к до́му у ле́са по но́чам не ходи́.",
+      "delivery": "32, bright and informal"
+    },
+    {
+      "clipKey": "q1_2r0",
+      "window": [
+        10.3,
+        14.7
+      ],
+      "ru": "Никто́. То́лько в о́кнах ка́ждый ве́чер свет.",
+      "delivery": "32, bright and informal"
+    },
+    {
+      "clipKey": "q1_2r1",
+      "window": [
+        14.7,
+        19.4
+      ],
+      "ru": "Ты то́же? Мари́я нашла́ у воро́т мо́крые варе́жки.",
+      "delivery": "32, bright and informal"
+    }
+  ],
+  "olga": [
+    {
+      "clipKey": "hello",
+      "window": [
+        0,
+        5.4
+      ],
+      "ru": "За ка́ждой кни́гой стои́т челове́к. Да́же за спра́вочником.",
+      "delivery": "67, soft and measured"
+    },
+    {
+      "clipKey": "q2_2",
+      "window": [
+        5.4,
+        11.7
+      ],
+      "ru": "Вот пла́ны посёлка. Удиви́тельно, что ты второ́й, кто их спра́шивает.",
+      "delivery": "67, soft and measured"
+    },
+    {
+      "clipKey": "q2_2r0",
+      "window": [
+        11.7,
+        17.4
+      ],
+      "ru": "Еле́на. Забыла́ в кни́ге запи́ску. Бери́, мо́жет, встре́тишь её.",
+      "delivery": "67, soft and measured"
+    },
+    {
+      "clipKey": "q2_2r1",
+      "window": [
+        17.4,
+        22.5
+      ],
+      "ru": "Э́то ста́рый теплопрово́д. Еле́на обвела́ его́ кра́сным.",
+      "delivery": "67, soft and measured"
+    }
+  ],
+  "sergey": [
+    {
+      "clipKey": "hello",
+      "window": [
+        0,
+        3.6
+      ],
+      "ru": "Ти́ше. Слы́шишь, как лёд трещи́т?",
+      "delivery": "43, guarded, low voice"
+    },
+    {
+      "clipKey": "q3_2",
+      "window": [
+        3.6,
+        10.1
+      ],
+      "ru": "Ты что здесь де́лаешь? Э́то дом моего́ отца́. Я уже́ два го́да живу́ оди́н.",
+      "delivery": "43, guarded, low voice"
+    },
+    {
+      "clipKey": "q3_2r0",
+      "window": [
+        10.1,
+        16
+      ],
+      "ru": "Мы хоте́ли пожени́ться. Она́ пошла́ иска́ть архи́в отца́ и исче́зла.",
+      "delivery": "43, guarded, low voice"
+    },
+    {
+      "clipKey": "q3_2r1",
+      "window": [
+        16,
+        23.3
+      ],
+      "ru": "Зна́ю. Чита́л про Томск. Я был фи́зиком. Когда́ пропа́ли оте́ц и Ле́на, я всё бро́сил.",
+      "delivery": "43, guarded, low voice"
+    },
+    {
+      "clipKey": "q5_1",
+      "window": [
+        23.3,
+        30.6
+      ],
+      "ru": "Смотри́. Подпи́санный отчёт и моя́ ко́пия. В отчёте расхо́д воды́ в де́сять раз ни́же.",
+      "delivery": "43, guarded, low voice"
+    },
+    {
+      "clipKey": "q5_1r0",
+      "window": [
+        30.6,
+        36
+      ],
+      "ru": "Замести́теля главы́. А печа́ть компа́нии, где ты рабо́тал.",
+      "delivery": "43, guarded, low voice"
+    },
+    {
+      "clipKey": "q5_1r1",
+      "window": [
+        36,
+        41.6
+      ],
+      "ru": "В подва́ле библиоте́ки. Ле́на оста́вила там ключ от бу́нкера.",
+      "delivery": "43, guarded, low voice"
+    }
+  ],
+  "elena": [
+    {
+      "clipKey": "hello",
+      "window": [
+        0,
+        5.1
+      ],
+      "ru": "Вода́ всё по́мнит. Бери́ про́бы в одно́ и то же вре́мя.",
+      "delivery": "39, clear and assured"
+    },
+    {
+      "clipKey": "q6_2",
+      "window": [
+        5.1,
+        13.2
+      ],
+      "ru": "Я верну́лась с подли́нниками. Два го́да мы с Никола́ем собира́ли доказа́тельства. Серёжа здесь?",
+      "delivery": "39, clear and assured"
+    },
+    {
+      "clipKey": "q6_2r0",
+      "window": [
+        13.2,
+        18.8
+      ],
+      "ru": "Я ка́ждый день писа́ла ему́ письмо́. Ни одного́ не отпра́вила.",
+      "delivery": "39, clear and assured"
+    },
+    {
+      "clipKey": "q6_2r1",
+      "window": [
+        18.8,
+        24
+      ],
+      "ru": "Да. И пусть пе́рвым говори́т Серёжа. Э́то его́ исто́рия.",
+      "delivery": "39, clear and assured"
+    }
+  ],
+  "nina": [
+    {
+      "clipKey": "hello",
+      "window": [
+        0,
+        4.8
+      ],
+      "ru": "В тепли́це взошёл укро́п. Поле́й его́, пожа́луйста.",
+      "delivery": "72, kind and wry"
+    },
+    {
+      "clipKey": "snow",
+      "window": [
+        4.8,
+        9.6
+      ],
+      "ru": "Снег лу́чше не ута́птывать. Под ним спят ко́рни.",
+      "delivery": "72, kind and wry"
+    },
+    {
+      "clipKey": "night",
+      "window": [
+        9.6,
+        13.7
+      ],
+      "ru": "К ве́черу расса́ду пора́ заноси́ть в дом.",
+      "delivery": "72, kind and wry"
+    }
+  ],
+  "anya": [
+    {
+      "clipKey": "hello",
+      "window": [
+        0,
+        3.9
+      ],
+      "ru": "Попро́буй брусни́ку. Ки́слая, пра́вда?",
+      "delivery": "23, lively and quick"
+    },
+    {
+      "clipKey": "snow",
+      "window": [
+        3.9,
+        9
+      ],
+      "ru": "Сне́гом прила́вок засы́пало. Бери́ я́годы, пока́ ви́дно!",
+      "delivery": "23, lively and quick"
+    },
+    {
+      "clipKey": "night",
+      "window": [
+        9,
+        13.5
+      ],
+      "ru": "На сего́дня всё. За́втра с утра́ привезу́ мёд.",
+      "delivery": "23, lively and quick"
+    }
+  ],
+  "boris": [
+    {
+      "clipKey": "hello",
+      "window": [
+        0,
+        4.8
+      ],
+      "ru": "Ба́шенные часы́ спеша́т на мину́ту. Авто́бус то́же.",
+      "delivery": "59, reserved with a chuckle"
+    },
+    {
+      "clipKey": "snow",
+      "window": [
+        4.8,
+        10.1
+      ],
+      "ru": "Снежи́нки оседа́ют на стре́лках. Придётся лезть наве́рх.",
+      "delivery": "59, reserved with a chuckle"
+    },
+    {
+      "clipKey": "night",
+      "window": [
+        10.1,
+        14.6
+      ],
+      "ru": "Слы́шишь бой часо́в? Зна́чит, всё в поря́дке.",
+      "delivery": "59, reserved with a chuckle"
+    }
+  ],
+  "sveta": [
+    {
+      "clipKey": "hello",
+      "window": [
+        0,
+        5.4
+      ],
+      "ru": "У нас в це́хе жа́рко да́же в моро́з. Э́х, сюда́ бы тепли́цу!",
+      "delivery": "34, precise and practical"
+    },
+    {
+      "clipKey": "q4_0",
+      "window": [
+        5.4,
+        11.7
+      ],
+      "ru": "Се́рверы выделя́ют тепло́. По пла́ну мы бу́дем сбра́сывать его́ в о́зеро.",
+      "delivery": "34, precise and practical"
+    },
+    {
+      "clipKey": "q4_0r0",
+      "window": [
+        11.7,
+        16.7
+      ],
+      "ru": "Нужны́ насо́сы. Зато́ коте́льная сожжёт ме́ньше угля́.",
+      "delivery": "34, precise and practical"
+    },
+    {
+      "clipKey": "q4_0r1",
+      "window": [
+        16.7,
+        21.4
+      ],
+      "ru": "Отли́чная мы́сль! У ма́стера есть ста́рый насо́с.",
+      "delivery": "34, precise and practical"
+    },
+    {
+      "clipKey": "q7_1",
+      "window": [
+        21.4,
+        29.6
+      ],
+      "ru": "Догово́р расто́ргнут. У це́нтра бу́дет за́мкнутый ко́нтур и ве́тровая эне́ргия. Куда́ подаём тепло́?",
+      "delivery": "34, precise and practical"
+    },
+    {
+      "clipKey": "q7_1r0",
+      "window": [
+        29.6,
+        34.7
+      ],
+      "ru": "Ребя́та уже́ рису́ют схе́му. Подключи́м и до́м у шко́лы.",
+      "delivery": "34, precise and practical"
+    },
+    {
+      "clipKey": "q7_1r1",
+      "window": [
+        34.7,
+        41
+      ],
+      "ru": "Эконо́мии хва́тит на о́ба зда́ния! А Ни́на обеща́ла вы́растить клубни́ку.",
+      "delivery": "34, precise and practical"
+    }
+  ],
+  "yuri": [
+    {
+      "clipKey": "hello",
+      "window": [
+        0,
+        4.7
+      ],
+      "ru": "Е́сли вещь мо́жно почини́ть, я за неё возьму́сь.",
+      "delivery": "48, jovial and direct"
+    },
+    {
+      "clipKey": "q5_0",
+      "window": [
+        4.7,
+        11.3
+      ],
+      "ru": "Кто́-то перере́зал ка́бель. А у́тром из упра́вы звони́ли. Веле́ли не чини́ть.",
+      "delivery": "48, jovial and direct"
+    },
+    {
+      "clipKey": "q5_0r0",
+      "window": [
+        11.3,
+        16.1
+      ],
+      "ru": "У Серге́я. Он никому́ не доверя́ет. И пра́вильно.",
+      "delivery": "48, jovial and direct"
+    },
+    {
+      "clipKey": "q5_0r1",
+      "window": [
+        16.1,
+        21.6
+      ],
+      "ru": "Бери́ фона́рик. Под щитко́м чья́-то печа́ть. Покажи́ Серге́ю.",
+      "delivery": "48, jovial and direct"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "hello": {
+    "ru": "Е́сли вещь мо́жно почини́ть, я за неё возьму́сь.",
+    "en": "If a thing can be fixed, I’ll take it on.",
+    "audioBank": "npc_yuri",
+    "clipKey": "hello"
+  },
+  "q5_0": {
+    "line": {
+      "ru": "Кто́-то перере́зал ка́бель. А у́тром из упра́вы звони́ли. Веле́ли не чини́ть.",
+      "en": "Someone cut the cable. The council called this morning and told me to leave it.",
+      "audioBank": "npc_yuri",
+      "clipKey": "q5_0"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "Есть ко́пия?",
+          "en": "Is there a copy?",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q5_0a0"
+        },
+        "reply": {
+          "ru": "У Серге́я. Он никому́ не доверя́ет. И пра́вильно.",
+          "en": "Sergey has it. He doesn’t trust anyone. Rightly so.",
+          "audioBank": "npc_yuri",
+          "clipKey": "q5_0r0"
+        },
+        "flag": "q5_0_0"
+      },
+      {
+        "text": {
+          "ru": "Я помогу́ с ремо́нтом.",
+          "en": "I’ll help with repairs.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q5_0a1"
+        },
+        "reply": {
+          "ru": "Бери́ фона́рик. Под щитко́м чья́-то печа́ть. Покажи́ Серге́ю.",
+          "en": "Take a torch. There’s a seal under the panel. Show Sergey.",
+          "audioBank": "npc_yuri",
+          "clipKey": "q5_0r1"
+        },
+        "flag": "q5_0_1"
+      }
+    ]
+  }
+}

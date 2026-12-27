@@ -1,0 +1,20 @@
+{
+  "hello": {
+    "ru": "Попро́буй брусни́ку. Ки́слая, пра́вда?",
+    "en": "Try a lingonberry. Tart, isn’t it?",
+    "audioBank": "npc_anya",
+    "clipKey": "hello"
+  },
+  "snow": {
+    "ru": "Сне́гом прила́вок засы́пало. Бери́ я́годы, пока́ ви́дно!",
+    "en": "Snow’s covering my stall. Get the berries while you can see them!",
+    "audioBank": "npc_anya",
+    "clipKey": "snow"
+  },
+  "night": {
+    "ru": "На сего́дня всё. За́втра с утра́ привезу́ мёд.",
+    "en": "That’s it for today. I’ll bring honey in the morning.",
+    "audioBank": "npc_anya",
+    "clipKey": "night"
+  }
+}

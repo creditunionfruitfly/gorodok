@@ -1,0 +1,6 @@
+Draco glTF geometry decoder
+Copyright The Draco Authors.
+https://github.com/google/draco
+
+Distributed unmodified from the Three.js glTF decoder bundle.
+Licensed under the Apache License, Version 2.0. See LICENSE.txt.

@@ -1,0 +1,92 @@
+{
+  "hello": {
+    "ru": "У нас в це́хе жа́рко да́же в моро́з. Э́х, сюда́ бы тепли́цу!",
+    "en": "Our plant is warm even on freezing days. We could use a greenhouse here!",
+    "audioBank": "npc_sveta",
+    "clipKey": "hello"
+  },
+  "q4_0": {
+    "line": {
+      "ru": "Се́рверы выделя́ют тепло́. По пла́ну мы бу́дем сбра́сывать его́ в о́зеро.",
+      "en": "Servers produce heat. The plan is to dump it into the lake.",
+      "audioBank": "npc_sveta",
+      "clipKey": "q4_0"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "А е́сли ота́пливать дома́?",
+          "en": "Could we heat homes?",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q4_0a0"
+        },
+        "reply": {
+          "ru": "Нужны́ насо́сы. Зато́ коте́льная сожжёт ме́ньше угля́.",
+          "en": "We’d need pumps. The boiler house would burn less coal.",
+          "audioBank": "npc_sveta",
+          "clipKey": "q4_0r0"
+        },
+        "flag": "q4_0_0"
+      },
+      {
+        "text": {
+          "ru": "Подключи́м тепли́цы!",
+          "en": "Let’s connect the greenhouses!",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q4_0a1"
+        },
+        "reply": {
+          "ru": "Отли́чная мы́сль! У ма́стера есть ста́рый насо́с.",
+          "en": "Great idea! The repairman has an old pump.",
+          "audioBank": "npc_sveta",
+          "clipKey": "q4_0r1"
+        },
+        "flag": "q4_0_1"
+      }
+    ]
+  },
+  "q7_1": {
+    "line": {
+      "ru": "Догово́р расто́ргнут. У це́нтра бу́дет за́мкнутый ко́нтур и ве́тровая эне́ргия. Куда́ подаём тепло́?",
+      "en": "The contract is canceled. The center will use a closed loop and wind power. Where should the heat go?",
+      "audioBank": "npc_sveta",
+      "clipKey": "q7_1"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "Снача́ла в шко́лу.",
+          "en": "To the school first.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q7_1a0"
+        },
+        "reply": {
+          "ru": "Ребя́та уже́ рису́ют схе́му. Подключи́м и до́м у шко́лы.",
+          "en": "The kids are already drawing the plans. We’ll connect the house by the school too.",
+          "audioBank": "npc_sveta",
+          "clipKey": "q7_1r0"
+        },
+        "flag": "q7_1_0"
+      },
+      {
+        "text": {
+          "ru": "В шко́лу и тепли́цу.",
+          "en": "To the school and greenhouse.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q7_1a1"
+        },
+        "reply": {
+          "ru": "Эконо́мии хва́тит на о́ба зда́ния! А Ни́на обеща́ла вы́растить клубни́ку.",
+          "en": "The savings will cover both buildings! Nina promised to grow strawberries.",
+          "audioBank": "npc_sveta",
+          "clipKey": "q7_1r1"
+        },
+        "flag": "q7_1_1",
+        "gate": {
+          "practiced": 4,
+          "chores": 3
+        }
+      }
+    ]
+  }
+}

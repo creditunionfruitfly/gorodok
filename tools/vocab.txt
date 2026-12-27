@@ -1,0 +1,280 @@
+@ 1 station Приезд
+авто́бус:bus|остано́вка:bus stop|биле́т:ticket|ме́сто:place / seat|су́мка:bag
+води́тель:driver|пассажи́р:passenger|доро́га:road|маши́на:car|вокза́л:station building
+часы́:clock / watch|ба́шня:tower|знак:sign|ка́рта:map|городо́к:small town
+@ 1 lane Улица
+дом:house|у́лица:street|двор:yard|окно́:window|дверь:door
+кры́ша:roof|стена́:wall|забо́р:fence|воро́та:gate|крыльцо́:porch
+фона́рь:streetlamp|свет:light|снег:snow|след:footprint / track|дере́вня:village
+@ 1 market Площадь
+пло́щадь:square / plaza|ры́нок:market|магази́н:shop|вы́веска:shop sign|прила́вок:counter / stall
+хлеб:bread|молоко́:milk|я́блоко:apple|чай:tea|ко́фе:coffee
+де́ньги:money|рубль:ruble|цена́:price|продаве́ц:seller|покупа́тель:customer
+@ 1 park В парке
+парк:park|скаме́йка:bench|скамья́:long bench|доро́жка:path|пруд:pond
+клу́мба:flower bed|цвето́к:flower|трава́:grass|де́рево:tree|лист:leaf / sheet
+куст:bush|ко́рень:root|земля́:earth / soil|пти́ца:bird|соба́ка:dog
+@ 1 workshop Сортировка
+му́сор:litter / trash|у́рна:litter bin|конте́йнер:container|пла́стик:plastic|мета́лл:metal
+бума́га:paper|стекло́:glass|орга́ника:organic waste|буты́лка:bottle|ба́нка:jar / can
+газе́та:newspaper|огры́зок:apple core|паке́т:bag / packet|коро́бка:box|кры́шка:lid / cap
+@ 1 workshop Инструменты
+инструме́нт:tool|ле́йка:watering can|метла́:broom|ключ:key / wrench|щипцы́:tongs
+сачо́к:hand net|лопа́та:shovel|ведро́:bucket|тря́пка:rag|щётка:brush
+кра́ска:paint|граффи́ти:graffiti|водосто́к:drainpipe|решётка:grate|мастерска́я:workshop
+@ 1 lake У воды
+о́зеро:lake|вода́:water|бе́рег:shore|мост:bridge|ло́дка:boat
+при́стань:landing / pier|ры́ба:fish|у́тка:duck|лёд:ice|река́:river
+ка́мень:stone|песо́к:sand|волна́:wave|не́бо:sky|со́лнце:sun
+@ 1 forest Опушка
+лес:forest|опу́шка:forest edge|тропа́:trail|сосна́:pine tree|ель:spruce
+берёза:birch|ве́тка:branch|пень:tree stump|мох:moss|по́ле:field
+холм:hill|зверь:wild animal|бе́лка:squirrel|гриб:mushroom|я́года:berry
+@ 1 center Места
+центр:center|зда́ние:building|библиоте́ка:library|музе́й:museum|шко́ла:school
+по́чта:post office / mail|кафе́:café|апте́ка:pharmacy|больни́ца:hospital|ста́нция:station
+кни́га:book|стол:table|стул:chair|компью́тер:computer|телефо́н:phone
+@ 1 station Знакомство
+здра́вствуйте:hello (formal)|приве́т:hi|спаси́бо:thank you|пожа́луйста:please / you're welcome|пока́:bye / for now
+да:yes|нет:no|я:I|ты:you (informal)|вы:you (formal or plural)
+кто:who|что:what|где:where|здесь:here|там:there
+@ 2 station Новые друзья
+и́мя:name|фами́лия:surname|друг:friend (male)|подру́га:friend (female)|сосе́д:neighbor (male)
+сосе́дка:neighbor (female)|мужчи́на:man|же́нщина:woman|па́рень:young man|де́вушка:young woman
+ребёнок:child|де́ти:children|челове́к:person|лю́ди:people|гость:guest
+@ 2 lane Семья
+семья́:family|мать:mother|оте́ц:father|сын:son|дочь:daughter
+брат:brother|сестра́:sister|ба́бушка:grandmother|де́душка:grandfather|роди́тели:parents
+муж:husband|жена́:wife|внук:grandson|вну́чка:granddaughter|родны́е:relatives
+@ 2 park Помощь
+помо́чь:to help|принести́:to bring|взять:to take|дать:to give|найти́:to find
+подня́ть:to pick up|положи́ть:to put down|убра́ть:to tidy up|собра́ть:to gather|вы́бросить:to throw away
+поли́ть:to water|подмести́:to sweep|помы́ть:to wash|почини́ть:to fix|посади́ть:to plant / seat
+@ 2 market На прилавке
+карто́шка:potatoes|морко́вь:carrot|капу́ста:cabbage|лук:onion|чесно́к:garlic
+свёкла:beetroot|огуре́ц:cucumber|помидо́р:tomato|пе́рец:pepper|ты́ква:pumpkin
+гру́ша:pear|сли́ва:plum|мали́на:raspberry|ви́шня:cherry|клубни́ка:strawberry
+@ 2 market За чаем
+ча́шка:cup|стака́н:drinking glass|ча́йник:kettle|ло́жка:spoon|ви́лка:fork
+таре́лка:plate|нож:knife|кру́жка:mug|варе́нье:fruit preserves|мёд:honey
+са́хар:sugar|соль:salt|ма́сло:butter / oil|сыр:cheese|пиро́г:pie
+@ 2 workshop Материалы
+пла́стиковый:plastic (adjective)|металли́ческий:metallic|стекля́нный:made of glass|бума́жный:made of paper|деревя́нный:wooden
+желе́зный:iron (adjective)|карто́нный:cardboard (adjective)|жестяно́й:made of tin|ка́менный:made of stone|рези́новый:rubber (adjective)
+чи́стый:clean|гря́зный:dirty|пусто́й:empty|по́лный:full|сло́манный:broken
+@ 2 lake Цвет и размер
+си́ний:blue|голубо́й:light blue|зелёный:green|жёлтый:yellow|кра́сный:red
+ора́нжевый:orange (color)|бе́лый:white|чёрный:black|се́рый:gray|кори́чневый:brown
+большо́й:big|ма́ленький:small|дли́нный:long|коро́ткий:short|широ́кий:wide
+@ 2 forest По тропе
+идти́:to go on foot|ходи́ть:to walk regularly|бежа́ть:to run|гуля́ть:to take a walk|стоя́ть:to stand
+сиде́ть:to sit|лежа́ть:to be lying down|ждать:to wait|иска́ть:to look for|смотре́ть:to look / watch
+ви́деть:to see|слу́шать:to listen|слы́шать:to hear|дыша́ть:to breathe|отдыха́ть:to rest
+@ 2 center Разговор
+говори́ть:to speak|сказа́ть:to say|спроси́ть:to ask a question|отве́тить:to answer|рассказа́ть:to tell a story
+знать:to know|понима́ть:to understand|ду́мать:to think|хоте́ть:to want|мочь:can / to be able
+уме́ть:to know how|чита́ть:to read|писа́ть:to write|рабо́тать:to work|учи́ться:to study
+@ 2 park Вместе
+он:he|она́:she|оно́:it (neuter)|мы:we|они́:they
+мой:my|твой:your (informal)|наш:our|ваш:your (formal or plural)|свой:one's own
+како́й:which / what kind|чей:whose|как:how|когда́:when|вме́сте:together
+@ 3 lane Старый дом
+ста́рый:old|но́вый:new|дереве́нский:rural|забро́шенный:abandoned|тёмный:dark
+ко́мната:room|пол:floor surface|потоло́к:ceiling|ле́стница:stairs|эта́ж:floor / story
+черда́к:attic|подва́л:basement|замо́к:lock|ру́чка:handle / pen|звоно́к:doorbell / call
+@ 3 lane Кабинет
+кабине́т:study / office|по́лка:shelf|шкаф:cabinet|я́щик:drawer / crate|кре́сло:armchair
+ла́мпа:lamp|свеча́:candle|зе́ркало:mirror|што́ра:curtain|ковёр:rug
+фотогра́фия:photograph|ра́мка:frame|письмо́:letter|конве́рт:envelope|запи́ска:short note
+@ 3 center В библиотеке
+библиоте́карь:librarian|чита́тель:reader|архи́в:archive|катало́г:catalog|журна́л:magazine / log
+страни́ца:page|текст:text|сло́во:word|бу́ква:letter of the alphabet|строка́:line of text
+глава́:chapter|назва́ние:title|а́втор:author|обло́жка:cover of a book|закла́дка:bookmark
+@ 3 forest Сад
+сад:garden|огоро́д:vegetable garden|гря́дка:garden bed|тепли́ца:greenhouse|кали́тка:wicket gate
+коло́дец:well|ведёрко:small pail|сара́й:shed|дро́ва:firewood|поле́но:log
+я́блоня:apple tree|сире́нь:lilac|крапи́ва:nettle|сорня́к:weed|се́мя:seed
+@ 3 station Время
+вре́мя:time|час:hour|мину́та:minute|секу́нда:second|день:day
+у́тро:morning|по́лдень:noon|ве́чер:evening|ночь:night|по́лночь:midnight
+вчера́:yesterday|сего́дня:today|за́втра:tomorrow|сейча́с:now|пото́м:later
+@ 3 market Календарь
+календа́рь:calendar|неде́ля:week|ме́сяц:month|год:year|да́та:date
+понеде́льник:Monday|вто́рник:Tuesday|среда́:Wednesday|четве́рг:Thursday|пя́тница:Friday
+суббо́та:Saturday|воскресе́нье:Sunday|выходно́й:day off|пра́здник:holiday|расписа́ние:schedule
+@ 3 park Куда идти
+куда́:where to|отку́да:where from|сюда́:to here|туда́:to there|наза́д:back
+нале́во:to the left|напра́во:to the right|пря́мо:straight ahead|вперёд:forward|ря́дом:nearby
+далеко́:far away|бли́зко:close by|вверх:upward|вниз:downward|внутри́:inside
+@ 3 workshop Поиски
+откры́ть:to open|закры́ть:to close|прове́рить:to check|осмотре́ть:to inspect|заме́тить:to notice
+спря́тать:to hide something|доста́ть:to get out|передви́нуть:to move something over|убеди́ться:to make sure|зажи́гать:to light / ignite
+поверну́ть:to turn|потяну́ть:to pull|толкну́ть:to push|подойти́:to approach|верну́ться:to return
+@ 3 lake Погода
+пого́да:weather|моро́з:frost|снегопа́д:snowfall|мете́ль:blizzard|дождь:rain
+ве́тер:wind|тума́н:fog|о́блако:cloud|ту́ча:storm cloud|гроза́:thunderstorm
+хо́лодно:it's cold|тепло́:it's warm / warmth|сы́ро:it's damp|я́сно:clear|па́смурно:overcast
+@ 3 center Тайна
+та́йна:mystery|зага́дка:riddle|подска́зка:hint|ули́ка:clue / evidence|секре́т:secret
+дневни́к:diary|блокно́т:notebook|докуме́нт:document|печа́ть:seal / print|по́дпись:signature
+чертёж:technical drawing|схе́ма:diagram|план:plan|код:code|паро́ль:password
+@ 4 center Вычислительный центр
+да́нные:data|се́рвер:server|сто́йка:rack / stand|экра́н:screen|кла́виша:key on a keyboard
+клавиату́ра:keyboard|мышь:mouse|проце́ссор:processor|па́мять:memory|диск:disk
+сеть:network|ка́бель:cable|порт:port|да́тчик:sensor|ка́мера:camera / chamber
+@ 4 center Энергия
+эне́ргия:energy|электри́чество:electricity|ток:electric current|напряже́ние:voltage|мо́щность:power output
+счётчик:meter / counter|розе́тка:socket|выключа́тель:switch|про́вод:wire|батаре́я:battery / radiator
+генера́тор:generator|дви́гатель:motor|нагре́в:heating|охлажде́ние:cooling|вентиля́тор:fan
+@ 4 workshop Работа руками
+ма́стер:craftsperson|инжене́р:engineer|рабо́чий:worker|ремо́нт:repair|дета́ль:component
+молото́к:hammer|отвёртка:screwdriver|пила́:saw|га́йка:nut for a bolt|болт:bolt
+гвоздь:nail|доска́:board / plank|про́волока:wire for crafts|верёвка:rope|рукави́цы:mittens
+@ 4 lake Водяной контур
+труба́:pipe|кран:tap / crane|насо́с:pump|бак:tank|фи́льтр:filter
+ве́нтиль:shutoff valve|кла́пан:valve|шланг:hose|пото́к:flow|пар:steam
+давле́ние:pressure|температу́ра:temperature|гра́дус:degree|уро́вень:level|глубина́:depth
+@ 4 market Счёт
+ноль:zero|оди́н:one|два:two|три:three|четы́ре:four
+пять:five|шесть:six|семь:seven|во́семь:eight|де́вять:nine
+де́сять:ten|два́дцать:twenty|сто:one hundred|ты́сяча:one thousand|ско́лько:how many / how much
+@ 4 station Измерения
+метр:meter|киломе́тр:kilometer|литр:liter|килогра́мм:kilogram|ватт:watt
+ско́рость:speed|длина́:length|высота́:height|ширина́:width|вес:weight
+сто́лько:that much|бо́льше:more|ме́ньше:less|по́лностью:completely|по́ровну:equally
+@ 4 park Сравнение
+высо́кий:tall / high|ни́зкий:low / short|у́зкий:narrow|глубо́кий:deep|ме́лкий:shallow / fine
+тяжёлый:heavy|лёгкий:light / easy|сухо́й:dry|мо́крый:wet|вла́жный:moist
+горя́чий:hot|холо́дный:cold|тёплый:warm|прохла́дный:cool|прозра́чный:transparent
+@ 4 lane Управление
+включи́ть:to switch on|вы́ключить:to switch off|запусти́ть:to start up|останови́ть:to stop something|нажа́ть:to press
+настро́ить:to configure|подключи́ть:to connect|изме́рить:to measure|сравни́ть:to compare|записа́ть:to record
+показа́ть:to show|вы́брать:to choose|сохрани́ть:to save|прочита́ть:to read through|отпра́вить:to send
+@ 4 forest Откуда берётся энергия
+приро́да:nature|во́здух:air|то́пливо:fuel|у́голь:coal|нефть:oil / petroleum
+газ:gas|торф:peat|древеси́на:timber|исто́чник:source / spring|ресу́рс:resource
+со́лнечный:solar / sunny|ветряно́й:wind-powered|во́дный:water-related|теплово́й:thermal|ме́стный:local
+@ 4 workshop Порядок действий
+пе́рвый:first|второ́й:second|тре́тий:third|после́дний:last|сле́дующий:next
+снача́ла:first / initially|да́льше:further / next|зате́м:then|наконе́ц:finally|сно́ва:again
+уже́:already|ещё:still / more|ра́ньше:earlier|по́зже:later on|сра́зу:immediately
+@ 5 park Город в беде
+беда́:trouble|опа́сность:danger|ава́рия:accident / breakdown|пожа́р:fire|дым:smoke
+ого́нь:flame / fire|и́скра:spark|взрыв:explosion|шум:noise|крик:shout
+трево́га:alarm / anxiety|сигна́л:signal|сире́на:siren|предупрежде́ние:warning|по́мощь:help
+@ 5 workshop Поломка
+поло́мка:breakdown|сбой:glitch|оши́бка:error|уте́чка:leak|тре́щина:crack
+дыра́:hole|обры́в:break in a line|перегре́в:overheating|перебо́и:disruptions|за́пах:smell
+ржа́вчина:rust|оско́лок:shard|пыль:dust|грязь:dirt|пятно́:stain
+@ 5 lake Загрязнение
+отхо́ды:waste materials|сто́ки:wastewater|вы́брос:emission|загрязне́ние:pollution|яд:poison
+мазу́т:fuel oil|пе́на:foam|ка́пля:drop|лу́жа:puddle|тече́ние:current in water
+про́ба:sample|ана́лиз:analysis|соста́в:composition|ка́чество:quality|но́рма:acceptable limit
+@ 5 workshop Вторсырьё
+перерабо́тка:recycling / processing|сортиро́вка:sorting|сбор:collection|убо́рка:cleanup|очи́стка:purification
+карто́н:cardboard|макулату́ра:waste paper|желе́зо:iron|алюми́ний:aluminum|медь:copper
+обёртка:wrapper|салфе́тка:napkin|кожура́:peel|батаре́йка:small battery|компо́ст:compost
+@ 5 lane Разговоры соседей
+слух:rumor / hearing|но́вость:news item|пра́вда:truth|ложь:lie|спор:argument
+мне́ние:opinion|вопро́с:question|отве́т:answer|про́сьба:request|жа́лоба:complaint
+сомне́ние:doubt|подозре́ние:suspicion|обма́н:deception|вина́:blame / guilt|дове́рие:trust
+@ 5 market Обсуждение
+согласи́ться:to agree|отказа́ться:to refuse|спо́рить:to argue|объясни́ть:to explain|обсуди́ть:to discuss
+пове́рить:to believe|сомнева́ться:to doubt|вспо́мнить:to recall|забы́ть:to forget|призна́ться:to admit
+предложи́ть:to suggest|реши́ть:to decide|собра́ться:to gather together|договори́ться:to reach agreement|предупреди́ть:to warn
+@ 5 center Противостояние
+сопротивле́ние:resistance|проте́ст:protest|сабота́ж:sabotage|угро́за:threat|конфли́кт:conflict
+охра́на:security / protection|охра́нник:security guard|свиде́тель:witness|вино́вник:person responsible|наруше́ние:violation
+до́ступ:access|про́пуск:entry pass|вход:entrance|вы́ход:exit|прегра́да:barrier
+@ 5 forest Ночная смена
+тень:shadow|луна́:moon|звезда́:star|темнота́:darkness|тишина́:silence
+шо́рох:rustling sound|шаг:step|э́хо:echo|хруст:crunch|шёпот:whisper
+вдруг:suddenly|ти́хо:quietly|гро́мко:loudly|ме́дленно:slowly|осторо́жно:carefully
+@ 5 station Срочное сообщение
+связь:communication|ра́дио:radio|сообще́ние:message|но́мер:number|а́дрес:address
+по́езд:train|платфо́рма:platform|маршру́т:route|рейс:scheduled trip|тра́нспорт:transport
+сро́чно:urgently|бы́стро:quickly|ско́ро:soon|во́время:on time|по́здно:late
+@ 5 park Восстановление
+очи́стить:to clear / clean out|отмы́ть:to scrub clean|стере́ть:to rub off|замени́ть:to replace|испра́вить:to correct
+раздели́ть:to separate|отсортирова́ть:to sort out|сдать:to turn in|вы́нести:to take out|увезти́:to take away by vehicle
+защити́ть:to protect|спасти́:to rescue|восстанови́ть:to restore|сбере́чь:to conserve|предотврати́ть:to prevent
+@ 6 forest Под землёй
+бу́нкер:bunker|укры́тие:shelter|люк:hatch|тунне́ль:tunnel|коридо́р:corridor
+прохо́д:passage|ступе́нь:step of a staircase|фона́рик:flashlight|пеще́ра:cave|сталь:steel
+подзе́мный:underground|сове́тский:Soviet|секре́тный:secret (adjective)|за́пертый:locked|скры́тый:hidden
+@ 6 center Лаборатория
+лаборато́рия:laboratory|учёный:scientist|иссле́дователь:researcher|о́пыт:experiment / experience|иссле́дование:research
+прибо́р:instrument / device|обору́дование:equipment|образе́ц:specimen|прое́кт:project|ме́тод:method
+расчёт:calculation|испыта́ние:test / trial|отчёт:report|вы́вод:conclusion|откры́тие:discovery
+@ 6 workshop Свидетельства
+магнитофо́н:tape recorder|кассе́та:cassette|плёнка:film / tape|за́пись:recording / entry|го́лос:voice / vote
+сни́мок:photograph / snapshot|па́пка:folder|ко́пия:copy|подли́нник:original document|сви́ток:scroll
+спи́сок:list|факт:fact|доказа́тельство:proof|протоко́л:written record|сведе́ния:information / details
+@ 6 market Заговор
+за́говор:conspiracy|расследова́ние:investigation|исчезнове́ние:disappearance|поте́ря:loss|по́иск:search
+нача́льник:boss / chief|дире́ктор:director|компа́ния:company|власть:power / authority|прика́з:order / command
+вы́года:benefit / gain|при́быль:profit|уще́рб:damage|причи́на:cause|после́дствие:consequence
+@ 6 lane Возвращение
+встре́ча:meeting|разлу́ка:separation|воспомина́ние:recollection|де́тство:childhood|мо́лодость:youth
+любо́вь:love|дру́жба:friendship|наде́жда:hope|ра́дость:joy|го́ре:grief
+страх:fear|стыд:shame|оби́да:hurt feelings|проще́ние:forgiveness|облегче́ние:relief
+@ 6 lake Обещание
+люби́ть:to love|бере́чь:to look after|тоскова́ть:to long for|скуча́ть:to miss someone|боя́ться:to be afraid
+пережива́ть:to worry|наде́яться:to hope|по́мнить:to remember|жале́ть:to regret|прости́ть:to forgive
+обеща́ть:to promise|доверя́ть:to trust|потеря́ть:to lose|встре́тить:to meet|обня́ть:to hug
+@ 6 station Свидетели
+прие́хать:to arrive by transport|уе́хать:to leave by transport|уйти́:to leave on foot|прийти́:to come on foot|исче́знуть:to disappear
+оста́ться:to stay|молча́ть:to remain silent|сообщи́ть:to report|подтверди́ть:to confirm|отрица́ть:to deny
+вы́яснить:to find out|доказа́ть:to prove|раскры́ть:to reveal|обнару́жить:to discover|узна́ть:to learn / recognize
+@ 6 park Описание людей
+до́брый:kind|че́стный:honest|сме́лый:brave|споко́йный:calm|внима́тельный:attentive
+у́мный:clever|о́пытный:experienced|молодо́й:young|пожило́й:elderly|знако́мый:familiar
+серьёзный:serious|за́мкнутый:reserved / withdrawn|одино́кий:lonely|гру́стный:sad|счастли́вый:happy
+@ 6 forest Ориентиры
+се́вер:north|юг:south|восто́к:east|за́пад:west|ко́мпас:compass
+ме́жду:between|о́коло:near / about|вдоль:along|ми́мо:past|напро́тив:opposite / across from
+сле́ва:on the left|спра́ва:on the right|впереди́:ahead|позади́:behind|снару́жи:outside
+@ 6 center Версии
+возмо́жно:possibly|вероя́тно:probably|наве́рное:most likely|ка́жется:it seems|то́чно:exactly / for sure
+коне́чно:of course|де́йствительно:indeed|случа́йно:by chance|наро́чно:on purpose|бу́дто:as if
+почему́:why|заче́м:what for|е́сли:if|ина́че:otherwise|одна́ко:however
+@ 7 market Решение жителей
+собра́ние:assembly|жи́тель:resident|сове́т:council / advice|уча́стник:participant|председа́тель:chairperson
+обсужде́ние:discussion|предложе́ние:proposal / sentence|голосова́ние:vote / ballot|большинство́:majority|меньшинство́:minority
+вы́бор:choice|реше́ние:decision / solution|согла́сие:consent / agreement|догово́р:contract|подде́ржка:support
+@ 7 station Общее дело
+кома́нда:team|доброво́лец:volunteer|рабо́та:work|зада́ча:task|цель:goal
+вклад:contribution|о́чередь:queue / turn|сме́на:work shift|обя́занность:duty|отве́тственность:responsibility
+по́льза:benefit / usefulness|пра́во:right|зако́н:law|пра́вило:rule|поря́док:order / arrangement
+@ 7 center Искусственный интеллект
+иску́сственный:artificial|интелле́кт:intelligence|алгори́тм:algorithm|моде́ль:model|обуче́ние:training / learning
+програ́мма:program|систе́ма:system|техноло́гия:technology|вычисле́ние:computation|обрабо́тка:processing
+прогно́з:forecast|то́чность:accuracy|нагру́зка:load|контро́ль:monitoring / control|безопа́сность:safety
+@ 7 workshop Экономия
+расхо́д:consumption / expenditure|эконо́мия:savings|сниже́ние:reduction|рост:growth|запа́с:reserve
+разрабо́тка:development|повто́рный:repeated|эконо́мный:frugal|эффекти́вный:efficient|надёжный:reliable
+сократи́ть:to reduce|увели́чить:to increase|улу́чшить:to improve|испо́льзовать:to use|эконо́мить:to save resources
+@ 7 lane Тепло для домов
+отопле́ние:heating system|коте́льная:boiler house|котёл:boiler|радиа́тор:radiator|изоля́ция:insulation
+теплообме́нник:heat exchanger|избы́ток:surplus|поте́ри:losses|переда́ча:transfer|пода́ча:supply
+обогре́ть:to heat a space|согре́ться:to warm up|согрева́ть:to keep warm|направи́ть:to direct|снабжа́ть:to supply
+@ 7 forest Живой лес
+тайга́:taiga|ро́ща:grove|поля́на:clearing|по́чва:soil|са́женец:sapling
+хво́я:conifer needles|ши́шка:pine cone|кора́:tree bark|гнездо́:nest|мураве́йник:anthill
+лиса́:fox|за́яц:hare|лось:moose|дя́тел:woodpecker|ба́бочка:butterfly
+@ 7 lake Равновесие
+эколо́гия:ecology|экосисте́ма:ecosystem|кли́мат:climate|вещество́:substance|кислоро́д:oxygen
+влия́ние:influence|вред:harm|состоя́ние:condition|равнове́сие:balance|гармо́ния:harmony
+бе́режный:careful with resources|возобновля́емый:renewable|усто́йчивый:sustainable / stable|безопа́сный:safe|есте́ственный:natural
+@ 7 park Весна
+зима́:winter|весна́:spring|ле́то:summer|о́сень:autumn|о́ттепель:thaw
+руче́й:brook|роса́:dew|рассве́т:dawn|зака́т:sunset|ра́дуга:rainbow
+та́ять:to melt|расти́:to grow|цвести́:to bloom|расцвести́:to blossom|ожива́ть:to come alive
+@ 7 center Причина и следствие
+поэ́тому:therefore|поско́льку:since / because|благодаря́:thanks to|что́бы:in order to|зна́чит:that means
+хотя́:although|несмотря́:despite (with на)|вме́сто:instead of|кро́ме:except / besides|по́сле:after
+всегда́:always|ча́сто:often|иногда́:sometimes|ре́дко:rarely|никогда́:never
+@ 7 market Праздник
+побе́да:victory|успе́х:success|бу́дущее:future|мечта́:dream / aspiration|жизнь:life
+му́зыка:music|пе́сня:song|та́нец:dance|угоще́ние:treat / refreshments|пода́рок:gift
+поздра́вить:to congratulate|благодари́ть:to thank|ра́доваться:to rejoice|пра́здновать:to celebrate|улыба́ться:to smile

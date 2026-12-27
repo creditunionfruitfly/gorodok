@@ -1,0 +1,20 @@
+{
+  "hello": {
+    "ru": "Ба́шенные часы́ спеша́т на мину́ту. Авто́бус то́же.",
+    "en": "The tower clock runs a minute fast. So does the bus.",
+    "audioBank": "npc_boris",
+    "clipKey": "hello"
+  },
+  "snow": {
+    "ru": "Снежи́нки оседа́ют на стре́лках. Придётся лезть наве́рх.",
+    "en": "The snow’s settling on the hands. I’ll have to climb up.",
+    "audioBank": "npc_boris",
+    "clipKey": "snow"
+  },
+  "night": {
+    "ru": "Слы́шишь бой часо́в? Зна́чит, всё в поря́дке.",
+    "en": "Hear the chimes? That means it’s all fine.",
+    "audioBank": "npc_boris",
+    "clipKey": "night"
+  }
+}

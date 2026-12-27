@@ -1,0 +1,88 @@
+{
+  "hello": {
+    "ru": "Ти́ше. Слы́шишь, как лёд трещи́т?",
+    "en": "Shh. Hear the ice cracking?",
+    "audioBank": "npc_sergey",
+    "clipKey": "hello"
+  },
+  "q3_2": {
+    "line": {
+      "ru": "Ты что здесь де́лаешь? Э́то дом моего́ отца́. Я уже́ два го́да живу́ оди́н.",
+      "en": "What are you doing here? This is my father’s house. I’ve lived here alone for two years.",
+      "audioBank": "npc_sergey",
+      "clipKey": "q3_2"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "Я нашёл фо́то Еле́ны.",
+          "en": "I found Elena’s picture.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q3_2a0"
+        },
+        "reply": {
+          "ru": "Мы хоте́ли пожени́ться. Она́ пошла́ иска́ть архи́в отца́ и исче́зла.",
+          "en": "We were going to marry. She went looking for my father’s archive and vanished.",
+          "audioBank": "npc_sergey",
+          "clipKey": "q3_2r0"
+        },
+        "flag": "q3_2_0"
+      },
+      {
+        "text": {
+          "ru": "Я то́же потеря́л рабо́ту из-за лжи.",
+          "en": "Lies cost me my job too.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q3_2a1"
+        },
+        "reply": {
+          "ru": "Зна́ю. Чита́л про Томск. Я был фи́зиком. Когда́ пропа́ли оте́ц и Ле́на, я всё бро́сил.",
+          "en": "I know. I read about Tomsk. I was a physicist. When Dad and Lena vanished I gave it all up.",
+          "audioBank": "npc_sergey",
+          "clipKey": "q3_2r1"
+        },
+        "flag": "q3_2_1"
+      }
+    ]
+  },
+  "q5_1": {
+    "line": {
+      "ru": "Смотри́. Подпи́санный отчёт и моя́ ко́пия. В отчёте расхо́д воды́ в де́сять раз ни́же.",
+      "en": "Look. The signed report and my copy. The report shows one tenth of the water use.",
+      "audioBank": "npc_sergey",
+      "clipKey": "q5_1"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "Чья э́то по́дпись?",
+          "en": "Whose signature is that?",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q5_1a0"
+        },
+        "reply": {
+          "ru": "Замести́теля главы́. А печа́ть компа́нии, где ты рабо́тал.",
+          "en": "The deputy mayor’s. And the seal belongs to your former employer.",
+          "audioBank": "npc_sergey",
+          "clipKey": "q5_1r0"
+        },
+        "flag": "q5_1_0"
+      },
+      {
+        "text": {
+          "ru": "Где оригина́л?",
+          "en": "Where’s the original?",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q5_1a1"
+        },
+        "reply": {
+          "ru": "В подва́ле библиоте́ки. Ле́на оста́вила там ключ от бу́нкера.",
+          "en": "In the library basement. Lena left a bunker key there.",
+          "audioBank": "npc_sergey",
+          "clipKey": "q5_1r1"
+        },
+        "flag": "q5_1_1"
+      }
+    ]
+  }
+}

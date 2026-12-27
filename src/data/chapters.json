@@ -1,0 +1,365 @@
+[
+  {
+    "title": {
+      "ru": "Прие́зд",
+      "en": "Arrival"
+    },
+    "art": "01",
+    "opening": {
+      "ru": "Я уе́хал из То́мска по́сле сканда́ла в фи́рме. Здесь о нём никто́ не зна́ет. Наве́рное.",
+      "en": "I left Tomsk after the scandal at work. Nobody here knows about it. I hope.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "ch0"
+    },
+    "actors": [
+      "aleksei",
+      "maria"
+    ],
+    "place": "station",
+    "steps": [
+      {
+        "key": "q1_0",
+        "target": "maria",
+        "task": {
+          "ru": "Поздоро́ваться с Мари́ей",
+          "en": "Say hello to Maria"
+        },
+        "speaker": "maria",
+        "art": "01"
+      },
+      {
+        "key": "q1_1",
+        "target": "sort",
+        "task": {
+          "ru": "Рассортирова́ть оди́н предме́т",
+          "en": "Sort one piece of litter"
+        },
+        "speaker": "aleksei",
+        "art": null
+      },
+      {
+        "key": "q1_2",
+        "target": "ivan",
+        "task": {
+          "ru": "Найти́ Ива́на",
+          "en": "Find Ivan"
+        },
+        "speaker": "ivan",
+        "art": "04"
+      }
+    ]
+  },
+  {
+    "title": {
+      "ru": "Но́вая подру́га",
+      "en": "A new friend"
+    },
+    "art": "06",
+    "opening": {
+      "ru": "Мари́я позвала́ меня́ на о́зеро. Впервы́е за ме́сяц я не взял с собо́й ноутбу́к.",
+      "en": "Maria invited me to the lake. For the first time in a month, I left my laptop behind.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "ch1"
+    },
+    "actors": [
+      "maria",
+      "aleksei"
+    ],
+    "place": "lake",
+    "steps": [
+      {
+        "key": "q2_0",
+        "target": "lake",
+        "task": {
+          "ru": "Осмотре́ть бе́рег о́зера",
+          "en": "Inspect the lakeshore"
+        },
+        "speaker": "aleksei",
+        "art": "lake"
+      },
+      {
+        "key": "q2_1",
+        "target": "maria",
+        "task": {
+          "ru": "Расспроси́ть Мари́ю об о́зере",
+          "en": "Ask Maria about the lake"
+        },
+        "speaker": "maria",
+        "art": "03"
+      },
+      {
+        "key": "q2_2",
+        "target": "olga",
+        "task": {
+          "ru": "Найти́ О́льгу",
+          "en": "Find Olga"
+        },
+        "speaker": "olga",
+        "art": "08"
+      },
+      {
+        "key": "q2_3",
+        "target": "museum",
+        "task": {
+          "ru": "Све́рить ка́рту с маке́том в музе́е",
+          "en": "Compare the map to the museum model"
+        },
+        "speaker": "aleksei",
+        "art": "07"
+      }
+    ]
+  },
+  {
+    "title": {
+      "ru": "Ста́рый дом",
+      "en": "The old house"
+    },
+    "art": "09",
+    "opening": {
+      "ru": "У кали́тки слы́шно, как под сне́гом гуди́т вода́. Кто-то неда́вно расчи́стил тропи́нку.",
+      "en": "I can hear water rumbling beneath the snow at the gate. Someone cleared the path recently.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "ch2"
+    },
+    "actors": [
+      "aleksei",
+      "sergey"
+    ],
+    "place": "forest",
+    "steps": [
+      {
+        "key": "q3_0",
+        "target": "garden",
+        "task": {
+          "ru": "Осмотре́ть сад",
+          "en": "Inspect the garden"
+        },
+        "speaker": "aleksei",
+        "art": "10"
+      },
+      {
+        "key": "q3_1",
+        "target": "old",
+        "task": {
+          "ru": "Войти́ в кабине́т",
+          "en": "Enter the study"
+        },
+        "speaker": "aleksei",
+        "art": "11"
+      },
+      {
+        "key": "q3_2",
+        "target": "sergey",
+        "task": {
+          "ru": "Поговори́ть с Серге́ем",
+          "en": "Talk to Sergey"
+        },
+        "speaker": "sergey",
+        "art": "09"
+      }
+    ]
+  },
+  {
+    "title": {
+      "ru": "Эне́ргия для го́рода",
+      "en": "Energy for the village"
+    },
+    "art": "14",
+    "opening": {
+      "ru": "За́втра объя́вят о строи́тельстве це́нтра ИИ. На чертеже́ я узна́л знако́мую трубу́.",
+      "en": "Tomorrow they’ll announce an AI data center. I recognize a pipe on the blueprint.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "ch3"
+    },
+    "actors": [
+      "sveta",
+      "aleksei"
+    ],
+    "place": "center",
+    "steps": [
+      {
+        "key": "q4_0",
+        "target": "sveta",
+        "task": {
+          "ru": "Узна́ть о прое́кте у Све́ты",
+          "en": "Ask Sveta about the project"
+        },
+        "speaker": "sveta",
+        "art": "14"
+      },
+      {
+        "key": "q4_1",
+        "target": "repair",
+        "task": {
+          "ru": "Почини́ть скаме́йку в мастерско́й",
+          "en": "Repair the workshop bench"
+        },
+        "speaker": "aleksei",
+        "art": "05"
+      },
+      {
+        "key": "q4_2",
+        "target": "maria",
+        "task": {
+          "ru": "Помо́чь Мари́и с кампа́нией",
+          "en": "Help with Maria’s campaign"
+        },
+        "speaker": "maria",
+        "art": "06"
+      }
+    ]
+  },
+  {
+    "title": {
+      "ru": "Сабота́ж",
+      "en": "Sabotage"
+    },
+    "art": "05",
+    "opening": {
+      "ru": "У́тром исче́зли все фа́йлы кампа́нии. На двери́ клу́ба распоряже́ние отмени́ть собра́ние.",
+      "en": "This morning our campaign files vanished. There’s an order on the club door canceling the hearing.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "ch4"
+    },
+    "actors": [
+      "aleksei",
+      "yuri"
+    ],
+    "place": "workshop",
+    "steps": [
+      {
+        "key": "q5_0",
+        "target": "yuri",
+        "task": {
+          "ru": "Узна́ть, что слома́лось",
+          "en": "Ask Yuri what broke"
+        },
+        "speaker": "yuri",
+        "art": "02"
+      },
+      {
+        "key": "q5_1",
+        "target": "sergey",
+        "task": {
+          "ru": "Све́рить да́нные с Серге́ем",
+          "en": "Compare records with Sergey"
+        },
+        "speaker": "sergey",
+        "art": "11"
+      },
+      {
+        "key": "q5_2",
+        "target": "library",
+        "task": {
+          "ru": "Спусти́ться в подва́л библиоте́ки",
+          "en": "Search the library basement"
+        },
+        "speaker": "aleksei",
+        "art": "12"
+      }
+    ]
+  },
+  {
+    "title": {
+      "ru": "Под землёй",
+      "en": "Underground"
+    },
+    "art": "13",
+    "opening": {
+      "ru": "Я поверну́л ключ. Под ле́сом откры́лась сове́тская лаборато́рия. Ма́ша взяла́ меня́ за ру́ку.",
+      "en": "I turned the key. A Soviet lab opened beneath the forest. Masha took my hand.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "ch5"
+    },
+    "actors": [
+      "sergey",
+      "maria",
+      "aleksei"
+    ],
+    "place": "forest",
+    "steps": [
+      {
+        "key": "q6_0",
+        "target": "bunker",
+        "task": {
+          "ru": "Откры́ть бу́нкер",
+          "en": "Unlock the bunker"
+        },
+        "speaker": "aleksei",
+        "art": "13"
+      },
+      {
+        "key": "q6_1",
+        "target": "father",
+        "task": {
+          "ru": "Включи́ть за́пись отца́",
+          "en": "Play the father’s recording"
+        },
+        "speaker": "father",
+        "art": "13"
+      },
+      {
+        "key": "q6_2",
+        "target": "elena",
+        "task": {
+          "ru": "Встре́тить Еле́ну",
+          "en": "Meet Elena"
+        },
+        "speaker": "elena",
+        "art": "03"
+      }
+    ]
+  },
+  {
+    "title": {
+      "ru": "О́бщее де́ло",
+      "en": "Common ground"
+    },
+    "art": "02",
+    "opening": {
+      "ru": "На пло́щади собра́лся весь городо́к. В То́мске я тогда́ промолча́л. Сего́дня скажу́ всё.",
+      "en": "The whole village is in the square. Back in Tomsk I kept quiet. Today I’ll tell them everything.",
+      "audioBank": "npc_aleksei",
+      "clipKey": "ch6"
+    },
+    "actors": [
+      "aleksei",
+      "maria",
+      "sergey",
+      "elena"
+    ],
+    "place": "park",
+    "steps": [
+      {
+        "key": "q7_0",
+        "target": "market",
+        "task": {
+          "ru": "Предста́вить доказа́тельства на пло́щади",
+          "en": "Present the evidence in the square"
+        },
+        "speaker": "aleksei",
+        "art": "05"
+      },
+      {
+        "key": "q7_1",
+        "target": "sveta",
+        "task": {
+          "ru": "Вы́брать прое́кт со Све́той",
+          "en": "Choose a plan with Sveta"
+        },
+        "speaker": "sveta",
+        "art": "14"
+      },
+      {
+        "key": "q7_2",
+        "target": "maria",
+        "task": {
+          "ru": "Верну́ться к Мари́и",
+          "en": "Return to Maria"
+        },
+        "speaker": "maria",
+        "art": "lake"
+      }
+    ]
+  }
+]

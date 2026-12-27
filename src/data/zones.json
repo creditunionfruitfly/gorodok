@@ -1,0 +1,10 @@
+{
+  "park": {"ru":"Парк","en":"Park","center":[0,0,0],"landmarks":{"well":[3,0,0],"gazebo":[-4,0,3],"museum":[-9,0,0],"library":[6,0,-24],"clock":[0,0,-29]}},
+  "station": {"ru":"Остано́вка","en":"Bus stop","center":[0,0,24],"landmarks":{"bus":[-2.8,0,24],"shelter":[3,0,24]}},
+  "market": {"ru":"Ры́нок","en":"Market","center":[-24,0,0],"landmarks":{"shop":[-24,0,-4],"stalls":[-27,0,0]}},
+  "lane": {"ru":"Лесна́я у́лица","en":"Forest Street","center":[24,0,0],"landmarks":{"house":[28,0,0]}},
+  "workshop": {"ru":"Мастерска́я","en":"Workshop","center":[-24,0,24],"landmarks":{"workshop":[-24,0,29]}},
+  "lake": {"ru":"О́зеро","en":"Lake","center":[24,0,24],"landmarks":{"shore":[29,0,24]}},
+  "center": {"ru":"Энергоце́нтр","en":"Energy center","center":[-24,0,-24],"landmarks":{"center":[-24,0,-29]}},
+  "forest": {"ru":"Опу́шка","en":"Forest edge","center":[24,0,-24],"landmarks":{"house":[24,0,-29],"garden":[18,0,-29],"bunker":[29,0,-24]}}
+}

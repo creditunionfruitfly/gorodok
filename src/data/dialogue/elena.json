@@ -1,0 +1,48 @@
+{
+  "hello": {
+    "ru": "Вода́ всё по́мнит. Бери́ про́бы в одно́ и то же вре́мя.",
+    "en": "Water remembers everything. Take samples at the same time each day.",
+    "audioBank": "npc_elena",
+    "clipKey": "hello"
+  },
+  "q6_2": {
+    "line": {
+      "ru": "Я верну́лась с подли́нниками. Два го́да мы с Никола́ем собира́ли доказа́тельства. Серёжа здесь?",
+      "en": "I’m back with the originals. Nikolai and I spent two years gathering evidence. Is Seryozha here?",
+      "audioBank": "npc_elena",
+      "clipKey": "q6_2"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "Он ждёт тебя́.",
+          "en": "He’s waiting for you.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q6_2a0"
+        },
+        "reply": {
+          "ru": "Я ка́ждый день писа́ла ему́ письмо́. Ни одного́ не отпра́вила.",
+          "en": "I wrote him a letter every day. I never sent a single one.",
+          "audioBank": "npc_elena",
+          "clipKey": "q6_2r0"
+        },
+        "flag": "q6_2_0"
+      },
+      {
+        "text": {
+          "ru": "Ты вы́ступишь с на́ми?",
+          "en": "Will you speak with us?",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q6_2a1"
+        },
+        "reply": {
+          "ru": "Да. И пусть пе́рвым говори́т Серёжа. Э́то его́ исто́рия.",
+          "en": "Yes. And let Seryozha speak first. This is his story.",
+          "audioBank": "npc_elena",
+          "clipKey": "q6_2r1"
+        },
+        "flag": "q6_2_1"
+      }
+    ]
+  }
+}

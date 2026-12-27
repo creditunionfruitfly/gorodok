@@ -1,0 +1,444 @@
+{
+  "maria": {
+    "id": "maria",
+    "name": {
+      "ru": "Мари́я",
+      "en": "Maria"
+    },
+    "role": {
+      "ru": "Эко́лог",
+      "en": "Ecologist"
+    },
+    "voice": "26, warm and curious, unhurried",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "lane",
+        "anim": "Idle"
+      },
+      {
+        "time": 420,
+        "zoneId": "station",
+        "anim": "Idle"
+      },
+      {
+        "time": 660,
+        "zoneId": "lake",
+        "anim": "Idle"
+      },
+      {
+        "time": 900,
+        "zoneId": "park",
+        "anim": "Idle"
+      },
+      {
+        "time": 1200,
+        "zoneId": "lane",
+        "anim": "Idle"
+      }
+    ]
+  },
+  "pavel": {
+    "id": "pavel",
+    "name": {
+      "ru": "Па́вел",
+      "en": "Pavel"
+    },
+    "role": {
+      "ru": "Води́тель",
+      "en": "Driver"
+    },
+    "voice": "55, patient, dry humour",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "station",
+        "anim": "Sit"
+      },
+      {
+        "time": 360,
+        "zoneId": "station",
+        "anim": "Idle"
+      },
+      {
+        "time": 600,
+        "zoneId": "market",
+        "anim": "Idle"
+      },
+      {
+        "time": 720,
+        "zoneId": "station",
+        "anim": "Idle"
+      },
+      {
+        "time": 1260,
+        "zoneId": "station",
+        "anim": "Sit"
+      }
+    ]
+  },
+  "ivan": {
+    "id": "ivan",
+    "name": {
+      "ru": "Ива́н",
+      "en": "Ivan"
+    },
+    "role": {
+      "ru": "Хозя́ин ла́вки",
+      "en": "Shopkeeper"
+    },
+    "voice": "32, bright and informal",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "lane",
+        "anim": "Idle"
+      },
+      {
+        "time": 420,
+        "zoneId": "market",
+        "anim": "Idle"
+      },
+      {
+        "time": 1140,
+        "zoneId": "park",
+        "anim": "Idle"
+      },
+      {
+        "time": 1260,
+        "zoneId": "lane",
+        "anim": "Idle"
+      }
+    ]
+  },
+  "olga": {
+    "id": "olga",
+    "name": {
+      "ru": "О́льга",
+      "en": "Olga"
+    },
+    "role": {
+      "ru": "Библиоте́карь",
+      "en": "Librarian"
+    },
+    "voice": "67, soft and measured",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "lane",
+        "anim": "Idle"
+      },
+      {
+        "time": 480,
+        "zoneId": "library",
+        "anim": "Idle"
+      },
+      {
+        "time": 1020,
+        "zoneId": "park",
+        "anim": "Idle"
+      },
+      {
+        "time": 1200,
+        "zoneId": "lane",
+        "anim": "Idle"
+      }
+    ]
+  },
+  "sergey": {
+    "id": "sergey",
+    "name": {
+      "ru": "Серге́й",
+      "en": "Sergey"
+    },
+    "role": {
+      "ru": "Фи́зик",
+      "en": "Physicist"
+    },
+    "voice": "43, guarded, low voice",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "forest",
+        "anim": "Idle"
+      },
+      {
+        "time": 540,
+        "zoneId": "forest",
+        "anim": "Idle"
+      },
+      {
+        "time": 840,
+        "zoneId": "lake",
+        "anim": "Idle"
+      },
+      {
+        "time": 1020,
+        "zoneId": "forest",
+        "anim": "Idle"
+      }
+    ]
+  },
+  "elena": {
+    "id": "elena",
+    "name": {
+      "ru": "Еле́на",
+      "en": "Elena"
+    },
+    "role": {
+      "ru": "Гидро́лог",
+      "en": "Hydrologist"
+    },
+    "voice": "39, clear and assured",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "forest",
+        "anim": "Idle"
+      },
+      {
+        "time": 480,
+        "zoneId": "lake",
+        "anim": "Idle"
+      },
+      {
+        "time": 840,
+        "zoneId": "center",
+        "anim": "Idle"
+      },
+      {
+        "time": 1200,
+        "zoneId": "lane",
+        "anim": "Idle"
+      }
+    ]
+  },
+  "father": {
+    "id": "father",
+    "name": {
+      "ru": "Никола́й",
+      "en": "Nikolai"
+    },
+    "role": {
+      "ru": "Оте́ц Серге́я · за́пись",
+      "en": "Sergey’s father · recording"
+    },
+    "voice": "63, restrained, tender, archival",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "bunker",
+        "anim": "Idle"
+      }
+    ]
+  },
+  "nina": {
+    "id": "nina",
+    "name": {
+      "ru": "Ни́на",
+      "en": "Nina"
+    },
+    "role": {
+      "ru": "Садо́вница",
+      "en": "Gardener"
+    },
+    "voice": "72, kind and wry",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "lane",
+        "anim": "Idle"
+      },
+      {
+        "time": 420,
+        "zoneId": "park",
+        "anim": "Idle"
+      },
+      {
+        "time": 720,
+        "zoneId": "market",
+        "anim": "Idle"
+      },
+      {
+        "time": 840,
+        "zoneId": "park",
+        "anim": "Idle"
+      },
+      {
+        "time": 1140,
+        "zoneId": "lane",
+        "anim": "Idle"
+      }
+    ]
+  },
+  "anya": {
+    "id": "anya",
+    "name": {
+      "ru": "А́ня",
+      "en": "Anya"
+    },
+    "role": {
+      "ru": "Продаве́ц",
+      "en": "Vendor"
+    },
+    "voice": "23, lively and quick",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "lane",
+        "anim": "Idle"
+      },
+      {
+        "time": 480,
+        "zoneId": "market",
+        "anim": "Idle"
+      },
+      {
+        "time": 960,
+        "zoneId": "lake",
+        "anim": "Idle"
+      },
+      {
+        "time": 1140,
+        "zoneId": "lane",
+        "anim": "Idle"
+      }
+    ]
+  },
+  "boris": {
+    "id": "boris",
+    "name": {
+      "ru": "Бори́с",
+      "en": "Boris"
+    },
+    "role": {
+      "ru": "Часовщи́к",
+      "en": "Clockmaker"
+    },
+    "voice": "59, reserved with a chuckle",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "library",
+        "anim": "Idle"
+      },
+      {
+        "time": 420,
+        "zoneId": "station",
+        "anim": "Idle"
+      },
+      {
+        "time": 660,
+        "zoneId": "library",
+        "anim": "Idle"
+      },
+      {
+        "time": 1020,
+        "zoneId": "market",
+        "anim": "Idle"
+      },
+      {
+        "time": 1200,
+        "zoneId": "library",
+        "anim": "Idle"
+      }
+    ]
+  },
+  "sveta": {
+    "id": "sveta",
+    "name": {
+      "ru": "Све́та",
+      "en": "Sveta"
+    },
+    "role": {
+      "ru": "Инжене́р",
+      "en": "Engineer"
+    },
+    "voice": "34, precise and practical",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "lane",
+        "anim": "Idle"
+      },
+      {
+        "time": 420,
+        "zoneId": "center",
+        "anim": "Idle"
+      },
+      {
+        "time": 780,
+        "zoneId": "workshop",
+        "anim": "Idle"
+      },
+      {
+        "time": 900,
+        "zoneId": "center",
+        "anim": "Idle"
+      },
+      {
+        "time": 1260,
+        "zoneId": "lane",
+        "anim": "Idle"
+      }
+    ]
+  },
+  "yuri": {
+    "id": "yuri",
+    "name": {
+      "ru": "Ю́рий",
+      "en": "Yuri"
+    },
+    "role": {
+      "ru": "Ма́стер",
+      "en": "Repairman"
+    },
+    "voice": "48, jovial and direct",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "lane",
+        "anim": "Idle"
+      },
+      {
+        "time": 420,
+        "zoneId": "workshop",
+        "anim": "Idle"
+      },
+      {
+        "time": 780,
+        "zoneId": "market",
+        "anim": "Idle"
+      },
+      {
+        "time": 840,
+        "zoneId": "workshop",
+        "anim": "Idle"
+      },
+      {
+        "time": 1140,
+        "zoneId": "lane",
+        "anim": "Idle"
+      }
+    ]
+  },
+  "aleksei": {
+    "id": "aleksei",
+    "name": {
+      "ru": "Алексе́й",
+      "en": "Aleksei"
+    },
+    "role": {
+      "ru": "Из То́мска",
+      "en": "From Tomsk"
+    },
+    "voice": "26, quietly thoughtful and earnest",
+    "route": [
+      {
+        "time": 0,
+        "zoneId": "station",
+        "anim": "Idle"
+      }
+    ]
+  }
+}

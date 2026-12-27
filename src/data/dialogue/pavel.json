@@ -1,0 +1,20 @@
+{
+  "hello": {
+    "ru": "До То́мска два часа́. А вы ещё оста́нетесь?",
+    "en": "Two hours to Tomsk. Will you stay a little longer?",
+    "audioBank": "npc_pavel",
+    "clipKey": "hello"
+  },
+  "snow": {
+    "ru": "Снег идёт, но доро́гу уже́ расчи́стили.",
+    "en": "It’s snowing, but the road’s already clear.",
+    "audioBank": "npc_pavel",
+    "clipKey": "snow"
+  },
+  "night": {
+    "ru": "После́дний авто́бус ушёл. До утра́ отдохну́.",
+    "en": "The last bus is gone. I’ll rest until morning.",
+    "audioBank": "npc_pavel",
+    "clipKey": "night"
+  }
+}

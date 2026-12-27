@@ -1,0 +1,48 @@
+{
+  "hello": {
+    "ru": "Хлеб ещё тёплый. Отломи́ горбу́шку!",
+    "en": "The bread’s still warm. Break off the heel!",
+    "audioBank": "npc_ivan",
+    "clipKey": "hello"
+  },
+  "q1_2": {
+    "line": {
+      "ru": "Ты но́венький? Вот ключ от ко́мнаты. А к до́му у ле́са по но́чам не ходи́.",
+      "en": "New here? Here’s your room key. Stay away from the house by the woods at night.",
+      "audioBank": "npc_ivan",
+      "clipKey": "q1_2"
+    },
+    "choices": [
+      {
+        "text": {
+          "ru": "Кто там живёт?",
+          "en": "Who lives there?",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q1_2a0"
+        },
+        "reply": {
+          "ru": "Никто́. То́лько в о́кнах ка́ждый ве́чер свет.",
+          "en": "Nobody. But the windows light up every evening.",
+          "audioBank": "npc_ivan",
+          "clipKey": "q1_2r0"
+        },
+        "flag": "q1_2_0"
+      },
+      {
+        "text": {
+          "ru": "Я ви́дел там следы́.",
+          "en": "I saw tracks there.",
+          "audioBank": "npc_aleksei2",
+          "clipKey": "q1_2a1"
+        },
+        "reply": {
+          "ru": "Ты то́же? Мари́я нашла́ у воро́т мо́крые варе́жки.",
+          "en": "You too? Maria found wet mittens by the gate.",
+          "audioBank": "npc_ivan",
+          "clipKey": "q1_2r1"
+        },
+        "flag": "q1_2_1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+бутылка|Пластик|Э́то пла́стиковая буты́лка.|This is a plastic bottle.|Подними́ пла́стиковую буты́лку.|Pick up the plastic bottle.
+банка|Металл|Э́то жестяна́я ба́нка.|This is a tin can.|Сдай жестяну́ю ба́нку.|Turn in the tin can.
+газета|Бумага|Э́то ста́рая газе́та.|This is an old newspaper.|Вы́броси ста́рую газе́ту.|Throw away the old newspaper.
+огрызок|Органика|Э́то я́блочный огры́зок.|This is an apple core.|Положи́ огры́зок в компо́ст.|Put the core in the compost.
+стекло|Стекло|Э́то це́лое стекло́.|This is unbroken glass.|Отложи́ стекло́ отде́льно.|Set the glass aside.
+пакет|Пластик|Э́то пусто́й пла́стиковый паке́т.|This is an empty plastic bag.|Убери́ пусто́й паке́т.|Pick up the empty bag.
+коробка|Бумага|Э́то карто́нная коро́бка.|This is a cardboard box.|Сложи́ карто́нную коро́бку.|Fold the cardboard box.
+крышка|Пластик|Э́то пла́стиковая кры́шка.|This is a plastic lid.|Сними́ пла́стиковую кры́шку.|Remove the plastic lid.
+бумага|Бумага|Э́то чи́стая бума́га.|This is clean paper.|Собери́ чи́стую бума́гу.|Collect the clean paper.
+металл|Металл|Э́то мета́лл.|This is metal.|Сдай мета́лл.|Turn in the metal.
+пластик|Пластик|Э́то твёрдый пла́стик.|This is rigid plastic.|Отсортиру́й пла́стик.|Sort the plastic.
+органика|Органика|Э́то орга́ника.|This is organic waste.|Отдели́ орга́нику.|Separate the organic waste.
+кожура|Органика|Э́то карто́фельная кожура́.|These are potato peelings.|Отнеси́ кожуру́ в компо́ст.|Take the peelings to the compost.
+яблоко|Органика|Э́то гнило́е я́блоко.|This is a rotten apple.|Вы́броси гнило́е я́блоко.|Throw away the rotten apple.
+лист|Органика|Э́то сухо́й лист.|This is a dry leaf.|Подними́ сухо́й лист.|Pick up the dry leaf.
+стакан|Стекло|Э́то стекля́нный стака́н.|This is a tumbler made of glass.|Помо́й стака́н.|Wash the glass.
+мусор||Э́то му́сор.|This is litter.|Убери́ му́сор.|Pick up the litter.
+урна||Э́то у́рна.|This is a litter bin.|Очи́сти у́рну.|Empty the litter bin.
+контейнер||Э́то конте́йнер для стекла́.|This is a glass recycling bin.|Найди́ конте́йнер для стекла́.|Find the glass recycling bin.
+скамейка||Э́то сло́манная скаме́йка.|This is a broken bench.|Почини́ скаме́йку.|Fix the bench.
+скамья||Э́то деревя́нная скамья́.|This is a wooden bench.|Покра́сь скамью́.|Paint the bench.
+клумба||Э́то клу́мба у до́ма.|This is the flower bed by the house.|Поле́й клу́мбу.|Water the flower bed.
+цветок||Э́то кра́сный цвето́к.|This is a red flower.|Поле́й цвето́к.|Water the flower.
+граффити||Э́то граффи́ти.|This is graffiti.|Отмо́й граффи́ти.|Scrub off the graffiti.
+водосток||Э́то заби́тый водосто́к.|This is a clogged drainpipe.|Прочи́сти водосто́к.|Clear the drainpipe.
+решётка||Э́то решётка сли́ва.|This is a drain grate.|Очи́сти решётку.|Clean the grate.
+лейка||Э́то зелёная ле́йка.|This is a green watering can.|Возьми́ ле́йку.|Pick up the watering can.
+метла||Э́то но́вая метла́.|This is a new broom.|Принеси́ метлу́.|Bring the broom.
+ключ||Э́то га́ечный ключ.|This is a wrench.|Дай мне га́ечный ключ.|Hand me the wrench.
+щипцы||Э́то щипцы́ для му́сора.|These are litter tongs.|Возьми́ щипцы́ для му́сора.|Pick up the litter tongs.
+щётка||Э́то жёсткая щётка.|This is a stiff brush.|Принеси́ щётку.|Bring the brush.
+лопата||Э́то лопа́та для сне́га.|This is a snow shovel.|Возьми́ лопа́ту.|Pick up the shovel.
+ведро||Э́то пусто́е ведро́.|This is an empty bucket.|Напо́лни ведро́.|Fill the bucket.
+тряпка||Э́то вла́жная тря́пка.|This is a damp rag.|Вы́жми тря́пку.|Wring out the rag.
+фонарь||Э́то у́личный фона́рь.|This is a streetlamp.|Почини́ фона́рь.|Fix the streetlamp.
+знак||Э́то доро́жный знак.|This is a road sign.|Протри́ знак.|Wipe off the sign.
+вывеска||Э́то вы́веска магази́на.|This is the shop sign.|Прочита́й вы́веску.|Read the shop sign.
+карта||Э́то ка́рта городка́.|This is a town map.|Разверни́ ка́рту.|Unfold the map.
+остановка||Э́то авто́бусная остано́вка.|This is a bus stop.|Найди́ остано́вку.|Find the bus stop.
+автобус||Э́то после́дний авто́бус.|This is the last bus.|Подожди́ авто́бус.|Wait for the bus.
+башня||Э́то часова́я ба́шня.|This is a clock tower.|Найди́ часову́ю ба́шню.|Find the clock tower.
+часы||Э́то ба́шенные часы́.|This is the tower clock.|Прове́рь часы́.|Check the clock.
+дом||Э́то ста́рый дом.|This is an old house.|Осмотри́ дом.|Inspect the house.
+дверь||Э́то та́йная дверь.|This is a secret door.|Откро́й та́йную дверь.|Open the secret door.
+книга||Э́то ре́дкая кни́га.|This is a rare book.|Возьми́ кни́гу.|Take the book.
+записка||Э́то запи́ска Еле́ны.|This is Elena's note.|Прочита́й запи́ску.|Read the note.
+письмо||Э́то письмо́ от отца́.|This is a letter from Father.|Откро́й письмо́.|Open the letter.
+фотография||Э́то ста́рая фотогра́фия.|This is an old photograph.|Рассмотри́ фотогра́фию.|Look closely at the photograph.
+кассета||Э́то кассе́та с за́писью.|This is a recorded cassette.|Прослу́шай кассе́ту.|Listen to the cassette.
+папка||Э́то па́пка с отчётами.|This is a folder of reports.|Откро́й па́пку.|Open the folder.
+схема||Э́то схе́ма охлажде́ния.|This is a cooling diagram.|Изучи́ схе́му.|Study the diagram.
+труба||Э́то тёплая труба́.|This is a warm pipe.|Прове́рь трубу́.|Check the pipe.
+насос||Э́то водяно́й насо́с.|This is a water pump.|Включи́ насо́с.|Turn on the pump.
+озеро||Э́то лесно́е о́зеро.|This is a forest lake.|Береги́ о́зеро.|Look after the lake.
+вода||Э́то озёрная вода́.|This is lake water.|Набери́ во́ду.|Collect some water.
+лес||Э́то сосно́вый лес.|This is a pine forest.|Защити́ лес.|Protect the forest.
+дерево||Э́то молодо́е де́рево.|This is a young tree.|Поле́й де́рево.|Water the tree.
+грядка||Э́то гря́дка с морко́вью.|This is a carrot bed.|Прополи́ гря́дку.|Weed the garden bed.
+теплица||Э́то тёплая тепли́ца.|This is a warm greenhouse.|Прове́три тепли́цу.|Air out the greenhouse.
+саженец||Э́то са́женец берёзы.|This is a birch sapling.|Посади́ са́женец.|Plant the sapling.

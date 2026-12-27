@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+*.blend[1-9]
+.tools/
+.cache/
+test-results/
