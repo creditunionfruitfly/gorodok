@@ -85,5 +85,65 @@
       "clipKey": "q7_0"
     },
     "choices": []
+  },
+  "q1_3": {
+    "line": {
+      "ru": "Ключ подошёл. Я поста́вил ча́йник. Как соску́чился по тишине́!",
+      "en": "The key fit. I put the kettle on. How I’ve missed the quiet!",
+      "audioBank": "npc_aleksei3",
+      "clipKey": "q1_3"
+    },
+    "choices": [],
+    "expansion": true
+  },
+  "q1_4": {
+    "line": {
+      "ru": "Ма́ша при́слала фотогра́фию о́зера. На календа́ре янва́рь. Где же лёд?",
+      "en": "Masha sent a photo of the lake. It’s January. Where’s the ice?",
+      "audioBank": "npc_aleksei3",
+      "clipKey": "q1_4"
+    },
+    "choices": [],
+    "expansion": true
+  },
+  "q3_3": {
+    "line": {
+      "ru": "На чертеже́ шта́мп университе́та. Под ста́рым до́мом проходи́л второ́й ко́нтур.",
+      "en": "The plan bears the university stamp. A second circuit ran beneath the old house.",
+      "audioBank": "npc_aleksei3",
+      "clipKey": "q3_3"
+    },
+    "choices": [],
+    "expansion": true
+  },
+  "q3_4": {
+    "line": {
+      "ru": "Но́мер совпада́ет. Насо́с ещё це́л. На́до верну́ться в посёлок и найти́ Све́ту.",
+      "en": "The number matches. The pump is still intact. I need to go back to the village and find Sveta.",
+      "audioBank": "npc_aleksei3",
+      "clipKey": "q3_4"
+    },
+    "choices": [],
+    "expansion": true
+  },
+  "q4_3": {
+    "line": {
+      "ru": "Пока́ мы у́жинали, Ма́ша чита́ла вслух имена́ сосе́дей. Нас уже́ со́рок челове́к!",
+      "en": "Over supper Masha read out the neighbours’ names. There are forty of us already!",
+      "audioBank": "npc_aleksei3",
+      "clipKey": "q4_3"
+    },
+    "choices": [],
+    "expansion": true
+  },
+  "q5_3": {
+    "line": {
+      "ru": "Тепе́рь у ка́ждого есть ко́пия. А кассе́ту я отнесу́ в лаборато́рию.",
+      "en": "Now everyone has a copy. I’ll take the cassette to the lab.",
+      "audioBank": "npc_aleksei3",
+      "clipKey": "q5_3"
+    },
+    "choices": [],
+    "expansion": true
   }
 }

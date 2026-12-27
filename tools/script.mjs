@@ -13,7 +13,7 @@ function cue(person,key,text){
   const rows=script[person]??=[],start=rows.at(-1)?.window[1]||0
   const duration=Math.max(2.4,Math.round(10*(1.3+text.ru.replaceAll('́','').length/13))/10)
   text.audioBank='npc_'+person;text.clipKey=key
-  rows.push({clipKey:key,window:[start,+(start+duration).toFixed(1)],ru:text.ru,delivery:cast[person.replace('2','')].voice})
+  rows.push({clipKey:key,window:[start,+(start+duration).toFixed(1)],ru:text.ru,delivery:cast[person.replace(/[23]$/, '')].voice})
 }
 chapters.forEach((c,i)=>cue('aleksei','ch'+i,c.opening))
 for(const id of Object.keys(cast)){
@@ -24,7 +24,7 @@ for(const id of Object.keys(cast)){
   }
   for(const [q,node] of Object.entries(tree)){
     if(!node.line)continue
-    cue(id,q,node.line)
+    cue(node.expansion?'aleksei3':id,q,node.line)
     for(const [i,c] of node.choices.entries()){
       cue('aleksei2',q+'a'+i,c.text)
       cue(id,q+'r'+i,c.reply)

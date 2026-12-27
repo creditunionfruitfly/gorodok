@@ -1,4 +1,5 @@
 import { S, emit, collect, save, allowed, zones, learn, mastery } from '../core/state.js'
+import { outdoorReward } from '../core/life.js'
 import chapters from '../data/chapters.json'
 import cast from '../data/schedules.json'
 import districts from '../data/zones.json'
@@ -23,6 +24,14 @@ function distPoint([x, z], [a, b]) {
 }
 export const center = (z) =>
   z === 'library' ? [0, -24] : z === 'bunker' ? [29, -24] : [districts[z].center[0], districts[z].center[2]]
+export function currentDistrict() {
+  if (S.area === 'tomsk' || S.area === 'home') return S.area
+  return (
+    { archive: 'tomsk', university: 'tomsk', museum: 'park', old: 'forest', library: 'park', bunker: 'forest' }[
+      S.area
+    ] || district(S.pos)
+  )
+}
 export function district(pos) {
   return zones.reduce((a, b) => (distPoint(pos, center(a)) < distPoint(pos, center(b)) ? a : b))
 }
@@ -63,7 +72,7 @@ export function syllabus(zone, limit = 6) {
 export function completeChore(entity, word) {
   if (S.done[entity.id]) return false
   S.done[entity.id] = true
-  S.money += 3
+  S.money += outdoorReward(S.life)
   S.chores++
   S.clean[entity.zone] = Math.min(100, S.clean[entity.zone] + 25)
   learn(word.wordId, true)

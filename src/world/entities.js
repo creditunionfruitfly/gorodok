@@ -19,14 +19,71 @@ const offsets = {
   sveta: [1.3, 0.25],
   yuri: [-0.65, 1],
 }
+// The same wrist basis is used by the Blender pose solver and the tools.
+// Both props stay in the hand through every frame of their respective clips.
+function breakfast(hand, shades) {
+  const grip = new T.Group()
+  grip.quaternion.set(-0.98718, -0.05313, -0.05313, 0.1408).normalize()
+  hand.add(grip)
+  const props = {}
+  for (const action of ['Eat', 'Drink']) {
+    const item = (props[action] = new T.Group())
+    item.visible = false
+    item.name = action === 'Drink' ? 'Tea' : 'Sandwich'
+    item.position.set(0.067, -0.069, 0.021)
+    item.rotation.x = Math.PI / 2
+    grip.add(item)
+    function part(geometry, color, x = 0, y = 0, z = 0) {
+      const piece = new T.Mesh(geometry, new T.MeshToonMaterial({ color, gradientMap: shades }))
+      piece.position.set(x, y, z)
+      piece.castShadow = true
+      item.add(piece)
+      return piece
+    }
+    if (action === 'Drink') {
+      const enamel = 0xd6eee3,
+        rim = 0x185664
+      part(new T.CylinderGeometry(0.044, 0.037, 0.105, 28, 1, true), enamel)
+      part(new T.CylinderGeometry(0.038, 0.037, 0.005, 28), rim, 0, -0.05)
+      part(new T.CylinderGeometry(0.043, 0.043, 0.004, 28), 0x814221, 0, 0.048)
+      part(new T.TorusGeometry(0.043, 0.0031, 8, 28), rim, 0, 0.052).rotation.x = Math.PI / 2
+      part(new T.TorusGeometry(0.042, 0.0025, 6, 28), rim, 0, 0.016).rotation.x = Math.PI / 2
+      part(new T.TorusGeometry(0.03, 0.007, 8, 22), rim, -0.043).scale.y = 1.12
+    } else {
+      for (const [y, color, w, h, d] of [
+        [-0.023, 0x98552d, 0.103, 0.02, 0.12],
+        [-0.009, 0x6e9539, 0.105, 0.009, 0.124],
+        [0, 0xc85b3c, 0.102, 0.01, 0.117],
+        [0.008, 0xf3b745, 0.106, 0.006, 0.121],
+        [0.021, 0xb36835, 0.103, 0.019, 0.12],
+        [0.031, 0xf7d494, 0.091, 0.003, 0.107],
+      ]) {
+        part(new T.BoxGeometry(w, h, d), color, 0, y)
+      }
+    }
+  }
+  return props
+}
+
 export async function actorsFor(scene, progress) {
   const draco = new DRACOLoader().setDecoderPath('./draco/').setWorkerLimit(2)
   const loader = new GLTFLoader().setDRACOLoader(draco)
   const actors = {}
+  const bodies = []
   const shades = new T.DataTexture(new Uint8Array([132, 176, 232, 255]), 4, 1, T.RedFormat)
   shades.minFilter = shades.magFilter = T.NearestFilter
   shades.needsUpdate = true
   const mat = new T.MeshToonMaterial({ vertexColors: true, gradientMap: shades })
+  // Ink the grazing angles in the same pass as the cel shading, without
+  // rendering an inverted copy of each skinned character.
+  mat.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      `float facing = abs(dot(normal, normalize(vViewPosition)));
+       outgoingLight *= mix(vec3(.24, .18, .24), vec3(1.), smoothstep(.04, .31, facing));
+       #include <opaque_fragment>`,
+    )
+  }
   await Promise.all(
     Object.keys(cast).map(async (id) => {
       const gltf = await loader.loadAsync('./models/characters/' + id + '.glb')
@@ -35,12 +92,17 @@ export async function actorsFor(scene, progress) {
         if (o.isMesh) {
           o.material = mat
           o.castShadow = true
-          o.frustumCulled = false
+          // Covers all standing, sitting and lying poses, in local space.
+          o.frustumCulled = true
+          o.boundingSphere = new T.Sphere(new T.Vector3(0, 0.83, 0), id === 'aleksei' ? 1.55 : 1.23)
+          bodies.push(o)
         }
       })
       scene.add(root)
       const mixer = new T.AnimationMixer(root)
       const clips = Object.fromEntries(gltf.animations.map((clip) => [clip.name, mixer.clipAction(clip)]))
+      const pack = root.getObjectByName('Pack')
+      const meals = id === 'aleksei' ? breakfast(root.getObjectByName('HandR'), shades) : null
       const actor = (actors[id] = {
         id,
         root,
@@ -48,13 +110,22 @@ export async function actorsFor(scene, progress) {
         pos: [0, 0],
         type: 'npc',
         height: 2.08,
+        // Each rig has its own stature. Use the head rest pose, not jaw motion, to frame dialogue.
+        eyeHeight: root.getObjectByName('Head').getWorldPosition(new T.Vector3()).y * (1613 / 1516),
         name: cast[id].name,
         clips,
+        setIndoor(inside) {
+          pack?.scale.setScalar(inside ? 0.001 : 1)
+        },
         play(name, speed = 1) {
           const a = clips[name] || clips.Idle
           if (this.act === a) {
             a.timeScale = speed
             return
+          }
+          if (meals) {
+            meals.Eat.visible = name === 'Eat'
+            meals.Drink.visible = name === 'Drink'
           }
           this.act?.fadeOut(0.16)
           this.act = a
@@ -68,6 +139,26 @@ export async function actorsFor(scene, progress) {
     }),
   )
   draco.dispose()
+  // Hide the skinned body only. NPCs keep walking their routes and are still
+  // valid quest targets. Run after camera updates so hard cuts need no warmup.
+  const frustum = new T.Frustum()
+  const projection = new T.Matrix4()
+  const eye = new T.Vector3()
+  const bounds = new T.Sphere()
+  const previous = scene.onBeforeRender
+  scene.onBeforeRender = function (renderer, world, camera, target) {
+    previous.call(this, renderer, world, camera, target)
+    eye.setFromMatrixPosition(camera.matrixWorld)
+    projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+    frustum.setFromProjectionMatrix(projection)
+    for (const mesh of bodies) {
+      bounds.copy(mesh.boundingSphere).applyMatrix4(mesh.matrixWorld)
+      const d2 = eye.distanceToSquared(bounds.center)
+      // Near actors can cast shadows into the frame from just off screen.
+      mesh.castShadow = d2 < 14 ** 2
+      mesh.visible = d2 < 30 ** 2 && (d2 < 6 ** 2 || frustum.intersectsSphere(bounds))
+    }
+  }
   return actors
 }
 export function sceneObjects(scene, actors, nav) {

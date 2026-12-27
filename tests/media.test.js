@@ -102,7 +102,7 @@ test('Every voice bank has the expected sprite keys, silence intervals and encod
 })
 
 test('Music, foley and ambient tracks have matching Ogg and M4A lengths', () => {
-  for (const track of ['music','nature','foley']) {
+  for (const track of ['music','nature','foley','houseFX','radio']) {
     const a = duration(track+'.ogg',false)
     const b = duration(track+'.m4a',false)
     assert.ok(a > 1000 && Math.abs(a-b) < 12,track)
@@ -132,7 +132,7 @@ function checkMesh(D, model, bin, name) {
     const status = decoder.DecodeArrayToMesh(bin.subarray(byteOffset,byteOffset+byteLength),byteLength,mesh)
     assert.ok(status.ok(), name + ' ' + status.error_msg())
     assert.equal(mesh.num_faces()*3,model.accessors[primitive.indices].count,name)
-    assert.ok(mesh.num_faces() > 0 && mesh.num_faces() < 4500,name)
+    assert.ok(mesh.num_faces() > 8000 && mesh.num_faces() < 24000,name)
     for (const attr of ['POSITION','NORMAL','COLOR_0','JOINTS_0','WEIGHTS_0']) {
       const tag = name + ' ' + attr
       assert.equal(model.accessors[primitive.attributes[attr]].count, mesh.num_points(), tag)
@@ -166,6 +166,17 @@ function checkAnimations(model,bin,name) {
   assert.equal(clips.size,model.animations.length,name)
   for (const key of ['Idle','Walk','Talk','Sit','Water','PickUp','Sweep']) {
     assert.ok(clips.has(key),name + ' needs ' + key)
+  }
+  const joints = new Map(skin.joints.map(index => [model.nodes[index].name,index]))
+  for (const key of ['Eye.L','Eye.R','Brow.L','Brow.R','Jaw','Hand.R']) {
+    assert.ok(joints.has(key),name + ' needs ' + key)
+    assert.ok(model.animations.some(a=>a.channels.some(c=>c.target.node === joints.get(key))),name + ' animates ' + key)
+  }
+  if (name === 'aleksei') {
+    for (const key of ['Eat','Drink','Sleep']) assert.ok(clips.has(key),name + ' needs ' + key)
+    assert.ok(joints.has('Pack'))
+    assert.ok(model.animations.every(a=>a.channels.every(c=>c.target.node !== joints.get('Pack'))),
+      'Indoor visibility must remain independent of animation')
   }
   function floats(index,n) {
     const accessor = model.accessors[index]

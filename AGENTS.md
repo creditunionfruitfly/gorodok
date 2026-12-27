@@ -2,6 +2,8 @@
 
 Use npm ci, npm test and npm run build. Exercise the production build using npm run preview and npm run smoke. Keep the build relative to /gorodok/. Preserve the original chapter order, Aleksei’s viewpoint, Russian text first, accessible English translation and spoken-word replay. Never commit secrets, working audio takes, recordings of the editor, or private voice data. The release owner integrates all four roles and verifies the deployment.
 
+Home and travel changes require the checks in tests/interiors.test.js and node tests/home.mjs on a production build. Run both story routes after changes to rooms, travel, schedules or objectives. Preserve existing IDs, the save migration, the free bus pass and a source of free food.
+
 Multi-Agent Production Charter & Workflow Rules
 
 All specialized agents operate against the shared contracts defined in SPEC.md. No agent may invent undocumented state keys, unapproved audio formats, or unlinked asset paths. All cross-role dependencies resolve through explicit ID keys (wordId, npcId, zoneId, clipKey).
@@ -35,7 +37,7 @@ All specialized agents operate against the shared contracts defined in SPEC.md. 
 	3. Author clean skeletal animation clips (Idle, Walk, PickUp, Sweep, Water, Talk, Sit) embedded inside character .glb files.
 - Technical Constraints & Standards:
   - Format: Binary .glb with Draco geometry compression and power-of-two textures (512x512 or 1024x1024 max).
-  - Polygon Budgets: < 4,500 triangles per character; < 400 triangles per small litter/chore prop; < 1,500 triangles per interactive fixture/bin.
+  - Budget fewer than 24,000 triangles per portrait-detail character, 400 per small chore prop and 1,500 per interactive outdoor fixture. Keep distance and frustum culling, normalized skin weights and the Draco decoding test.
   - Pivot & Scale: Real-world metric scale (1 unit = 1 meter), origin centered at base (Y = 0), forward facing +Z.
 - Handoff Contracts:
   - Registers every exported .glb path and animation clip name in the prop/character manifest consumed by ChoreSystem and NPCScheduler.
@@ -51,7 +53,7 @@ All specialized agents operate against the shared contracts defined in SPEC.md. 
 	2. Author dual/blended material states and foliage sets so every district visibly transforms from neglected/polluted (0% cleanliness) to vibrant and blooming (100% cleanliness).
 	3. Place collision meshes, directional signage in Cyrillic, park benches (for Shenmue-style time waiting), and streetlamps wired to the day/night cycle.
 - Technical Constraints & Standards:
-  - Total visible scene triangle count must stay under 120,000 triangles on screen at any camera angle; use instanced meshes for trees, grass tufts, cobblestones, and fences.
+  - Target fewer than 120,000 visible environment triangles before characters. Track total rendered triangles with the WebGL smoke test. Use instancing for repeated geometry and hide inactive interiors.
   - Maintain clear sightlines (>= 3.0m walkway widths) so the third-person spring camera and NPC pathing never snag on geometry.
   - Bake ambient occlusion into vertex colors or lightweight lightmaps to keep dynamic directional shadow casting fast on mobile GPUs.
 - Handoff Contracts:

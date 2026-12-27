@@ -1,3 +1,4 @@
+import { initialLife, resetHouse, spendTime } from './life.js'
 export const zones = ['station', 'park', 'market', 'lane', 'workshop', 'lake', 'center', 'forest']
 export const events = new EventTarget()
 export const emit = (key, detail) => events.dispatchEvent(new CustomEvent(key, { detail }))
@@ -8,6 +9,8 @@ export const sky = (day, t) =>
   ['snow', 'clear', 'clear', 'mist', 'snow', 'clear'][(day - 1 + Math.floor(t / 360) + 5) % 6]
 export const fresh = () => ({
   version: 1,
+  area: 'village',
+  life: initialLife(),
   day: 1,
   time: 8 * 60 + 15,
   weather: 'snow',
@@ -60,11 +63,13 @@ export function collect(id) {
 export function tick(minutes) {
   const before = S.time,
     previousDay = S.day
+  spendTime(S.life, minutes)
   S.time += minutes
   while (S.time >= 1440) {
     S.time -= 1440
     S.day++
     S.done = {}
+    resetHouse(S.life)
     emit('newday')
   }
   S.weather = sky(S.day, S.time)
@@ -90,7 +95,10 @@ export function save(slot = 'resume') {
 export function read(slot = 'resume') {
   try {
     const r = JSON.parse(localStorage.getItem('gorodok.1.' + slot))
-    if (r?.version === 1 && zones.every((z) => Number.isFinite(r.clean[z])) && Array.isArray(r.pos)) return r
+    if (r?.version === 1 && zones.every((z) => Number.isFinite(r.clean[z])) && Array.isArray(r.pos)) {
+      const h = initialLife()
+      return { ...fresh(), ...r, life: { ...h, ...r.life, stock: { ...h.stock, ...r.life?.stock } } }
+    }
   } catch {}
 }
 export function restoreSlots() {

@@ -9,12 +9,17 @@ import assert from 'node:assert/strict'
 
 const require = createRequire(import.meta.url)
 const stage = mkdtempSync(join(tmpdir(), 'gorodok-'))
-let D
+let D, decoderModule
 try {
   const bundled = require.resolve('three/examples/jsm/libs/draco/gltf/draco_encoder.js')
   const modulePath = join(stage, 'encoder.cjs')
   copyFileSync(bundled, modulePath)
   D = require(modulePath)()
+  const decoder = join(stage, 'decoder.cjs')
+  copyFileSync(new URL('../public/draco/draco_wasm_wrapper.js', import.meta.url), decoder)
+  decoderModule = await require(decoder)({
+    wasmBinary: readFileSync(new URL('../public/draco/draco_decoder.wasm', import.meta.url)),
+  })
 } finally {
   rmSync(stage, { recursive: true })
 }
@@ -23,6 +28,22 @@ const extension = 'KHR_draco_mesh_compression'
 const types = { 5121: Uint8Array, 5123: Uint16Array, 5126: Float32Array }
 const dimensions = { VEC3: 3, VEC4: 4, SCALAR: 1 }
 const semantics = { POSITION: D.POSITION, NORMAL: D.NORMAL, COLOR_0: D.COLOR, JOINTS_0: D.GENERIC, WEIGHTS_0: D.GENERIC }
+
+// The encoder can merge coincident vertices, even in sequential mode.
+// Obtain accessor counts from the stream that GLTFLoader will actually decode.
+function countPoints(bytes, triangles) {
+  const decoder = new decoderModule.Decoder()
+  const mesh = new decoderModule.Mesh()
+  try {
+    const status = decoder.DecodeArrayToMesh(bytes, bytes.length, mesh)
+    assert.ok(status.ok(), status.error_msg())
+    assert.equal(mesh.num_faces(), triangles)
+    return mesh.num_points()
+  } finally {
+    decoderModule.destroy(mesh)
+    decoderModule.destroy(decoder)
+  }
+}
 
 function compress(doc, array) {
   const primitive = doc.meshes[0].primitives[0]
@@ -57,6 +78,8 @@ function compress(doc, array) {
     assert.ok(size > 0)
     const bytes = Buffer.alloc(size)
     for (let i = 0; i < size; i++) bytes[i] = output.GetValue(i)
+    const count = countPoints(bytes, indices.count / 3)
+    for (const index of Object.values(primitive.attributes)) doc.accessors[index].count = count
     primitive.extensions = { [extension]: { bufferView: 0, attributes } }
     doc.extensionsUsed = [extension]
     doc.extensionsRequired = [extension]

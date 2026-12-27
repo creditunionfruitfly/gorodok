@@ -278,3 +278,43 @@
 побе́да:victory|успе́х:success|бу́дущее:future|мечта́:dream / aspiration|жизнь:life
 му́зыка:music|пе́сня:song|та́нец:dance|угоще́ние:treat / refreshments|пода́рок:gift
 поздра́вить:to congratulate|благодари́ть:to thank|ра́доваться:to rejoice|пра́здновать:to celebrate|улыба́ться:to smile
+@ 1,2,4 home В квартире
+кварти́ра:apartment|крова́ть:bed|поду́шка:pillow|одея́ло:blanket|дива́н:sofa
+спа́льня:bedroom|гости́ная:living room|прихо́жая:entrance hall|ту́мбочка:nightstand|буди́льник:alarm clock
+простыня́:bedsheet|на́волочка:pillowcase|матра́с:mattress|свети́льник:light fixture|заря́дка:charger
+@ 1,2,3 home На кухне
+холоди́льник:refrigerator|плита́:stove|кастрю́ля:cooking pot|сковорода́:frying pan|посу́да:dishes
+духо́вка:oven|ми́ска:bowl|блю́дце:saucer|поло́вник:ladle|тёрка:grater
+ска́терть:tablecloth|лопа́тка:spatula|мо́йка:kitchen sink|дуршла́г:colander|прихва́тка:pot holder
+@ 1,2,3 home Завтрак и обед
+овся́нка:oatmeal|яйцо́:egg|ка́ша:porridge|суп:soup|гре́чка:buckwheat
+карто́фель:potatoes (formal)|за́втрак:breakfast|обе́д:lunch|у́жин:dinner|крупа́:groats
+смета́на:sour cream|рис:rice|кефи́р:kefir|бутербро́д:open-faced sandwich|блин:thin pancake
+@ 1,4,5 home Ванная и стирка
+душ:shower|ра́ковина:washbasin|полоте́нце:towel|сти́рка:doing the laundry|бельё:linen / laundry
+ва́нная:bathroom|мы́ло:soap|шампу́нь:shampoo|порошо́к:powdered detergent|корзи́на:basket
+ва́нна:bathtub|зуб:tooth|па́ста:paste / toothpaste|суши́лка:drying rack|прище́пка:clothespin
+@ 1,6,7 home Домашние дела
+шва́бра:mop|пылесо́с:vacuum cleaner|гу́бка:sponge|ве́ник:hand broom|сово́к:dustpan
+мыть:to wash (in progress)|стира́ть:to do laundry|гла́дить:to iron|пылесо́сить:to vacuum|вытира́ть:to wipe
+застели́ть:to make the bed|завари́ть:to brew|свари́ть:to boil / cook|разогре́ть:to reheat|наре́зать:to slice up
+@ 1,2,3 tomsk На автовокзале
+автовокза́л:bus station|ка́сса:ticket counter|касси́р:cashier|чемода́н:suitcase|рюкза́к:backpack
+тало́н:ticket stub / coupon|па́спорт:passport|прое́зд:fare / travel|бага́ж:luggage|сда́ча:change from a purchase
+отправле́ние:departure|прибы́тие:arrival|переса́дка:transfer|заде́ржка:delay|опозда́ние:lateness
+@ 1,4,5 tomsk В дороге
+сиде́нье:seat on a vehicle|сало́н:passenger compartment|бага́жник:luggage compartment|колесо́:wheel|реме́нь:belt / seat belt
+маршру́тка:shared minibus|попу́тчик:fellow traveler|при́город:suburb|шоссе́:highway|поворо́т:turn
+сесть:to sit down / board|вы́йти:to get off / go out|дое́хать:to reach by transport|пересе́сть:to change vehicles|опозда́ть:to be late
+@ 1,2,3 tomsk По Томску
+го́род:city|проспе́кт:avenue|трамва́й:tram|на́бережная:riverfront promenade|теа́тр:theater
+перекрёсток:intersection|светофо́р:traffic light|перехо́д:crossing|тротуа́р:sidewalk|переу́лок:side street
+тролле́йбус:trolleybus|пека́рня:bakery|гости́ница:hotel|почто́вый:postal|почта́мт:main post office
+@ 1,4,6 tomsk В университете
+университе́т:university|студе́нт:student (male)|студе́нтка:student (female)|профе́ссор:professor|общежи́тие:dormitory
+аудито́рия:lecture hall|ле́кция:lecture|семина́р:seminar|факульте́т:faculty / school|ка́федра:academic department
+тетра́дь:exercise book|уче́бник:textbook|экза́мен:exam|стипе́ндия:student stipend|зачёт:pass-fail assessment
+@ 1,5,7 tomsk В архиве
+портфе́ль:briefcase|спра́вка:certificate / information|бланк:blank form|заявле́ние:application|формуля́р:record card
+храни́лище:storage vault|сотру́дник:staff member|о́пись:inventory|фонд:archival collection|запро́с:inquiry / request
+запо́лнить:to fill out|пода́ть:to submit|получи́ть:to receive|подписа́ть:to sign|заве́рить:to certify

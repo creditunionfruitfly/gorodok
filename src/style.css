@@ -1036,3 +1036,85 @@ button.stack {
     font-size: 12px;
   }
 }
+#places {
+  bottom: var(--space);
+  right: var(--space);
+  border-radius: 22px;
+}
+#places .chip {
+  padding: 0 16px;
+}
+#places svg,
+.ticket,
+.lifeStats b {
+  color: var(--accent);
+}
+#layer.object {
+  background: linear-gradient(90deg, #09132511 10%, #09152833);
+  backdrop-filter: none;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.object .panel.narrow {
+  max-width: 430px;
+  max-height: 81dvh;
+  background: #10223bec;
+}
+.ticket {
+  border-block: 1px dashed #fbd08966;
+  padding: 13px 0;
+}
+.lifeStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  font-size: 13px;
+}
+.lifeStats b {
+  float: right;
+  margin: 0 5px;
+}
+.lifeStats meter {
+  display: block;
+  width: 100%;
+  height: 12px;
+  accent-color: #e3b570;
+}
+.lifeStats meter::-webkit-meter-bar {
+  background: #455269;
+  border: none;
+}
+.lifeStats meter::-webkit-meter-optimum-value {
+  background: var(--accent);
+}
+.entry small {
+  font-variant-numeric: tabular-nums;
+  color: #ffce93;
+}
+@media (max-width: 700px) {
+  #places .chip {
+    font-size: 12px;
+    min-height: 32px;
+    padding: 0 11px;
+  }
+  #places {
+    max-width: 42%;
+    text-align: left;
+  }
+  #controls {
+    max-width: 52%;
+  }
+  #controls button {
+    font-size: 11px;
+  }
+  .object .panel.narrow {
+    max-height: 69dvh;
+  }
+  #quest {
+    max-width: 49%;
+  }
+  #label,
+  #way {
+    font-size: 12px;
+  }
+}

@@ -1,5 +1,6 @@
 // Requires FFmpeg built with libwebp for lossless two-color lettering.
 // node tools/vocab-atlas.mjs after npm ci and npx playwright install chromium.
+// Add bank names as arguments to rebuild a subset, e.g. zone_14 zone_15.
 // To use an existing browser, set CHROMIUM_PATH to its executable.
 // Entries match the 75 audio-bank slots in reading order from the top left.
 import { chromium } from 'playwright';
@@ -12,6 +13,11 @@ const words = JSON.parse(await readFile(here('../src/data/vocab.json'), 'utf8'))
 const font = await readFile(here('../node_modules/@fontsource-variable/lora/files/lora-cyrillic-wght-normal.woff2'));
 const cols = 5, rows = 15, w = 400, h = 80;
 const slots = cols * rows;
+const requested = new Set(process.argv.slice(2));
+for (const name of requested) {
+  if (!words.some(w => w.audioBank === name)) throw Error('Unknown atlas bank ' + name);
+}
+let rendered = 0;
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 try {
@@ -23,6 +29,7 @@ try {
   for (let start = 0; start < words.length; start += slots) {
     const bank = words.slice(start, start + slots);
     const name = bank[0].audioBank;
+    if (requested.size && !requested.has(name)) continue;
     if (bank.length !== slots || bank.some(word => word.audioBank !== name)) throw Error(name + ' bank mismatch');
     const png = await page.evaluate(async ({cols, rows, w, h, bank}) => {
       const sheet = document.createElement('canvas');
@@ -106,8 +113,9 @@ try {
     }, {cols, rows, w, h, bank, webp:encoded.stdout.toString('base64')});
 
     await writeFile(new URL(name+'.webp', out), encoded.stdout);
+    rendered += bank.length;
   }
-  console.log(words.length + ' labels checked across ' + words.length/slots + ' WebP atlases');
+  console.log(rendered + ' labels checked across ' + rendered/slots + ' WebP atlases');
 } finally {
   await browser.close();
 }

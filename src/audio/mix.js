@@ -60,7 +60,7 @@ export function ambient(pos, yaw, dark) {
     if (scene.wind) scene.air.stop(scene.wind)
     scene.wind = scene.air.play(dark ? 'night' : 'day')
   }
-  let near = Math.hypot(pos[0] - 30, pos[1] - 24) < 16
+  let near = S.area === 'village' && Math.hypot(pos[0] - 30, pos[1] - 24) < 16
   if (near !== byLake) {
     byLake = near
     if (near) {
@@ -136,3 +136,37 @@ export async function speak(item, speed = 1, person = 'guide', pos) {
 on('mode', () => {
   if (scene.music) scene.music.volume(S.mode === 'DIALOGUE' ? 0.08 : 0.18)
 })
+
+export function domestic(key) {
+  if (!started || quiet) return
+  scene.house ??= new Howl({
+    src: src('houseFX'),
+    sprite: {
+      bus: [0, 7760],
+      cook: [11100, 4440],
+      laundry: [16120, 3520],
+      open: [20600, 1550],
+      end: [8620, 1900],
+    },
+    volume: 0.41,
+  })
+  if (key === 'stop') scene.house.stop()
+  else if (['bus', 'cook', 'laundry', 'open', 'end'].includes(key)) scene.house.play(key)
+  else foley(key, ...S.pos, 0.51)
+}
+let previousRoom
+export function soundscape(room) {
+  if (!started) return
+  const id = room === 'home' && S.life.radio ? 'radio' : room
+  if (id === previousRoom) return
+  previousRoom = id
+  if (id === 'radio') {
+    scene.radio ??= new Howl({ src: src('radio'), volume: 0.58, loop: true })
+    scene.radio.play()
+    scene.music.pause()
+  } else {
+    scene.radio?.pause()
+    if (!scene.music.playing()) scene.music.play()
+  }
+  scene.air.volume(room === 'village' ? 0.52 : room === 'tomsk' ? 0.29 : 0.055)
+}

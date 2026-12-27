@@ -100,7 +100,7 @@ try {
     await snap('ivan')
     await click('reply:0')
     await click('next')
-    await click('skip')
+    await c('go').waitFor()
     console.log('reached', await page.locator('#quest').innerText())
   }
   assert.deepEqual(errors, [])

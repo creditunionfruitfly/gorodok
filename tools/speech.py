@@ -1,5 +1,6 @@
-"""Render the 1,050 word guide and both case examples into padded audio sprites.
+"""Render the 1,200 word guide and both case examples into padded audio sprites.
 Needs piper-tts, FFmpeg, numpy, scipy. Give the path to the Russian Irina ONNX file.
+Use --bank zone_14 --bank zone_15 to rebuild just the two expansion banks.
 Use --cast with a directory containing a WAV for each character and script.json.
 """
 import argparse, json, subprocess, os
@@ -36,7 +37,7 @@ def sprite(name,clips):
     subprocess.run(args,input=mastered,check=True)
     out.with_suffix('.json').write_text(json.dumps({'sprite':keys},indent=1))
     print(name,len(keys),round(start/rate,1),flush=True)
-def vocab(model):
+def vocab(model, only=None):
     import onnxruntime as ort
     from piper_tts import PiperVoice, SynthesisConfig
     from piper_tts.config import PiperConfig
@@ -51,7 +52,10 @@ def vocab(model):
     for w in data:banks[w['audioBank']].append((w['clipKey'],w['plain']+'.'))
     for w in data:
         for k,x in w.get('forms',{}).items():banks['zone_'+k].append((w['wordId'],x['ru']))
+    if only and not set(only) <= banks.keys():
+        raise ValueError('Unknown banks: ' + ', '.join(sorted(set(only)-banks.keys())))
     for name,b in banks.items():
+        if only and name not in only:continue
         sprite(name,[(key,render(text)) for key,text in b])
 def cast(path):
     for name,cues in json.loads((path/'script.json').read_text()).items():
@@ -67,6 +71,7 @@ def cast(path):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--model');p.add_argument('--cast',type=Path)
+    p.add_argument('--bank',action='append',help='Limit vocabulary rendering to this bank. Repeat as needed.')
     a=p.parse_args()
-    if a.model:vocab(a.model)
+    if a.model:vocab(a.model,a.bank)
     if a.cast:cast(a.cast)

@@ -906,5 +906,61 @@
       "ru": "Бери́ фона́рик. Под щитко́м чья́-то печа́ть. Покажи́ Серге́ю.",
       "delivery": "48, jovial and direct"
     }
+  ],
+  "aleksei3": [
+    {
+      "clipKey": "q1_3",
+      "window": [
+        0,
+        5.8
+      ],
+      "ru": "Ключ подошёл. Я поста́вил ча́йник. Как соску́чился по тишине́!",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q1_4",
+      "window": [
+        5.8,
+        12
+      ],
+      "ru": "Ма́ша при́слала фотогра́фию о́зера. На календа́ре янва́рь. Где же лёд?",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q3_3",
+      "window": [
+        12,
+        18.8
+      ],
+      "ru": "На чертеже́ шта́мп университе́та. Под ста́рым до́мом проходи́л второ́й ко́нтур.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q3_4",
+      "window": [
+        18.8,
+        25.6
+      ],
+      "ru": "Но́мер совпада́ет. Насо́с ещё це́л. На́до верну́ться в посёлок и найти́ Све́ту.",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q4_3",
+      "window": [
+        25.6,
+        32.4
+      ],
+      "ru": "Пока́ мы у́жинали, Ма́ша чита́ла вслух имена́ сосе́дей. Нас уже́ со́рок челове́к!",
+      "delivery": "26, quietly thoughtful and earnest"
+    },
+    {
+      "clipKey": "q5_3",
+      "window": [
+        32.4,
+        38.5
+      ],
+      "ru": "Тепе́рь у ка́ждого есть ко́пия. А кассе́ту я отнесу́ в лаборато́рию.",
+      "delivery": "26, quietly thoughtful and earnest"
+    }
   ]
 }

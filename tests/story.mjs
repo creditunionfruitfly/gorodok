@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 const chapters = JSON.parse(fs.readFileSync('src/data/chapters.json'))
 const investigate = process.env.LAKE_ROUTE === '1'
-const server = await preview({ base: './', preview: { port: 4276, host: '127.0.0.1' } })
+const server = await preview({ base: './', preview: { port: investigate ? 4289 : 4276, host: '127.0.0.1' } })
 const browser = await chromium.launch({
   args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'],
   executablePath: process.env.CHROMIUM_PATH,
@@ -49,12 +49,46 @@ try {
     for (const [j, q] of c.steps.entries()) {
       await b('go').waitFor()
       console.log('Step', q.key, q.target)
-      await click('go')
-      await page.waitForFunction(
-        () => !document.getElementById('layer').hidden || document.querySelector('#quest [data-cmd=stop]'),
-        null,
-        { timeout: 4500 },
-      )
+
+      for (let leg = 0; leg < 8; leg++) {
+        await b('go').waitFor()
+        const [area, id] = await page.evaluate(() => [
+          document.querySelector('#hud').dataset.area,
+          document.querySelector('#hud').dataset.target,
+        ])
+        console.log('  walk', area, id)
+        const portal = ['exit', 'home', 'archive', 'university', 'old', 'museum', 'bunker', 'library'].includes(id)
+        await click('go')
+        if (portal) {
+          await page.waitForFunction((prev) => document.querySelector('#hud').dataset.area !== prev, area, {
+            timeout: 50000,
+          })
+          continue
+        }
+        if (id === 'tomskBus' || id === 'bus') {
+          await click(id === 'bus' ? 'ride:tomskBus' : 'ride:bus')
+          await click('skip')
+          continue
+        }
+        const expected =
+          q.room ||
+          { tea: 'home', mail: 'home', cook: 'home', backup: 'home', plans: 'archive', verify: 'university' }[
+            q.action
+          ] ||
+          'village'
+        assert.equal(area, expected)
+        break
+      }
+      if (['tea', 'mail', 'backup', 'cook'].includes(q.action)) {
+        await click('do:' + q.action)
+        if (q.action === 'cook') {
+          await click('recipe:суп')
+          for (const word of ['картофель', 'морковь', 'лук']) await click('add:' + word)
+        }
+        if (['cook', 'tea'].includes(q.action)) await click('skip')
+      }
+      if (q.action === 'verify') await click('number:12')
+      if (q.action === 'verify' || q.action === 'plans') await click('number:17')
       if (q.target === 'sort') await click('chore:пластик')
       if (q.target === 'repair') await click('chore:ключ')
       const node = JSON.parse(fs.readFileSync('src/data/dialogue/' + q.speaker + '.json'))[q.key]
@@ -81,6 +115,9 @@ try {
   const data = await page.evaluate(() => JSON.parse(localStorage.getItem('gorodok.1.resume')))
   assert.equal(data.ended, true)
   assert.equal(data.album.length, 23)
+  assert.equal(data.life.trips, 2)
+  assert.equal(data.life.recipes.суп, 1)
+  assert.equal(data.life.record.tea, 1)
   if (investigate) {
     for (const key of ['q2_1_1', 'q4_2_1', 'q7_1_1', 'q7_2_1']) assert.ok(data.flags[key], key)
     assert.equal(data.clean.lake, 25)
@@ -88,6 +125,9 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log('Finished story', data.chores, data.album.length)
+} catch (e) {
+  console.warn(await browser.contexts()[0].pages()[0].locator('body').innerText())
+  throw e
 } finally {
   await browser.close()
   await server.close()
